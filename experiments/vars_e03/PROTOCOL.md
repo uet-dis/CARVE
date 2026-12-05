@@ -36,7 +36,7 @@ earlier version are reported separately.
 ## Configurations
 
 - **VARS**: compiled policy enabled (`compiled/policy.json`), live enforcement (`AGENT_DRY_RUN=false`).
-- **Runtime-only**: compiled policy disabled. This configuration calls the LLM on every eligible alert. Its cost is estimated before the run and capped.
+- **Runtime-only**: compiled policy disabled. This configuration calls the LLM on every eligible alert, at about $0.0095 per runtime alert. The whole project has a hard LLM cap of $2.30 (`LLM_BUDGET_USD`, Redis ledger), with about $1.2 left for this configuration, and the credit cannot be topped up. Runtime-only trials therefore run in priority order: S4 and S1 (10 each), then S2, S3 and S5 while budget remains. The ledger is checked before each trial. Cases left out for lack of budget are reported as not run, with no substitute numbers.
 - **E01 compiler**: only once a human-normalized baseline exists.
 
 All configurations use the same limits: 5 rules per minute, 50 active rules, 3 per source per 5 minutes, and 5 permitted-path overrides per 300 s.

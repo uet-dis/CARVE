@@ -1,0 +1,10 @@
+{"kb": "V0", "normalizer": "ADAPTER SELF-TEST ONLY - not a normalized baseline, written by the adapter author to exercise consensus, conflict and verification",
+ "normalization_minutes": null, "fields_edited": null,
+ "defaults": {"scope": "flow", "ttl_seconds": 1800, "confidence": 0.9},
+ "entries": [
+  {"id": "prot", "source": "invariants.md never_block", "when": {"src_protected": true}, "then": {"action": "log_only"}, "citation": ["invariants.md"]},
+  {"id": "ext", "source": "zones.md external", "when": {"src_zones": ["EXTERNAL"]}, "then": {"action": "log_only"}, "citation": ["zones.md"]},
+  {"id": "low", "source": "severity-scoring.md P3/P4", "when": {"severity_min": 3}, "then": {"action": "log_only"}, "citation": ["severity-scoring.md"]},
+  {"id": "s1", "source": "sids.md SID 9000001 Response", "when": {"sids": [9000001], "src_protected": false, "src_zones": ["WEB"], "severity_max": 2}, "then": {"action": "DROP"}, "citation": ["SID 9000001"]},
+  {"id": "s1b", "source": "conflict probe", "when": {"sids": [9000001], "dst_zones": ["DB-ANALYTICS"]}, "then": {"action": "log_only"}, "citation": ["SID 9000001"]}
+ ]}

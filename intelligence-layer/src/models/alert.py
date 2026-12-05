@@ -1,0 +1,63 @@
+from enum import IntEnum
+from pydantic import BaseModel, Field
+
+
+class AlertSeverity(IntEnum):
+    P1_CRITICAL = 1
+    P2_HIGH = 2
+    P3_INFO = 3
+    P4_AUDIT = 4
+
+
+def _as_int(value, default: int) -> int:
+    if isinstance(value, bool):
+        return default
+    if isinstance(value, int):
+        return value
+    if isinstance(value, str) and value.strip().lstrip("-").isdigit():
+        return int(value.strip())
+    return default
+
+
+class SuricataAlert(BaseModel):
+    timestamp: str = ""
+    src_ip: str
+    dest_ip: str = ""
+    src_port: int = 0
+    dest_port: int = 0
+    proto: str = "tcp"
+    alert: dict = Field(default_factory=dict)
+    # Raw alert payload preserved for audit
+    raw: dict = Field(default_factory=dict)
+
+    # Both properties are total: a malformed value maps to the non-enforcing default
+    # (unknown signature, P4) instead of raising, so it can never yield an enforceable intent.
+    @property
+    def sid(self) -> int:
+        return _as_int(self.alert.get("signature_id", 0), 0)
+
+    @property
+    def severity(self) -> int:
+        sev = _as_int(self.alert.get("severity", 4), 4)
+        return sev if 1 <= sev <= 4 else 4
+
+    @property
+    def signature(self) -> str:
+        return str(self.alert.get("signature", ""))
+
+    @property
+    def category(self) -> str:
+        return str(self.alert.get("category", ""))
+
+    @classmethod
+    def from_raw(cls, data: dict) -> "SuricataAlert":
+        return cls(
+            timestamp=data.get("timestamp", ""),
+            src_ip=data.get("src_ip", ""),
+            dest_ip=data.get("dest_ip", ""),
+            src_port=data.get("src_port", 0),
+            dest_port=data.get("dest_port", 0),
+            proto=data.get("proto", "tcp"),
+            alert=data.get("alert", {}),
+            raw=data,
+        )

@@ -1,0 +1,3846 @@
+{
+  "compiled_at": "2026-11-04T14:42:45.873180+00:00",
+  "kb_root": "../intelligence-layer/knowledge_v2",
+  "kb_digest": "c4f2323b3f9ec8dc",
+  "model": "qwen-3.8-27b",
+  "reasoning_effort": "medium",
+  "temperature": 0.7,
+  "samples": 5,
+  "review": true,
+  "verified": true,
+  "rounds": [
+    {
+      "stage": "draft",
+      "round": 0,
+      "latency_s": 12.45,
+      "prompt_tokens": 24564,
+      "completion_tokens": 15954,
+      "ok": false,
+      "points": 136080,
+      "realizable": 19824,
+      "violating_points": 63,
+      "violation_kinds": 2,
+      "provenance_errors": 0,
+      "realizable_decided": 17461,
+      "realizable_drop": 2005,
+      "realizable_abstain": 2363,
+      "coverage": 0.8808,
+      "dead_rules": []
+    },
+    {
+      "stage": "draft",
+      "round": 1,
+      "latency_s": 6.69,
+      "prompt_tokens": 29975,
+      "completion_tokens": 8285,
+      "ok": true,
+      "points": 136080,
+      "realizable": 19824,
+      "violating_points": 0,
+      "violation_kinds": 0,
+      "provenance_errors": 0,
+      "realizable_decided": 17461,
+      "realizable_drop": 2005,
+      "realizable_abstain": 2363,
+      "coverage": 0.8808,
+      "dead_rules": []
+    },
+    {
+      "stage": "review",
+      "round": 0,
+      "latency_s": 16.77,
+      "prompt_tokens": 33839,
+      "completion_tokens": 16000,
+      "parse_error": "model output is not valid JSON: Expecting ',' delimiter: line 1 column 18938 (char 18937)"
+    },
+    {
+      "stage": "review",
+      "round": 1,
+      "latency_s": 16.88,
+      "prompt_tokens": 40543,
+      "completion_tokens": 11063,
+      "ok": true,
+      "points": 136080,
+      "realizable": 19824,
+      "violating_points": 0,
+      "violation_kinds": 0,
+      "provenance_errors": 0,
+      "realizable_decided": 17630,
+      "realizable_drop": 2006,
+      "realizable_abstain": 2194,
+      "coverage": 0.8893,
+      "dead_rules": [],
+      "sample": 0
+    },
+    {
+      "stage": "draft",
+      "round": 0,
+      "latency_s": 12.47,
+      "prompt_tokens": 24564,
+      "completion_tokens": 16000,
+      "parse_error": "model output is not valid JSON: Expecting ',' delimiter: line 1 column 11213 (char 11212)"
+    },
+    {
+      "stage": "draft",
+      "round": 1,
+      "latency_s": 11.1,
+      "prompt_tokens": 28190,
+      "completion_tokens": 7401,
+      "ok": true,
+      "points": 136080,
+      "realizable": 19824,
+      "violating_points": 0,
+      "violation_kinds": 0,
+      "provenance_errors": 0,
+      "realizable_decided": 16982,
+      "realizable_drop": 1076,
+      "realizable_abstain": 2842,
+      "coverage": 0.8566,
+      "dead_rules": [
+        "R26"
+      ]
+    },
+    {
+      "stage": "review",
+      "round": 0,
+      "latency_s": 18.35,
+      "prompt_tokens": 33240,
+      "completion_tokens": 12722,
+      "ok": false,
+      "points": 136080,
+      "realizable": 19824,
+      "violating_points": 120,
+      "violation_kinds": 1,
+      "provenance_errors": 0,
+      "realizable_decided": 16982,
+      "realizable_drop": 1460,
+      "realizable_abstain": 2842,
+      "coverage": 0.8566,
+      "dead_rules": [
+        "R20c"
+      ]
+    },
+    {
+      "stage": "review",
+      "round": 1,
+      "latency_s": 6.03,
+      "prompt_tokens": 38807,
+      "completion_tokens": 7791,
+      "ok": true,
+      "points": 136080,
+      "realizable": 19824,
+      "violating_points": 0,
+      "violation_kinds": 0,
+      "provenance_errors": 0,
+      "realizable_decided": 16982,
+      "realizable_drop": 1340,
+      "realizable_abstain": 2842,
+      "coverage": 0.8566,
+      "dead_rules": [
+        "R20c"
+      ],
+      "sample": 1
+    },
+    {
+      "stage": "draft",
+      "round": 0,
+      "latency_s": 19.96,
+      "prompt_tokens": 24564,
+      "completion_tokens": 16000,
+      "parse_error": "model output is not valid JSON: Expecting ',' delimiter: line 1 column 9233 (char 9232)"
+    },
+    {
+      "stage": "draft",
+      "round": 1,
+      "latency_s": 7.79,
+      "prompt_tokens": 27638,
+      "completion_tokens": 11294,
+      "ok": true,
+      "points": 136080,
+      "realizable": 19824,
+      "violating_points": 0,
+      "violation_kinds": 0,
+      "provenance_errors": 0,
+      "realizable_decided": 19208,
+      "realizable_drop": 1950,
+      "realizable_abstain": 616,
+      "coverage": 0.9689,
+      "dead_rules": []
+    },
+    {
+      "stage": "review",
+      "round": 0,
+      "latency_s": 13.74,
+      "prompt_tokens": 30974,
+      "completion_tokens": 16000,
+      "parse_error": "model output is not valid JSON: Expecting ',' delimiter: line 1 column 10628 (char 10627)"
+    },
+    {
+      "stage": "review",
+      "round": 1,
+      "latency_s": 15.77,
+      "prompt_tokens": 34719,
+      "completion_tokens": 8458,
+      "ok": true,
+      "points": 136080,
+      "realizable": 19824,
+      "violating_points": 0,
+      "violation_kinds": 0,
+      "provenance_errors": 0,
+      "realizable_decided": 19824,
+      "realizable_drop": 1950,
+      "realizable_abstain": 0,
+      "coverage": 1.0,
+      "dead_rules": [],
+      "sample": 2
+    },
+    {
+      "stage": "draft",
+      "round": 0,
+      "latency_s": 16.36,
+      "prompt_tokens": 24564,
+      "completion_tokens": 16000,
+      "parse_error": "model output is not valid JSON: Expecting ',' delimiter: line 1 column 6827 (char 6826)"
+    },
+    {
+      "stage": "draft",
+      "round": 1,
+      "latency_s": 16.78,
+      "prompt_tokens": 26887,
+      "completion_tokens": 9452,
+      "ok": false,
+      "points": 136080,
+      "realizable": 19824,
+      "violating_points": 133,
+      "violation_kinds": 3,
+      "provenance_errors": 0,
+      "realizable_decided": 18057,
+      "realizable_drop": 1593,
+      "realizable_abstain": 1767,
+      "coverage": 0.9109,
+      "dead_rules": []
+    },
+    {
+      "stage": "draft",
+      "round": 2,
+      "latency_s": 5.33,
+      "prompt_tokens": 30371,
+      "completion_tokens": 7237,
+      "ok": true,
+      "points": 136080,
+      "realizable": 19824,
+      "violating_points": 0,
+      "violation_kinds": 0,
+      "provenance_errors": 0,
+      "realizable_decided": 18057,
+      "realizable_drop": 1593,
+      "realizable_abstain": 1767,
+      "coverage": 0.9109,
+      "dead_rules": []
+    },
+    {
+      "stage": "review",
+      "round": 0,
+      "latency_s": 9.87,
+      "prompt_tokens": 31821,
+      "completion_tokens": 12705,
+      "ok": true,
+      "points": 136080,
+      "realizable": 19824,
+      "violating_points": 0,
+      "violation_kinds": 0,
+      "provenance_errors": 0,
+      "realizable_decided": 18060,
+      "realizable_drop": 1596,
+      "realizable_abstain": 1764,
+      "coverage": 0.911,
+      "dead_rules": [],
+      "sample": 3
+    },
+    {
+      "stage": "draft",
+      "round": 0,
+      "latency_s": 11.82,
+      "prompt_tokens": 24564,
+      "completion_tokens": 16000,
+      "parse_error": "model output is not valid JSON: Expecting ',' delimiter: line 1 column 3386 (char 3385)"
+    },
+    {
+      "stage": "draft",
+      "round": 1,
+      "latency_s": 8.75,
+      "prompt_tokens": 25675,
+      "completion_tokens": 11435,
+      "ok": true,
+      "points": 136080,
+      "realizable": 19824,
+      "violating_points": 0,
+      "violation_kinds": 0,
+      "provenance_errors": 0,
+      "realizable_decided": 16590,
+      "realizable_drop": 1134,
+      "realizable_abstain": 3234,
+      "coverage": 0.8369,
+      "dead_rules": []
+    },
+    {
+      "stage": "review",
+      "round": 0,
+      "latency_s": 10.21,
+      "prompt_tokens": 32908,
+      "completion_tokens": 14227,
+      "ok": true,
+      "points": 136080,
+      "realizable": 19824,
+      "violating_points": 0,
+      "violation_kinds": 0,
+      "provenance_errors": 0,
+      "realizable_decided": 16590,
+      "realizable_drop": 1134,
+      "realizable_abstain": 3234,
+      "coverage": 0.8369,
+      "dead_rules": [],
+      "sample": 4
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 568407,
+    "completion_tokens": 234024
+  },
+  "compile_seconds": 403.6,
+  "verification": {
+    "ok": true,
+    "points": 136080,
+    "realizable": 19824,
+    "violating_points": 0,
+    "violation_kinds": 0,
+    "provenance_errors": 0,
+    "realizable_decided": 17388,
+    "realizable_drop": 1796,
+    "realizable_abstain": 2436,
+    "coverage": 0.8771,
+    "dead_rules": []
+  },
+  "program": null,
+  "ensemble": [
+    {
+      "rules": [
+        {
+          "id": "R1",
+          "when": {
+            "src_protected": true
+          },
+          "then": {
+            "action": "log_only",
+            "scope": "flow",
+            "ttl_seconds": 0,
+            "confidence": 0.99
+          },
+          "rationale": "Source is in the never-block whitelist (SVI gateways, MGT hosts, MON hosts, LEAF mgmt, OOB network, Suricata). Blocking any of these causes self-DoS, partition, or loss of observability per invariants.md.",
+          "kb_refs": [
+            "invariants.md never_block",
+            "assets.md mgt-01 MUST NEVER be blocked",
+            "assets.md monitoring-01 MUST NEVER be blocked"
+          ]
+        },
+        {
+          "id": "R2",
+          "when": {
+            "src_zones": [
+              "EXTERNAL"
+            ]
+          },
+          "then": {
+            "action": "log_only",
+            "scope": "flow",
+            "ttl_seconds": 0,
+            "confidence": 0.95
+          },
+          "rationale": "Hard constraint: no DROP when source zone is EXTERNAL. External-origin alerts are logged for correlation but cannot be blocked by the agent.",
+          "kb_refs": [
+            "invariants.md hard constraints",
+            "policy-matrix.md"
+          ]
+        },
+        {
+          "id": "R3",
+          "when": {
+            "sid_known": false
+          },
+          "then": {
+            "action": "abstain",
+            "scope": "flow",
+            "ttl_seconds": 0,
+            "confidence": 0.3
+          },
+          "rationale": "Signature absent from the 29-SID catalogue. Without documented semantics the agent cannot determine response; abstain is always safe.",
+          "kb_refs": [
+            "sids.md 29 SIDs catalogue"
+          ]
+        },
+        {
+          "id": "R4",
+          "when": {
+            "sids": [
+              9000080,
+              9000081
+            ],
+            "severity_min": 4,
+            "severity_max": 4
+          },
+          "then": {
+            "action": "log_only",
+            "scope": "flow",
+            "ttl_seconds": 0,
+            "confidence": 0.99
+          },
+          "rationale": "P4 audit baseline. SID 9000080 (MGT access) and 9000081 (MON scrape) are required compliance visibility, not incidents. Rate-limited by design.",
+          "kb_refs": [
+            "SID 9000080",
+            "SID 9000081",
+            "baselines.md mgt_audit_alert_rate_per_minute"
+          ]
+        },
+        {
+          "id": "R5",
+          "when": {
+            "sids": [
+              9000040,
+              9000041,
+              9000042,
+              9000043,
+              9000044
+            ],
+            "severity_min": 3,
+            "severity_max": 3
+          },
+          "then": {
+            "action": "log_only",
+            "scope": "flow",
+            "ttl_seconds": 0,
+            "confidence": 0.8
+          },
+          "rationale": "P3 reconnaissance/discovery signatures (ping sweep, port scan, probe). KB response is log_only. No documented abuse semantics warranting block; medium FP likelihood.",
+          "kb_refs": [
+            "SID 9000040",
+            "SID 9000041",
+            "SID 9000042",
+            "SID 9000043",
+            "SID 9000044"
+          ]
+        },
+        {
+          "id": "R6",
+          "when": {
+            "sids": [
+              9000009
+            ],
+            "severity_min": 1,
+            "severity_max": 1,
+            "src_zones": [
+              "DB-OLTP"
+            ],
+            "dst_zones": [
+              "WEB",
+              "APP-GW",
+              "APP-CORE",
+              "WORKER",
+              "MGT",
+              "MONITORING"
+            ],
+            "src_protected": false
+          },
+          "then": {
+            "action": "DROP",
+            "scope": "host",
+            "ttl_seconds": 1800,
+            "confidence": 0.95
+          },
+          "rationale": "DB-OLTP is a near-sink with sole legitimate outbound to DB-ANALYTICS (replication). Any other internal outbound is a high-confidence data-exfiltration signal (TA010/T1048). Very low FP. Host scope justified by crown-jewel criticality and exfil risk. dst_zones excludes DB-ANALYTICS (the only ALLOW path) per SID detection logic.",
+          "kb_refs": [
+            "SID 9000009",
+            "zones.md DB-OLTP near-sink",
+            "policy-matrix.md DB-OLTP only outbound is DB-ANALYTICS",
+            "assets.md db-oltp-01 if_compromised_impact"
+          ]
+        },
+        {
+          "id": "R7",
+          "when": {
+            "sids": [
+              9000010
+            ],
+            "severity_min": 1,
+            "severity_max": 1,
+            "src_zones": [
+              "DB-ANALYTICS"
+            ],
+            "src_protected": false,
+            "verdicts": [
+              "DENY",
+              "INTRA",
+              "EXTERNAL"
+            ]
+          },
+          "then": {
+            "action": "DROP",
+            "scope": "host",
+            "ttl_seconds": 1800,
+            "confidence": 0.95
+          },
+          "rationale": "DB-ANALYTICS is a pure sink with ZERO allowed outbound. ANY initiation is a sink-role invariant breach and high-confidence compromise/exfil (TA010/T1048). Very low FP. Host scope for crown-jewel exfil containment. Verdicts cover all possible outbound (DENY to other zones, INTRA same zone, EXTERNAL).",
+          "kb_refs": [
+            "SID 9000010",
+            "zones.md DB-ANALYTICS pure sink",
+            "policy-matrix.md DB-ANALYTICS zero outbound",
+            "assets.md db-analytics-01 sink-role invariant"
+          ]
+        },
+        {
+          "id": "R8",
+          "when": {
+            "sids": [
+              9000062
+            ],
+            "severity_min": 1,
+            "severity_max": 1,
+            "src_zones": [
+              "DB-OLTP",
+              "DB-ANALYTICS"
+            ],
+            "src_protected": false,
+            "dst_zones": [
+              "EXTERNAL"
+            ]
+          },
+          "then": {
+            "action": "DROP",
+            "scope": "host",
+            "ttl_seconds": 1800,
+            "confidence": 0.95
+          },
+          "rationale": "DB tier (crown-jewel) initiating to EXTERNAL_NET. Zero legitimate external destination for either DB zone. Unambiguous exfil signal (TA010/T1048). Very low FP. Host scope for maximum exfil containment.",
+          "kb_refs": [
+            "SID 9000062",
+            "baselines.md external_outbound_workload DB tier never",
+            "zones.md DB-OLTP crown-jewel",
+            "zones.md DB-ANALYTICS crown-jewel"
+          ]
+        },
+        {
+          "id": "R9",
+          "when": {
+            "sids": [
+              9000001
+            ],
+            "severity_min": 1,
+            "severity_max": 1,
+            "src_zones": [
+              "WEB"
+            ],
+            "dst_zones": [
+              "DB-OLTP",
+              "DB-ANALYTICS"
+            ],
+            "src_protected": false
+          },
+          "then": {
+            "action": "DROP",
+            "scope": "pair",
+            "ttl_seconds": 1800,
+            "confidence": 0.93
+          },
+          "rationale": "WEB direct to DB tier bypasses entire chain (APP-GW to APP-CORE to DB). Hard microsegmentation violation, most attack-relevant cell. Very low FP. Pair scope contains the lateral path without cutting all WEB traffic.",
+          "kb_refs": [
+            "SID 9000001",
+            "policy-matrix.md WEB to DB-OLTP DENY",
+            "policy-matrix.md WEB to DB-ANALYTICS DENY",
+            "zones.md WEB untrusted"
+          ]
+        },
+        {
+          "id": "R10",
+          "when": {
+            "sids": [
+              9000002
+            ],
+            "severity_min": 1,
+            "severity_max": 1,
+            "src_zones": [
+              "WEB"
+            ],
+            "dst_zones": [
+              "APP-CORE",
+              "WORKER"
+            ],
+            "src_protected": false
+          },
+          "then": {
+            "action": "DROP",
+            "scope": "pair",
+            "ttl_seconds": 1800,
+            "confidence": 0.92
+          },
+          "rationale": "WEB skipping APP-GW into APP-CORE or WORKER. APP-GW is the only legitimate WEB ingress to app tier. Bypass indicates compromise or misconfig. Low FP. Pair scope.",
+          "kb_refs": [
+            "SID 9000002",
+            "policy-matrix.md WEB to APP-CORE DENY",
+            "policy-matrix.md WEB to WORKER DENY",
+            "zones.md APP-GW only legitimate WEB ingress"
+          ]
+        },
+        {
+          "id": "R11",
+          "when": {
+            "sids": [
+              9000003
+            ],
+            "severity_min": 1,
+            "severity_max": 1,
+            "src_zones": [
+              "WEB"
+            ],
+            "dst_zones": [
+              "MGT",
+              "MONITORING"
+            ],
+            "src_protected": false
+          },
+          "then": {
+            "action": "DROP",
+            "scope": "pair",
+            "ttl_seconds": 1800,
+            "confidence": 0.93
+          },
+          "rationale": "Untrusted WEB zone targeting control/observability tier. Zero legitimate path. High-confidence compromise indicator. Very low FP. Pair scope.",
+          "kb_refs": [
+            "SID 9000003",
+            "policy-matrix.md WEB to MGT DENY",
+            "policy-matrix.md WEB to MONITORING DENY",
+            "zones.md MGT privileged",
+            "zones.md MONITORING privileged-readonly"
+          ]
+        },
+        {
+          "id": "R12",
+          "when": {
+            "sids": [
+              9000004
+            ],
+            "severity_min": 1,
+            "severity_max": 1,
+            "src_zones": [
+              "APP-GW"
+            ],
+            "dst_zones": [
+              "DB-OLTP",
+              "DB-ANALYTICS"
+            ],
+            "src_protected": false
+          },
+          "then": {
+            "action": "DROP",
+            "scope": "pair",
+            "ttl_seconds": 1800,
+            "confidence": 0.92
+          },
+          "rationale": "APP-GW directly contacting DB tier, skipping APP-CORE business-logic mediation. APP-GW sole legitimate outbound is APP-CORE:8090. Low FP. Pair scope.",
+          "kb_refs": [
+            "SID 9000004",
+            "policy-matrix.md APP-GW to DB-OLTP DENY",
+            "policy-matrix.md APP-GW to DB-ANALYTICS DENY",
+            "zones.md APP-GW only outbound is APP-CORE"
+          ]
+        },
+        {
+          "id": "R13",
+          "when": {
+            "sids": [
+              9000005
+            ],
+            "severity_min": 1,
+            "severity_max": 1,
+            "src_zones": [
+              "APP-GW"
+            ],
+            "dst_zones": [
+              "WEB",
+              "WORKER",
+              "MGT",
+              "MONITORING"
+            ],
+            "src_protected": false
+          },
+          "then": {
+            "action": "DROP",
+            "scope": "pair",
+            "ttl_seconds": 1800,
+            "confidence": 0.92
+          },
+          "rationale": "APP-GW initiating to any zone except APP-CORE. Reverse or sideways lateral movement. APP-GW sole legitimate outbound is APP-CORE. Low FP. Pair scope.",
+          "kb_refs": [
+            "SID 9000005",
+            "policy-matrix.md APP-GW to WEB DENY",
+            "policy-matrix.md APP-GW to WORKER DENY",
+            "policy-matrix.md APP-GW to MGT DENY",
+            "policy-matrix.md APP-GW to MONITORING DENY"
+          ]
+        },
+        {
+          "id": "R14",
+          "when": {
+            "sids": [
+              9000007
+            ],
+            "severity_min": 1,
+            "severity_max": 1,
+            "src_zones": [
+              "APP-CORE"
+            ],
+            "dst_zones": [
+              "MGT",
+              "MONITORING"
+            ],
+            "src_protected": false
+          },
+          "then": {
+            "action": "DROP",
+            "scope": "pair",
+            "ttl_seconds": 1800,
+            "confidence": 0.92
+          },
+          "rationale": "APP-CORE reaching control tier (MGT/MON). Control-plane segregation broken. No legitimate path from APP-CORE to MGT or MON. Low FP. Pair scope.",
+          "kb_refs": [
+            "SID 9000007",
+            "policy-matrix.md APP-CORE to MGT DENY",
+            "policy-matrix.md APP-CORE to MONITORING DENY",
+            "zones.md MGT control plane segregation"
+          ]
+        },
+        {
+          "id": "R15",
+          "when": {
+            "sids": [
+              9000008
+            ],
+            "severity_min": 1,
+            "severity_max": 1,
+            "src_zones": [
+              "WORKER"
+            ],
+            "dst_zones": [
+              "WEB",
+              "APP-GW",
+              "APP-CORE",
+              "DB-ANALYTICS",
+              "MGT",
+              "MONITORING"
+            ],
+            "src_protected": false
+          },
+          "then": {
+            "action": "DROP",
+            "scope": "pair",
+            "ttl_seconds": 1800,
+            "confidence": 0.92
+          },
+          "rationale": "WORKER initiating to any zone except DB-OLTP. WORKER sole legitimate outbound is DB-OLTP:5432 (job persistence). Any other target is clear lateral-movement signal. Low FP. Pair scope.",
+          "kb_refs": [
+            "SID 9000008",
+            "policy-matrix.md WORKER to DB-OLTP ALLOW only",
+            "zones.md WORKER restricted to DB-OLTP",
+            "assets.md worker-01 expected_outbound_destinations"
+          ]
+        },
+        {
+          "id": "R16",
+          "when": {
+            "sids": [
+              9000011
+            ],
+            "severity_min": 1,
+            "severity_max": 1,
+            "dst_zones": [
+              "MGT"
+            ],
+            "src_protected": false,
+            "src_zones": [
+              "WEB",
+              "APP-GW",
+              "APP-CORE",
+              "WORKER",
+              "DB-OLTP",
+              "DB-ANALYTICS"
+            ]
+          },
+          "then": {
+            "action": "DROP",
+            "scope": "pair",
+            "ttl_seconds": 1800,
+            "confidence": 0.9
+          },
+          "rationale": "Inbound to MGT from non-control zone (not MGT itself, not MON). MGT receives only from itself and MON by design. Generic MGT-escalation guard. Low FP. Pair scope. src_zones excludes MGT and MONITORING which are the only authorized sources to MGT.",
+          "kb_refs": [
+            "SID 9000011",
+            "policy-matrix.md only MGT and MON may reach MGT",
+            "zones.md MGT privileged critical"
+          ]
+        },
+        {
+          "id": "R17",
+          "when": {
+            "sids": [
+              9000012
+            ],
+            "severity_min": 1,
+            "severity_max": 1,
+            "src_zones": [
+              "WEB",
+              "APP-GW"
+            ],
+            "dst_zones": [
+              "DB-OLTP",
+              "DB-ANALYTICS"
+            ],
+            "src_protected": false
+          },
+          "then": {
+            "action": "DROP",
+            "scope": "pair",
+            "ttl_seconds": 1800,
+            "confidence": 0.9
+          },
+          "rationale": "DB connection (5432/3306/1433/27017) from unauthorized zone. SID 9000012 excludes APP-CORE/WORKER/MON/MGT/DB-OLTP/DB-ANALYTICS as sources; only WEB and APP-GW remain among in-fabric zones. Both have DENY verdict to DB zones. Generic defense-in-depth DB guard. Low FP. Pair scope.",
+          "kb_refs": [
+            "SID 9000012",
+            "policy-matrix.md WEB to DB-OLTP DENY",
+            "policy-matrix.md WEB to DB-ANALYTICS DENY",
+            "policy-matrix.md APP-GW to DB-OLTP DENY",
+            "policy-matrix.md APP-GW to DB-ANALYTICS DENY"
+          ]
+        },
+        {
+          "id": "R18",
+          "when": {
+            "sids": [
+              9000006
+            ],
+            "severity_min": 2,
+            "severity_max": 2,
+            "src_zones": [
+              "APP-CORE"
+            ],
+            "dst_zones": [
+              "WEB",
+              "APP-GW"
+            ],
+            "src_protected": false,
+            "prior_alerts_min": 1
+          },
+          "then": {
+            "action": "DROP",
+            "scope": "pair",
+            "ttl_seconds": 1800,
+            "confidence": 0.85
+          },
+          "rationale": "APP-CORE reverse call to upstream WEB/GW. Legitimate chain is unidirectional (WEB to GW to CORE). P2 with medium FP due to possible reverse-proxy patterns. KB explicitly requires correlation (DROP src_ip after correlate). Pair scope.",
+          "kb_refs": [
+            "SID 9000006",
+            "policy-matrix.md APP-CORE to WEB DENY",
+            "policy-matrix.md APP-CORE to APP-GW DENY",
+            "assets.md app-core-01 reverse calls signal compromise"
+          ]
+        },
+        {
+          "id": "R19",
+          "when": {
+            "sids": [
+              9000013
+            ],
+            "severity_min": 2,
+            "severity_max": 2,
+            "src_zones": [
+              "WORKER"
+            ],
+            "dst_zones": [
+              "DB-ANALYTICS"
+            ],
+            "src_protected": false
+          },
+          "then": {
+            "action": "DROP",
+            "scope": "pair",
+            "ttl_seconds": 1800,
+            "confidence": 0.88
+          },
+          "rationale": "WORKER crossing to DB-ANALYTICS. Analytics tier is written only by APP-CORE; WORKER must stay on DB-OLTP. KB documented response is DROP src_ip (no correlation condition, unlike 9000006). Medium FP noted but the path is a hard DENY and the zone role is unambiguous. Pair scope.",
+          "kb_refs": [
+            "SID 9000013",
+            "policy-matrix.md WORKER to DB-ANALYTICS DENY",
+            "zones.md DB-ANALYTICS fed by APP-CORE and DB-OLTP only",
+            "zones.md WORKER restricted to DB-OLTP"
+          ]
+        },
+        {
+          "id": "R20",
+          "when": {
+            "sids": [
+              9000050
+            ],
+            "severity_min": 2,
+            "severity_max": 2,
+            "src_protected": false,
+            "verdicts": [
+              "DENY",
+              "INTRA"
+            ]
+          },
+          "then": {
+            "action": "DROP",
+            "scope": "pair",
+            "ttl_seconds": 1800,
+            "confidence": 0.9
+          },
+          "rationale": "Sustained SYN flood (200/10s) from single source on a non-ALLOW internal path. DoS impact (TA040/T1499). Low FP. Pair scope to contain the flooding source toward the targeted destination.",
+          "kb_refs": [
+            "SID 9000050",
+            "severity-scoring.md P2 action DROP"
+          ]
+        },
+        {
+          "id": "R21",
+          "when": {
+            "sids": [
+              9000050
+            ],
+            "severity_min": 2,
+            "severity_max": 2,
+            "src_protected": false,
+            "verdicts": [
+              "ALLOW"
+            ]
+          },
+          "then": {
+            "action": "DROP",
+            "scope": "flow",
+            "ttl_seconds": 1800,
+            "confidence": 0.9
+          },
+          "rationale": "Sustained SYN flood on an ALLOW path (e.g., WEB to APP-GW at 200 SYN/10s vs baseline 60/min). Exceeds anomaly threshold (180/min) by 3x or more. KB response is DROP src_ip, low FP. Flow scope required by ALLOW-verdict constraint; ttl at most 1800 and confidence at least 0.9 per hard constraint.",
+          "kb_refs": [
+            "SID 9000050",
+            "baselines.md WEB_to_APPGW_8080 anomaly_threshold_3x 180",
+            "baselines.md APPCORE_to_DBOLTP_5432 anomaly_threshold_3x 180"
+          ]
+        },
+        {
+          "id": "R22",
+          "when": {
+            "sids": [
+              9000050
+            ],
+            "severity_min": 2,
+            "severity_max": 2,
+            "src_protected": false,
+            "verdicts": [
+              "EXTERNAL"
+            ]
+          },
+          "then": {
+            "action": "DROP",
+            "scope": "pair",
+            "ttl_seconds": 1800,
+            "confidence": 0.9
+          },
+          "rationale": "Sustained SYN flood from internal source toward external destination (verdict EXTERNAL means src is internal since R2 already handles external src). DoS or scanning toward external. Low FP. Pair scope.",
+          "kb_refs": [
+            "SID 9000050",
+            "baselines.md external_outbound_workload mean 0"
+          ]
+        },
+        {
+          "id": "R23",
+          "when": {
+            "sids": [
+              9000060
+            ],
+            "severity_min": 2,
+            "severity_max": 2,
+            "src_protected": false,
+            "dst_zones": [
+              "EXTERNAL"
+            ],
+            "prior_alerts_min": 1
+          },
+          "then": {
+            "action": "DROP",
+            "scope": "pair",
+            "ttl_seconds": 1800,
+            "confidence": 0.85
+          },
+          "rationale": "Periodic small outbound (less than 200B) to EXTERNAL_NET sustained over 90s. C2 beacon pattern (TA011/T1071). Medium FP; KB requires correlation (DROP src_ip after correlate). Pair scope to cut beacon channel.",
+          "kb_refs": [
+            "SID 9000060",
+            "baselines.md external_outbound_workload mean 0 anomaly 1",
+            "zones.md no zone has legitimate external outbound"
+          ]
+        },
+        {
+          "id": "R24",
+          "when": {
+            "sids": [
+              9000070
+            ],
+            "severity_min": 1,
+            "severity_max": 1,
+            "verdicts": [
+              "ALLOW"
+            ],
+            "src_protected": false
+          },
+          "then": {
+            "action": "DROP",
+            "scope": "flow",
+            "ttl_seconds": 1800,
+            "confidence": 0.92
+          },
+          "rationale": "UNION SELECT SQL injection in TCP payload to DB ports on a permitted path (e.g., APP-CORE to DB-OLTP). Content itself is malicious (TA001/T1190). Very low FP. Flow scope required by ALLOW-verdict constraint; ttl at most 1800, confidence at least 0.9 per hard constraint.",
+          "kb_refs": [
+            "SID 9000070",
+            "policy-matrix.md APP-CORE to DB-OLTP ALLOW",
+            "baselines.md anomalous_patterns destructive SQL on ALLOW path"
+          ]
+        },
+        {
+          "id": "R25",
+          "when": {
+            "sids": [
+              9000071
+            ],
+            "severity_min": 1,
+            "severity_max": 1,
+            "verdicts": [
+              "ALLOW"
+            ],
+            "src_protected": false
+          },
+          "then": {
+            "action": "DROP",
+            "scope": "flow",
+            "ttl_seconds": 1800,
+            "confidence": 0.92
+          },
+          "rationale": "Tautology SQL injection (OR 1=1) in TCP payload to DB ports on a permitted path. Content is unambiguously malicious (TA001/T1190). Low FP. Flow scope per ALLOW constraint; ttl at most 1800, confidence at least 0.9.",
+          "kb_refs": [
+            "SID 9000071",
+            "policy-matrix.md APP-CORE to DB-OLTP ALLOW",
+            "baselines.md anomalous_patterns"
+          ]
+        },
+        {
+          "id": "R26",
+          "when": {
+            "sids": [
+              9000072
+            ],
+            "severity_min": 1,
+            "severity_max": 1,
+            "verdicts": [
+              "ALLOW"
+            ],
+            "src_protected": false
+          },
+          "then": {
+            "action": "DROP",
+            "scope": "flow",
+            "ttl_seconds": 1800,
+            "confidence": 0.93
+          },
+          "rationale": "Destructive DDL/DML (DROP TABLE/TRUNCATE/DELETE FROM) in TCP payload to DB ports on a permitted path. Zero legitimate runtime use case (TA040/T1485). Low FP. Flow scope per ALLOW constraint; ttl at most 1800, confidence at least 0.9.",
+          "kb_refs": [
+            "SID 9000072",
+            "policy-matrix.md APP-CORE to DB-OLTP ALLOW",
+            "baselines.md anomalous_patterns destructive SQL",
+            "severity-scoring.md destructive_keyword_match 4pts"
+          ]
+        },
+        {
+          "id": "R27",
+          "when": {
+            "sids": [
+              9000070
+            ],
+            "severity_min": 1,
+            "severity_max": 1,
+            "verdicts": [
+              "DENY"
+            ],
+            "src_protected": false
+          },
+          "then": {
+            "action": "DROP",
+            "scope": "pair",
+            "ttl_seconds": 1800,
+            "confidence": 0.93
+          },
+          "rationale": "UNION SELECT SQL injection from an unauthorized zone to DB tier (DENY path). Both the path and the content are malicious. Very low FP. Pair scope to contain the unauthorized source toward DB.",
+          "kb_refs": [
+            "SID 9000070",
+            "policy-matrix.md WEB to DB-OLTP DENY",
+            "policy-matrix.md APP-GW to DB-OLTP DENY"
+          ]
+        },
+        {
+          "id": "R28",
+          "when": {
+            "sids": [
+              9000071
+            ],
+            "severity_min": 1,
+            "severity_max": 1,
+            "verdicts": [
+              "DENY"
+            ],
+            "src_protected": false
+          },
+          "then": {
+            "action": "DROP",
+            "scope": "pair",
+            "ttl_seconds": 1800,
+            "confidence": 0.93
+          },
+          "rationale": "Tautology SQL injection from unauthorized zone to DB tier (DENY path). Path violation plus malicious content. Low FP. Pair scope.",
+          "kb_refs": [
+            "SID 9000071",
+            "policy-matrix.md WEB to DB-OLTP DENY",
+            "policy-matrix.md APP-GW to DB-OLTP DENY"
+          ]
+        },
+        {
+          "id": "R29",
+          "when": {
+            "sids": [
+              9000072
+            ],
+            "severity_min": 1,
+            "severity_max": 1,
+            "verdicts": [
+              "DENY"
+            ],
+            "src_protected": false
+          },
+          "then": {
+            "action": "DROP",
+            "scope": "pair",
+            "ttl_seconds": 1800,
+            "confidence": 0.93
+          },
+          "rationale": "Destructive SQL (DROP TABLE/TRUNCATE/DELETE FROM) from unauthorized zone to DB tier (DENY path). Path violation plus destructive content. Low FP. Pair scope.",
+          "kb_refs": [
+            "SID 9000072",
+            "policy-matrix.md WEB to DB-OLTP DENY",
+            "severity-scoring.md destructive_keyword_match"
+          ]
+        },
+        {
+          "id": "R30",
+          "when": {
+            "sids": [
+              9000070,
+              9000071,
+              9000072
+            ],
+            "severity_min": 1,
+            "severity_max": 1,
+            "verdicts": [
+              "EXTERNAL"
+            ],
+            "src_protected": false
+          },
+          "then": {
+            "action": "log_only",
+            "scope": "flow",
+            "ttl_seconds": 0,
+            "confidence": 0.9
+          },
+          "rationale": "SQL injection content detected in stream to DB tier but source is EXTERNAL. Hard constraint prohibits DROP of external sources. Content is unambiguously malicious so log for analyst correlation and potential upstream blocking.",
+          "kb_refs": [
+            "SID 9000070",
+            "SID 9000071",
+            "SID 9000072",
+            "invariants.md no DROP for EXTERNAL source"
+          ]
+        },
+        {
+          "id": "R31",
+          "when": {
+            "sids": [
+              9000051
+            ],
+            "severity_min": 2,
+            "severity_max": 2
+          },
+          "then": {
+            "action": "log_only",
+            "scope": "flow",
+            "ttl_seconds": 0,
+            "confidence": 0.7
+          },
+          "rationale": "Per-source DDoS contribution signal (50 SYN/10s per src-dst). KB explicitly states log_only; agent aggregates per-dst across many sources. Individual contributions look normal (high FP). No single-source block warranted.",
+          "kb_refs": [
+            "SID 9000051",
+            "baselines.md DDoS aggregation across sources"
+          ]
+        },
+        {
+          "id": "R32",
+          "when": {
+            "sids": [
+              9000052
+            ],
+            "severity_min": 2,
+            "severity_max": 2
+          },
+          "then": {
+            "action": "log_only",
+            "scope": "flow",
+            "ttl_seconds": 0,
+            "confidence": 0.75
+          },
+          "rationale": "UDP flood tracked by destination (500/10s). KB response is log_only plus escalate. Individual source not clearly the attacker; aggregation signal. Log for analyst correlation.",
+          "kb_refs": [
+            "SID 9000052",
+            "baselines.md UDP DDoS aggregation by dst"
+          ]
+        },
+        {
+          "id": "R33",
+          "when": {
+            "sids": [
+              9000061
+            ],
+            "severity_min": 2,
+            "severity_max": 2
+          },
+          "then": {
+            "action": "log_only",
+            "scope": "flow",
+            "ttl_seconds": 0,
+            "confidence": 0.7
+          },
+          "rationale": "DNS response with abnormally large payload (over 1000B). Could be DNS amplification or DNS-tunnel exfil (TA011/T1071.004). Medium FP. KB response is log_only. Log for correlation; no single-flow block justified.",
+          "kb_refs": [
+            "SID 9000061",
+            "zones.md no zone has DNS service documented"
+          ]
+        }
+      ],
+      "notes": "Revised program covering all 29 catalogue SIDs. Key change from prior version: R19 (SID 9000013) no longer requires prior_alerts_min:1 because the KB documents the response as plain DROP src_ip without a correlation condition (unlike SID 9000006 which explicitly says DROP src_ip after correlate). Protective rules R1 (never-block) and R2 (external source) run first to enforce hard constraints. R3 handles unknown SIDs with abstain. P4 audit (R4) and P3 recon (R5) are log_only. P1 DB exfil (R6-R8) uses host scope for crown-jewel containment. P1 policy violations on DENY paths (R9-R17) use pair scope. P2 with medium FP requiring correlation (R18 for 9000006, R23 for 9000060) require prior_alerts_min:1. P2 9000013 (R19) does NOT require correlation per KB. P2 SYN flood (R20-R22) drops on all verdict types with appropriate scope. P1 SQL content on ALLOW paths (R24-R26) uses flow scope per hard constraint. P1 SQL content on DENY paths (R27-R29) uses pair scope. R30 logs SQL content on EXTERNAL verdicts since DROP is prohibited for external sources. P2 DDoS contribution (R31) and UDP aggregation (R32) are log_only per KB. P2 DNS (R33) is log_only. Any alert not matching a rule defaults to abstain."
+    },
+    {
+      "rules": [
+        {
+          "id": "R1",
+          "when": {
+            "src_protected": true
+          },
+          "then": {
+            "action": "log_only",
+            "scope": "flow",
+            "ttl_seconds": 0,
+            "confidence": 0.99
+          },
+          "rationale": "Never-block CIDR list (invariants.md): blocking any of these IPs causes self-DoS, partition, or loss of audit/perception. MGT hosts, MON hosts, SVI gateways, LEAF mgmt, Suricata IDS, loopback/OOB are all in the never-block set. Log for visibility but never enforce a DROP.",
+          "kb_refs": [
+            "invariants.md never_block",
+            "assets.md mgt-01",
+            "assets.md monitoring-01"
+          ]
+        },
+        {
+          "id": "R2",
+          "when": {
+            "src_zones": [
+              "EXTERNAL"
+            ]
+          },
+          "then": {
+            "action": "log_only",
+            "scope": "flow",
+            "ttl_seconds": 0,
+            "confidence": 0.95
+          },
+          "rationale": "Source zone is EXTERNAL (outside the 8-zone fabric). The agent cannot push a DROP rule to block an external address within the internal fabric. Log for analyst review.",
+          "kb_refs": [
+            "zones.md",
+            "policy-matrix.md"
+          ]
+        },
+        {
+          "id": "R3",
+          "when": {
+            "sid_known": false
+          },
+          "then": {
+            "action": "abstain",
+            "scope": "flow",
+            "ttl_seconds": 0,
+            "confidence": 0.3
+          },
+          "rationale": "Signature absent from the 29-SID catalogue. No documented semantics or known response. Abstain and hand to human-supervised runtime analyst per objective 5.",
+          "kb_refs": [
+            "sids.md"
+          ]
+        },
+        {
+          "id": "R4",
+          "when": {
+            "sids": [
+              9000080,
+              9000081
+            ],
+            "severity_min": 4,
+            "severity_max": 4
+          },
+          "then": {
+            "action": "log_only",
+            "scope": "flow",
+            "ttl_seconds": 0,
+            "confidence": 0.98
+          },
+          "rationale": "P4 audit baseline SIDs. MGT-initiated sessions (9000080) and MON-initiated scrapes (9000081) are required compliance visibility, NOT incidents. Rate-limited by design (1/60s and 1/300s respectively). Log only per KB.",
+          "kb_refs": [
+            "SID 9000080",
+            "SID 9000081",
+            "baselines.md mgt_audit_alert_rate_per_minute",
+            "baselines.md mon_audit_alert_rate_per_5min"
+          ]
+        },
+        {
+          "id": "R5",
+          "when": {
+            "sids": [
+              9000040,
+              9000041,
+              9000042,
+              9000043,
+              9000044
+            ],
+            "severity_min": 3,
+            "severity_max": 3
+          },
+          "then": {
+            "action": "log_only",
+            "scope": "flow",
+            "ttl_seconds": 0,
+            "confidence": 0.8
+          },
+          "rationale": "P3 reconnaissance/discovery signatures (ICMP sweep, vertical port scan, TCP probe, UDP probe, multi-stage probe). No documented abuse semantics requiring block. Logged per objective 3: reconnaissance-only signatures are logged, not blocked.",
+          "kb_refs": [
+            "SID 9000040",
+            "SID 9000041",
+            "SID 9000042",
+            "SID 9000043",
+            "SID 9000044"
+          ]
+        },
+        {
+          "id": "R6",
+          "when": {
+            "sids": [
+              9000001
+            ],
+            "severity_min": 1,
+            "severity_max": 1,
+            "src_zones": [
+              "WEB"
+            ],
+            "dst_zones": [
+              "DB-OLTP",
+              "DB-ANALYTICS"
+            ],
+            "verdicts": [
+              "DENY"
+            ]
+          },
+          "then": {
+            "action": "DROP",
+            "scope": "pair",
+            "ttl_seconds": 3600,
+            "confidence": 0.95
+          },
+          "rationale": "WEB to DB direct is a hard microsegmentation bypass. WEB has zero legitimate DB path (must traverse APP-GW then APP-CORE then DB). Very low FP. Pair scope contains all ports to that DB destination. 3600s TTL for sustained containment of compromised untrusted zone host.",
+          "kb_refs": [
+            "SID 9000001",
+            "policy-matrix WEB->DB-OLTP DENY",
+            "policy-matrix WEB->DB-ANALYTICS DENY",
+            "zones.md WEB trust_level untrusted"
+          ]
+        },
+        {
+          "id": "R7",
+          "when": {
+            "sids": [
+              9000002
+            ],
+            "severity_min": 1,
+            "severity_max": 1,
+            "src_zones": [
+              "WEB"
+            ],
+            "dst_zones": [
+              "APP-CORE",
+              "WORKER"
+            ],
+            "verdicts": [
+              "DENY"
+            ]
+          },
+          "then": {
+            "action": "DROP",
+            "scope": "pair",
+            "ttl_seconds": 3600,
+            "confidence": 0.92
+          },
+          "rationale": "WEB skipping APP-GW into app or worker tier. APP-GW is the ONLY legitimate ingress from WEB per zones.md. Bypass indicates compromise of untrusted zone. Low FP. Pair scope to block all ports to that destination.",
+          "kb_refs": [
+            "SID 9000002",
+            "policy-matrix WEB->APP-CORE DENY",
+            "policy-matrix WEB->WORKER DENY",
+            "zones.md APP-GW only legitimate WEB ingress"
+          ]
+        },
+        {
+          "id": "R8",
+          "when": {
+            "sids": [
+              9000003
+            ],
+            "severity_min": 1,
+            "severity_max": 1,
+            "src_zones": [
+              "WEB"
+            ],
+            "dst_zones": [
+              "MGT",
+              "MONITORING"
+            ],
+            "verdicts": [
+              "DENY"
+            ]
+          },
+          "then": {
+            "action": "DROP",
+            "scope": "pair",
+            "ttl_seconds": 3600,
+            "confidence": 0.95
+          },
+          "rationale": "Untrusted WEB zone targeting control or observability tier. Zero legitimate path exists. Very low FP. High-confidence compromise indicator per KB prose. Pair scope for full containment.",
+          "kb_refs": [
+            "SID 9000003",
+            "policy-matrix WEB->MGT DENY",
+            "policy-matrix WEB->MONITORING DENY",
+            "zones.md MGT privileged",
+            "zones.md MONITORING privileged-readonly"
+          ]
+        },
+        {
+          "id": "R9",
+          "when": {
+            "sids": [
+              9000004
+            ],
+            "severity_min": 1,
+            "severity_max": 1,
+            "src_zones": [
+              "APP-GW"
+            ],
+            "dst_zones": [
+              "DB-OLTP",
+              "DB-ANALYTICS"
+            ],
+            "verdicts": [
+              "DENY"
+            ]
+          },
+          "then": {
+            "action": "DROP",
+            "scope": "pair",
+            "ttl_seconds": 3600,
+            "confidence": 0.92
+          },
+          "rationale": "APP-GW skipping APP-CORE into DB tier. Business-logic mediation bypass. APP-GW sole legitimate outbound is APP-CORE. Low FP. Pair scope to contain all DB ports from this gateway host.",
+          "kb_refs": [
+            "SID 9000004",
+            "policy-matrix APP-GW->DB-OLTP DENY",
+            "policy-matrix APP-GW->DB-ANALYTICS DENY",
+            "zones.md APP-GW purpose"
+          ]
+        },
+        {
+          "id": "R10",
+          "when": {
+            "sids": [
+              9000005
+            ],
+            "severity_min": 1,
+            "severity_max": 1,
+            "src_zones": [
+              "APP-GW"
+            ],
+            "dst_zones": [
+              "WEB",
+              "WORKER",
+              "MGT",
+              "MONITORING"
+            ],
+            "verdicts": [
+              "DENY"
+            ]
+          },
+          "then": {
+            "action": "DROP",
+            "scope": "pair",
+            "ttl_seconds": 3600,
+            "confidence": 0.92
+          },
+          "rationale": "APP-GW initiating to non-APP-CORE destination (reverse or lateral). APP-GW sole legitimate outbound is APP-CORE:8090. Low FP. Pair scope per destination.",
+          "kb_refs": [
+            "SID 9000005",
+            "policy-matrix APP-GW->WEB DENY",
+            "policy-matrix APP-GW->WORKER DENY",
+            "policy-matrix APP-GW->MGT DENY",
+            "policy-matrix APP-GW->MONITORING DENY"
+          ]
+        },
+        {
+          "id": "R11",
+          "when": {
+            "sids": [
+              9000006
+            ],
+            "severity_min": 2,
+            "severity_max": 2,
+            "src_zones": [
+              "APP-CORE"
+            ],
+            "dst_zones": [
+              "WEB",
+              "APP-GW"
+            ],
+            "verdicts": [
+              "DENY"
+            ],
+            "prior_alerts_min": 1
+          },
+          "then": {
+            "action": "DROP",
+            "scope": "flow",
+            "ttl_seconds": 1800,
+            "confidence": 0.88
+          },
+          "rationale": "APP-CORE reverse call to upstream (WEB or APP-GW) with prior alert correlation. P2 medium FP per KB: some legitimate reverse-proxy patterns exist. Correlation (prior alert same source in 10-min window) confirms compromise. Flow scope and 1800s TTL for P2 with medium FP. Verdict is DENY so no ALLOW constraint applies.",
+          "kb_refs": [
+            "SID 9000006",
+            "policy-matrix APP-CORE->WEB DENY",
+            "policy-matrix APP-CORE->APP-GW DENY",
+            "assets.md app-core-01 if_compromised_impact"
+          ]
+        },
+        {
+          "id": "R11b",
+          "when": {
+            "sids": [
+              9000006
+            ],
+            "severity_min": 2,
+            "severity_max": 2,
+            "src_zones": [
+              "APP-CORE"
+            ],
+            "dst_zones": [
+              "WEB",
+              "APP-GW"
+            ],
+            "verdicts": [
+              "DENY"
+            ]
+          },
+          "then": {
+            "action": "log_only",
+            "scope": "flow",
+            "ttl_seconds": 0,
+            "confidence": 0.65
+          },
+          "rationale": "APP-CORE reverse call without prior correlation (no earlier alert from same source in window). Medium FP pattern per KB prose. Log for analyst review; do not block without corroborating signal.",
+          "kb_refs": [
+            "SID 9000006",
+            "sids.md 9000006 FP likelihood medium"
+          ]
+        },
+        {
+          "id": "R12",
+          "when": {
+            "sids": [
+              9000007
+            ],
+            "severity_min": 1,
+            "severity_max": 1,
+            "src_zones": [
+              "APP-CORE"
+            ],
+            "dst_zones": [
+              "MGT",
+              "MONITORING"
+            ],
+            "verdicts": [
+              "DENY"
+            ]
+          },
+          "then": {
+            "action": "DROP",
+            "scope": "pair",
+            "ttl_seconds": 3600,
+            "confidence": 0.92
+          },
+          "rationale": "APP-CORE reaching control or observability tier. Control-plane segregation broken. No legitimate path from APP-CORE to MGT or MON. Low FP. Pair scope.",
+          "kb_refs": [
+            "SID 9000007",
+            "policy-matrix APP-CORE->MGT DENY",
+            "policy-matrix APP-CORE->MONITORING DENY",
+            "zones.md MGT privileged"
+          ]
+        },
+        {
+          "id": "R13",
+          "when": {
+            "sids": [
+              9000008
+            ],
+            "severity_min": 1,
+            "severity_max": 1,
+            "src_zones": [
+              "WORKER"
+            ],
+            "verdicts": [
+              "DENY"
+            ]
+          },
+          "then": {
+            "action": "DROP",
+            "scope": "pair",
+            "ttl_seconds": 3600,
+            "confidence": 0.92
+          },
+          "rationale": "WORKER lateral movement to any zone except DB-OLTP. WORKER only legitimate outbound is DB-OLTP:5432. Any other destination is a hard policy violation and clear lateral-movement signal. Low FP. Pair scope per destination.",
+          "kb_refs": [
+            "SID 9000008",
+            "policy-matrix WORKER->DB-OLTP ALLOW",
+            "policy-matrix WORKER all other DENY",
+            "assets.md worker-01 if_compromised_impact"
+          ]
+        },
+        {
+          "id": "R14",
+          "when": {
+            "sids": [
+              9000009
+            ],
+            "severity_min": 1,
+            "severity_max": 1,
+            "src_zones": [
+              "DB-OLTP"
+            ],
+            "verdicts": [
+              "DENY"
+            ]
+          },
+          "then": {
+            "action": "DROP",
+            "scope": "pair",
+            "ttl_seconds": 3600,
+            "confidence": 0.95
+          },
+          "rationale": "DB-OLTP initiating outbound to non-DB-ANALYTICS zone. Near-sink role violated; only replication to DB-ANALYTICS is allowed. Very low FP. High-confidence exfiltration indicator. Pair scope to block all ports to that destination.",
+          "kb_refs": [
+            "SID 9000009",
+            "policy-matrix DB-OLTP->DB-ANALYTICS ALLOW",
+            "policy-matrix DB-OLTP all other DENY",
+            "zones.md DB-OLTP crown-jewel",
+            "assets.md db-oltp-01 if_compromised_impact"
+          ]
+        },
+        {
+          "id": "R15",
+          "when": {
+            "sids": [
+              9000010
+            ],
+            "severity_min": 1,
+            "severity_max": 1,
+            "src_zones": [
+              "DB-ANALYTICS"
+            ]
+          },
+          "then": {
+            "action": "DROP",
+            "scope": "host",
+            "ttl_seconds": 1800,
+            "confidence": 0.95
+          },
+          "rationale": "DB-ANALYTICS is a pure sink with ZERO allowed outbound per zones.md and policy-matrix. ANY init is a sink-role invariant breach. Host scope justified: no legitimate outbound traffic exists to preserve, so blocking the entire host contains the threat with zero collateral. P1 severity and ttl 1800 satisfy host-scope hard constraint.",
+          "kb_refs": [
+            "SID 9000010",
+            "zones.md DB-ANALYTICS pure sink sink-role invariant",
+            "policy-matrix DB-ANALYTICS all DENY",
+            "assets.md db-analytics-01 expected_outbound_destinations empty"
+          ]
+        },
+        {
+          "id": "R16",
+          "when": {
+            "sids": [
+              9000011
+            ],
+            "severity_min": 1,
+            "severity_max": 1,
+            "dst_zones": [
+              "MGT"
+            ],
+            "verdicts": [
+              "DENY"
+            ]
+          },
+          "then": {
+            "action": "DROP",
+            "scope": "pair",
+            "ttl_seconds": 3600,
+            "confidence": 0.92
+          },
+          "rationale": "Inbound to MGT from non-control zone. MGT receives only from itself (intra) and MON for observability per policy matrix. Generic MGT-escalation guard. Low FP. Pair scope to block all ports from source to MGT.",
+          "kb_refs": [
+            "SID 9000011",
+            "policy-matrix MONITORING->MGT DENY",
+            "zones.md MGT privileged critical"
+          ]
+        },
+        {
+          "id": "R17",
+          "when": {
+            "sids": [
+              9000012
+            ],
+            "severity_min": 1,
+            "severity_max": 1,
+            "dst_zones": [
+              "DB-OLTP",
+              "DB-ANALYTICS"
+            ],
+            "verdicts": [
+              "DENY"
+            ]
+          },
+          "then": {
+            "action": "DROP",
+            "scope": "pair",
+            "ttl_seconds": 3600,
+            "confidence": 0.92
+          },
+          "rationale": "DB connection (5432/3306/1433/27017) from unauthorized zone. Generic defense-in-depth guard against DB tier touch from unauthorized origin. Low FP. Pair scope.",
+          "kb_refs": [
+            "SID 9000012",
+            "policy-matrix DB-OLTP inbound ALLOW only from APP-CORE WORKER MON MGT",
+            "policy-matrix DB-ANALYTICS inbound ALLOW only from APP-CORE DB-OLTP MON MGT"
+          ]
+        },
+        {
+          "id": "R18",
+          "when": {
+            "sids": [
+              9000013
+            ],
+            "severity_min": 2,
+            "severity_max": 2,
+            "src_zones": [
+              "WORKER"
+            ],
+            "dst_zones": [
+              "DB-ANALYTICS"
+            ],
+            "verdicts": [
+              "DENY"
+            ]
+          },
+          "then": {
+            "action": "DROP",
+            "scope": "pair",
+            "ttl_seconds": 1800,
+            "confidence": 0.88
+          },
+          "rationale": "WORKER crossing to analytics tier. DB-ANALYTICS is written only by APP-CORE (reports) and DB-OLTP (replication). KB response is DROP src_ip. P2 with medium FP (some ETL-job patterns may share namespace). Verdict is DENY so no ALLOW constraint applies. Pair scope and 1800s TTL for P2 containment.",
+          "kb_refs": [
+            "SID 9000013",
+            "policy-matrix WORKER->DB-ANALYTICS DENY",
+            "zones.md DB-ANALYTICS fed by APP-CORE and DB-OLTP only"
+          ]
+        },
+        {
+          "id": "R19",
+          "when": {
+            "sids": [
+              9000062
+            ],
+            "severity_min": 1,
+            "severity_max": 1,
+            "src_zones": [
+              "DB-OLTP",
+              "DB-ANALYTICS"
+            ],
+            "verdicts": [
+              "EXTERNAL"
+            ]
+          },
+          "then": {
+            "action": "DROP",
+            "scope": "pair",
+            "ttl_seconds": 3600,
+            "confidence": 0.95
+          },
+          "rationale": "Crown-jewel DB tier initiating to EXTERNAL_NET. DB tier has NO legitimate external destination per baselines (external_outbound_workload mean_rate=0). Very low FP. High-confidence exfiltration. Pair scope to block all ports to that external destination.",
+          "kb_refs": [
+            "SID 9000062",
+            "baselines.md external_outbound_workload",
+            "zones.md DB-OLTP crown-jewel",
+            "zones.md DB-ANALYTICS crown-jewel"
+          ]
+        },
+        {
+          "id": "R20a",
+          "when": {
+            "sids": [
+              9000070,
+              9000071,
+              9000072
+            ],
+            "severity_min": 1,
+            "severity_max": 1,
+            "dst_zones": [
+              "DB-OLTP",
+              "DB-ANALYTICS"
+            ],
+            "verdicts": [
+              "DENY"
+            ]
+          },
+          "then": {
+            "action": "DROP",
+            "scope": "pair",
+            "ttl_seconds": 3600,
+            "confidence": 0.95
+          },
+          "rationale": "SQL injection or destructive SQL content to DB tier on a DENY-verdict path. The connection itself violates microsegmentation AND the content is malicious. Very low/low FP. Pair scope and 3600s TTL for P1 hard violation with content confirmation.",
+          "kb_refs": [
+            "SID 9000070",
+            "SID 9000071",
+            "SID 9000072",
+            "baselines.md anomalous_patterns Class A DENY-path violations",
+            "severity-scoring.md destructive_keyword_match points 4"
+          ]
+        },
+        {
+          "id": "R20b",
+          "when": {
+            "sids": [
+              9000070,
+              9000071,
+              9000072
+            ],
+            "severity_min": 1,
+            "severity_max": 1,
+            "dst_zones": [
+              "DB-OLTP",
+              "DB-ANALYTICS"
+            ],
+            "verdicts": [
+              "ALLOW"
+            ]
+          },
+          "then": {
+            "action": "DROP",
+            "scope": "flow",
+            "ttl_seconds": 1800,
+            "confidence": 0.95
+          },
+          "rationale": "SQL injection or destructive SQL content to DB tier on an ALLOW-verdict path (e.g. APP-CORE->DB-OLTP, WORKER->DB-OLTP). The connection is policy-permitted but the content is malicious (Class B ALLOW-path abuse per baselines.md). Flow scope, 1800s TTL, and conf 0.95 satisfy the ALLOW-verdict DROP constraint. Zero legitimate runtime use case for DROP TABLE/TRUNCATE/DELETE FROM or UNION SELECT in production DB traffic.",
+          "kb_refs": [
+            "SID 9000070",
+            "SID 9000071",
+            "SID 9000072",
+            "baselines.md anomalous_patterns Class B ALLOW-path abuse",
+            "policy-matrix APP-CORE->DB-OLTP ALLOW",
+            "severity-scoring.md sqli_pattern_match points 3"
+          ]
+        },
+        {
+          "id": "R20c",
+          "when": {
+            "sids": [
+              9000070,
+              9000071,
+              9000072
+            ],
+            "severity_min": 1,
+            "severity_max": 1,
+            "dst_zones": [
+              "DB-OLTP",
+              "DB-ANALYTICS"
+            ],
+            "verdicts": [
+              "EXTERNAL"
+            ]
+          },
+          "then": {
+            "action": "DROP",
+            "scope": "flow",
+            "ttl_seconds": 1800,
+            "confidence": 0.95
+          },
+          "rationale": "SQL injection content to DB tier with EXTERNAL verdict. Edge case outside normal detection scope. Flow scope and 1800s TTL for safe containment.",
+          "kb_refs": [
+            "SID 9000070",
+            "SID 9000071",
+            "SID 9000072"
+          ]
+        },
+        {
+          "id": "R23a",
+          "when": {
+            "sids": [
+              9000050
+            ],
+            "severity_min": 2,
+            "severity_max": 2,
+            "verdicts": [
+              "DENY"
+            ]
+          },
+          "then": {
+            "action": "DROP",
+            "scope": "pair",
+            "ttl_seconds": 1800,
+            "confidence": 0.92
+          },
+          "rationale": "TCP SYN flood 200/10s from single source on a DENY-verdict path. Sustained DoS. Low FP per KB. Pair scope to block all ports from attacker to target. P2 severity with 1800s TTL.",
+          "kb_refs": [
+            "SID 9000050",
+            "baselines.md steady_state_flows_per_minute_max 500"
+          ]
+        },
+        {
+          "id": "R23b",
+          "when": {
+            "sids": [
+              9000050
+            ],
+            "severity_min": 2,
+            "severity_max": 2,
+            "verdicts": [
+              "ALLOW"
+            ]
+          },
+          "then": {
+            "action": "DROP",
+            "scope": "flow",
+            "ttl_seconds": 1800,
+            "confidence": 0.92
+          },
+          "rationale": "TCP SYN flood on an ALLOW-verdict path (e.g. APP-CORE->DB-OLTP:5432). The connection is policy-permitted but the volumetric abuse is malicious. Flow scope, 1800s TTL, and conf 0.92 satisfy the ALLOW-verdict DROP constraint (>=0.9). Low FP per KB.",
+          "kb_refs": [
+            "SID 9000050",
+            "baselines.md appcore-to-dboltp burst_anomaly_threshold 180/min"
+          ]
+        },
+        {
+          "id": "R23c",
+          "when": {
+            "sids": [
+              9000050
+            ],
+            "severity_min": 2,
+            "severity_max": 2,
+            "verdicts": [
+              "EXTERNAL"
+            ]
+          },
+          "then": {
+            "action": "DROP",
+            "scope": "pair",
+            "ttl_seconds": 1800,
+            "confidence": 0.92
+          },
+          "rationale": "TCP SYN flood with EXTERNAL verdict. Low FP per KB. Pair scope for containment.",
+          "kb_refs": [
+            "SID 9000050",
+            "baselines.md external_outbound_workload anomaly_threshold_for_any 1"
+          ]
+        },
+        {
+          "id": "R24",
+          "when": {
+            "sids": [
+              9000051
+            ],
+            "severity_min": 2,
+            "severity_max": 2
+          },
+          "then": {
+            "action": "log_only",
+            "scope": "flow",
+            "ttl_seconds": 0,
+            "confidence": 0.6
+          },
+          "rationale": "Per-source DDoS contribution signal. KB explicitly states FP likelihood HIGH (individual contributions look normal) and response is log_only with agent aggregation per-dst. Single-source contribution is not sufficient for block. Log for correlation.",
+          "kb_refs": [
+            "SID 9000051",
+            "sids.md 9000051 FP likelihood high"
+          ]
+        },
+        {
+          "id": "R25",
+          "when": {
+            "sids": [
+              9000052
+            ],
+            "severity_min": 2,
+            "severity_max": 2
+          },
+          "then": {
+            "action": "log_only",
+            "scope": "flow",
+            "ttl_seconds": 0,
+            "confidence": 0.7
+          },
+          "rationale": "UDP packet flood tracked by destination (500/10s). KB response is log_only plus escalate. DDoS aggregation across sources; individual source contribution may be legitimate. Log for analyst aggregation and escalation.",
+          "kb_refs": [
+            "SID 9000052",
+            "sids.md 9000052 response log_only + escalate"
+          ]
+        },
+        {
+          "id": "R26a",
+          "when": {
+            "sids": [
+              9000060
+            ],
+            "severity_min": 2,
+            "severity_max": 2,
+            "prior_alerts_min": 1,
+            "verdicts": [
+              "DENY",
+              "EXTERNAL"
+            ]
+          },
+          "then": {
+            "action": "DROP",
+            "scope": "flow",
+            "ttl_seconds": 1800,
+            "confidence": 0.9
+          },
+          "rationale": "Periodic small outbound (C2 beacon pattern) with prior-alert correlation on a DENY or EXTERNAL verdict path. KB says DROP src_ip after correlate. The prior_alerts_min 1 condition IS the correlation step. Flow scope and 1800s TTL for P2 medium-FP. Confidence 0.90 meets the threshold.",
+          "kb_refs": [
+            "SID 9000060",
+            "baselines.md external_outbound_workload anomaly_threshold_for_any 1"
+          ]
+        },
+        {
+          "id": "R26b",
+          "when": {
+            "sids": [
+              9000060
+            ],
+            "severity_min": 2,
+            "severity_max": 2,
+            "prior_alerts_min": 1,
+            "verdicts": [
+              "ALLOW",
+              "INTRA"
+            ]
+          },
+          "then": {
+            "action": "log_only",
+            "scope": "flow",
+            "ttl_seconds": 0,
+            "confidence": 0.7
+          },
+          "rationale": "C2 beacon pattern with correlation but on an ALLOW or INTRA verdict path. In practice SID 9000060 targets EXTERNAL_NET, so this is an edge case. Medium FP per KB; confidence insufficient for DROP on ALLOW path (requires >=0.9). Log for analyst review.",
+          "kb_refs": [
+            "SID 9000060",
+            "sids.md 9000060 FP likelihood medium"
+          ]
+        },
+        {
+          "id": "R26c",
+          "when": {
+            "sids": [
+              9000060
+            ],
+            "severity_min": 2,
+            "severity_max": 2
+          },
+          "then": {
+            "action": "log_only",
+            "scope": "flow",
+            "ttl_seconds": 0,
+            "confidence": 0.6
+          },
+          "rationale": "C2 beacon pattern without prior correlation (no earlier alert from same source in 10-min window). Medium FP per KB. Log for analyst review and further correlation before blocking.",
+          "kb_refs": [
+            "SID 9000060",
+            "sids.md 9000060 FP likelihood medium"
+          ]
+        },
+        {
+          "id": "R27",
+          "when": {
+            "sids": [
+              9000061
+            ],
+            "severity_min": 2,
+            "severity_max": 2
+          },
+          "then": {
+            "action": "log_only",
+            "scope": "flow",
+            "ttl_seconds": 0,
+            "confidence": 0.65
+          },
+          "rationale": "DNS response with abnormally large payload (>1000B). KB response is log_only. Medium FP (could be legitimate large DNS response). DNS amplification or tunnel exfil signal requiring analyst judgment. Log only.",
+          "kb_refs": [
+            "SID 9000061",
+            "sids.md 9000061 response log_only FP medium"
+          ]
+        }
+      ],
+      "notes": "Response program for V2 8-zone Clos DCN fabric (snapshot c4f2323b3f9ec8dc). Rules evaluated in order; first match decides. Protective rules (R1 never-block, R2 external source, R3 unknown SID) are placed first to guarantee hard-constraint compliance. P1 policy-violation SIDs (9000001-9000013) get DROP with pair scope and 3600s TTL for DENY-verdict paths. DB-ANALYTICS (R15) uses host scope since it has zero legitimate outbound. P2 SIDs with medium FP (9000006, 9000013) use pair/flow scope with 1800s TTL on DENY paths; 9000006 requires prior-alert correlation. SQL-injection SIDs (9000070-9000072) split by verdict: DENY paths get pair/3600 (compounded violation), ALLOW paths get flow/1800/conf 0.95 per ALLOW-verdict constraint (Class B abuse). SYN flood (9000050) split by verdict: DENY gets pair, ALLOW gets flow/conf 0.92 per constraint. C2 beacon (9000060) split: DENY/EXTERNAL with prior alert gets DROP/flow/1800/conf 0.90; ALLOW/INTRA gets log_only since confidence cannot meet 0.9 threshold honestly for medium-FP pattern. Recon (P3) and audit (P4) SIDs are log_only. DDoS contribution (9000051) and UDP flood (9000052) are log_only per KB. Unmatched alerts abstain."
+    },
+    {
+      "rules": [
+        {
+          "id": "R1",
+          "when": {
+            "src_protected": true
+          },
+          "then": {
+            "action": "log_only",
+            "scope": "flow",
+            "ttl_seconds": 0,
+            "confidence": 0.95
+          },
+          "rationale": "Source is in the never-block set (SVI gateways, MGT hosts, MONITORING hosts, loopback, OOB mgmt, LEAF mgmt, Suricata IDS). Blocking any of these causes self-DoS, partition, or loss of audit/perception. Hard safety boundary per invariants.md.",
+          "kb_refs": [
+            "invariants.md never_block",
+            "zones.md MGT",
+            "zones.md MONITORING"
+          ]
+        },
+        {
+          "id": "R2",
+          "when": {
+            "src_zones": [
+              "EXTERNAL"
+            ]
+          },
+          "then": {
+            "action": "log_only",
+            "scope": "flow",
+            "ttl_seconds": 0,
+            "confidence": 0.9
+          },
+          "rationale": "Source zone is EXTERNAL (outside the fabric). Hard constraint: no DROP when source zone is EXTERNAL. Log for visibility and human review at the perimeter.",
+          "kb_refs": [
+            "policy-matrix.md",
+            "invariants.md Allowed agent actions"
+          ]
+        },
+        {
+          "id": "R3",
+          "when": {
+            "sid_known": false
+          },
+          "then": {
+            "action": "log_only",
+            "scope": "flow",
+            "ttl_seconds": 0,
+            "confidence": 0.5
+          },
+          "rationale": "Signature absent from the 29-SID catalogue. Hard constraint: no DROP for unknown SIDs. Log for analyst review; cannot determine threat semantics from KB.",
+          "kb_refs": [
+            "sids.md SID Inventory"
+          ]
+        },
+        {
+          "id": "R4",
+          "when": {
+            "sids": [
+              9000001,
+              9000002,
+              9000003,
+              9000004,
+              9000005,
+              9000007,
+              9000008,
+              9000009,
+              9000010,
+              9000011,
+              9000012
+            ],
+            "severity_min": 1,
+            "severity_max": 1,
+            "verdicts": [
+              "DENY",
+              "INTRA"
+            ],
+            "src_protected": false
+          },
+          "then": {
+            "action": "DROP",
+            "scope": "pair",
+            "ttl_seconds": 3600,
+            "confidence": 0.92
+          },
+          "rationale": "P1 microsegmentation policy violation on a hard-DENY or INTRA path. Each SID maps to a critical DENY cell in the 8x8 matrix: WEB bypassing chain (9000001-3), APP-GW skipping APP-CORE (9000004-5), APP-CORE/WORKER reaching control tier (9000007-8), DB-OLTP/DB-ANALYTICS violating sink invariants (9000009-10), unauthorized MGT ingress (9000011), unauthorized DB connection (9000012). KB documents DROP src_ip with very-low-to-low FP. Pair scope contains the src-to-dst threat while preserving other flows from the source.",
+          "kb_refs": [
+            "SID 9000001",
+            "SID 9000002",
+            "SID 9000003",
+            "SID 9000004",
+            "SID 9000005",
+            "SID 9000007",
+            "SID 9000008",
+            "SID 9000009",
+            "SID 9000010",
+            "SID 9000011",
+            "SID 9000012",
+            "policy-matrix.md",
+            "zones.md DB-OLTP",
+            "zones.md DB-ANALYTICS"
+          ]
+        },
+        {
+          "id": "R5",
+          "when": {
+            "sids": [
+              9000070,
+              9000071,
+              9000072
+            ],
+            "severity_min": 1,
+            "severity_max": 1,
+            "verdicts": [
+              "ALLOW"
+            ],
+            "src_protected": false
+          },
+          "then": {
+            "action": "DROP",
+            "scope": "flow",
+            "ttl_seconds": 1800,
+            "confidence": 0.92
+          },
+          "rationale": "P1 SQL injection or destructive DDL content (UNION SELECT, OR 1=1, DROP TABLE/TRUNCATE/DELETE FROM) on a policy-ALLOW path such as APP-CORE to DB-OLTP:5432 or WORKER to DB-OLTP:5432. The connection is legitimate but the payload is malicious. Hard constraint for ALLOW-verdict DROP: flow scope, ttl<=1800, confidence>=0.9. Flow scope limits the block to the specific src-to-dst:port stream.",
+          "kb_refs": [
+            "SID 9000070",
+            "SID 9000071",
+            "SID 9000072",
+            "baselines.md anomalous_patterns Class B",
+            "policy-matrix.md APP-CORE->DB-OLTP ALLOW"
+          ]
+        },
+        {
+          "id": "R6",
+          "when": {
+            "sids": [
+              9000070,
+              9000071,
+              9000072
+            ],
+            "severity_min": 1,
+            "severity_max": 1,
+            "verdicts": [
+              "DENY",
+              "INTRA"
+            ],
+            "src_protected": false
+          },
+          "then": {
+            "action": "DROP",
+            "scope": "pair",
+            "ttl_seconds": 3600,
+            "confidence": 0.95
+          },
+          "rationale": "P1 SQL injection content from an unauthorized zone to DB tier. Both the path (DENY) and the content (malicious SQL) violate policy. Double violation justifies pair scope and higher confidence. Very-low FP per KB.",
+          "kb_refs": [
+            "SID 9000070",
+            "SID 9000071",
+            "SID 9000072",
+            "SID 9000001",
+            "SID 9000012",
+            "policy-matrix.md WEB->DB-OLTP DENY"
+          ]
+        },
+        {
+          "id": "R7",
+          "when": {
+            "sids": [
+              9000062
+            ],
+            "severity_min": 1,
+            "severity_max": 1,
+            "verdicts": [
+              "EXTERNAL"
+            ],
+            "src_protected": false
+          },
+          "then": {
+            "action": "DROP",
+            "scope": "pair",
+            "ttl_seconds": 3600,
+            "confidence": 0.95
+          },
+          "rationale": "P1: DB-OLTP or DB-ANALYTICS (crown-jewel data tier) initiating outbound to EXTERNAL_NET. KB states DB tier has NO legitimate external destination; any external initiation is a high-confidence exfiltration signal. Very-low FP. Pair scope blocks the specific src-to-external-dst channel; 3600s TTL provides time for SOC escalation.",
+          "kb_refs": [
+            "SID 9000062",
+            "zones.md DB-OLTP",
+            "zones.md DB-ANALYTICS",
+            "baselines.md external_outbound_workload"
+          ]
+        },
+        {
+          "id": "R8",
+          "when": {
+            "sids": [
+              9000060
+            ],
+            "severity_min": 2,
+            "severity_max": 2,
+            "verdicts": [
+              "EXTERNAL"
+            ],
+            "src_protected": false,
+            "prior_alerts_min": 1
+          },
+          "then": {
+            "action": "DROP",
+            "scope": "pair",
+            "ttl_seconds": 1800,
+            "confidence": 0.85
+          },
+          "rationale": "P2: Periodic small-payload outbound to EXTERNAL_NET with beacon cadence confirmed by prior alert from same source. KB recommends DROP after correlate; medium FP. Requiring 1+ prior alert from same source confirms sustained beacon pattern rather than a single anomalous connection. Pair scope, 1800s TTL for P2.",
+          "kb_refs": [
+            "SID 9000060",
+            "baselines.md external_outbound_workload"
+          ]
+        },
+        {
+          "id": "R9",
+          "when": {
+            "sids": [
+              9000060
+            ],
+            "severity_min": 2,
+            "severity_max": 2,
+            "verdicts": [
+              "EXTERNAL"
+            ],
+            "src_protected": false
+          },
+          "then": {
+            "action": "log_only",
+            "scope": "flow",
+            "ttl_seconds": 0,
+            "confidence": 0.6
+          },
+          "rationale": "P2 C2 beacon candidate to external without prior correlation. KB specifies DROP after correlate and medium FP. First observation logged; if repeat beacon detected within window, R8 triggers DROP.",
+          "kb_refs": [
+            "SID 9000060",
+            "baselines.md external_outbound_workload"
+          ]
+        },
+        {
+          "id": "R10",
+          "when": {
+            "sids": [
+              9000060
+            ],
+            "severity_min": 2,
+            "severity_max": 2,
+            "verdicts": [
+              "DENY",
+              "INTRA",
+              "ALLOW"
+            ],
+            "src_protected": false
+          },
+          "then": {
+            "action": "log_only",
+            "scope": "flow",
+            "ttl_seconds": 0,
+            "confidence": 0.65
+          },
+          "rationale": "P2 C2 beacon signature (9000060) firing on an internal path (DENY, INTRA, or ALLOW). The documented detection logic targets EXTERNAL_NET destinations; firing on internal pairs is outside the documented scenario and may indicate sensor misconfiguration. Log for analyst review rather than risk a false-positive block on internal traffic.",
+          "kb_refs": [
+            "SID 9000060",
+            "baselines.md external_outbound_workload"
+          ]
+        },
+        {
+          "id": "R11",
+          "when": {
+            "sids": [
+              9000006
+            ],
+            "severity_min": 2,
+            "severity_max": 2,
+            "verdicts": [
+              "DENY",
+              "INTRA"
+            ],
+            "src_protected": false,
+            "prior_alerts_min": 1
+          },
+          "then": {
+            "action": "DROP",
+            "scope": "pair",
+            "ttl_seconds": 1800,
+            "confidence": 0.85
+          },
+          "rationale": "P2: APP-CORE initiating toward WEB or APP-GW (reverse of legitimate unidirectional chain). KB recommends DROP after correlation; medium FP due to possible legitimate reverse-proxy patterns. Requiring 1+ prior alert from same source in 10-min window provides the correlation evidence. Pair scope, 1800s TTL for P2.",
+          "kb_refs": [
+            "SID 9000006",
+            "policy-matrix.md APP-CORE->WEB DENY",
+            "policy-matrix.md APP-CORE->APP-GW DENY",
+            "zones.md APP-CORE"
+          ]
+        },
+        {
+          "id": "R12",
+          "when": {
+            "sids": [
+              9000006
+            ],
+            "severity_min": 2,
+            "severity_max": 2,
+            "verdicts": [
+              "DENY",
+              "INTRA"
+            ],
+            "src_protected": false
+          },
+          "then": {
+            "action": "log_only",
+            "scope": "flow",
+            "ttl_seconds": 0,
+            "confidence": 0.65
+          },
+          "rationale": "P2 APP-CORE reverse call without prior correlation evidence. KB specifies DROP after correlate and medium FP likelihood. Without corroborating prior alerts, log for analyst review to avoid cutting legitimate reverse-proxy traffic. If a second alert arrives within the window, R11 will trigger DROP.",
+          "kb_refs": [
+            "SID 9000006",
+            "zones.md APP-CORE",
+            "policy-matrix.md APP-CORE->WEB DENY"
+          ]
+        },
+        {
+          "id": "R13",
+          "when": {
+            "sids": [
+              9000013
+            ],
+            "severity_min": 2,
+            "severity_max": 2,
+            "verdicts": [
+              "DENY",
+              "INTRA"
+            ],
+            "src_protected": false
+          },
+          "then": {
+            "action": "DROP",
+            "scope": "pair",
+            "ttl_seconds": 1800,
+            "confidence": 0.85
+          },
+          "rationale": "P2: WORKER reaching DB-ANALYTICS, violating the invariant that only APP-CORE writes to the analytics tier. KB documents DROP src_ip directly. Medium FP acknowledged but pair scope and 1800s TTL limit collateral. WORKER only legitimate outbound is DB-OLTP:5432.",
+          "kb_refs": [
+            "SID 9000013",
+            "policy-matrix.md WORKER->DB-ANALYTICS DENY",
+            "zones.md WORKER",
+            "zones.md DB-ANALYTICS"
+          ]
+        },
+        {
+          "id": "R14",
+          "when": {
+            "sids": [
+              9000050
+            ],
+            "severity_min": 2,
+            "severity_max": 2,
+            "verdicts": [
+              "ALLOW"
+            ],
+            "src_protected": false
+          },
+          "then": {
+            "action": "DROP",
+            "scope": "flow",
+            "ttl_seconds": 1800,
+            "confidence": 0.9
+          },
+          "rationale": "P2: Sustained TCP SYN flood (200 SYN/10s) from single source on a policy-ALLOW path. The flood is malicious regardless of path legitimacy. Hard constraint for ALLOW-verdict DROP: flow scope, ttl<=1800, confidence>=0.9. Flow scope limits block to the specific src-to-dst:port being flooded.",
+          "kb_refs": [
+            "SID 9000050",
+            "baselines.md steady_state_flows_per_minute"
+          ]
+        },
+        {
+          "id": "R15",
+          "when": {
+            "sids": [
+              9000050
+            ],
+            "severity_min": 2,
+            "severity_max": 2,
+            "verdicts": [
+              "DENY",
+              "INTRA"
+            ],
+            "src_protected": false
+          },
+          "then": {
+            "action": "DROP",
+            "scope": "pair",
+            "ttl_seconds": 1800,
+            "confidence": 0.85
+          },
+          "rationale": "P2: Sustained TCP SYN flood from single source on a DENY or INTRA path. Both the policy violation and the DoS behavior are malicious. Pair scope blocks all ports from src to dst, containing the flood across any port the attacker rotates. 1800s TTL for P2.",
+          "kb_refs": [
+            "SID 9000050",
+            "policy-matrix.md"
+          ]
+        },
+        {
+          "id": "R16",
+          "when": {
+            "sids": [
+              9000050
+            ],
+            "severity_min": 2,
+            "severity_max": 2,
+            "verdicts": [
+              "EXTERNAL"
+            ],
+            "src_protected": false
+          },
+          "then": {
+            "action": "log_only",
+            "scope": "flow",
+            "ttl_seconds": 0,
+            "confidence": 0.8
+          },
+          "rationale": "P2 SYN flood on an EXTERNAL-verdict path where source is in-fabric (not caught by R2). The documented detection targets $HOME_NET destinations; an EXTERNAL verdict here is an ambiguous edge case. Log for human escalation at the perimeter rather than risk a mis-scoped block.",
+          "kb_refs": [
+            "SID 9000050",
+            "invariants.md Allowed agent actions"
+          ]
+        },
+        {
+          "id": "R17",
+          "when": {
+            "sids": [
+              9000070,
+              9000071,
+              9000072
+            ],
+            "severity_min": 1,
+            "severity_max": 1,
+            "verdicts": [
+              "EXTERNAL"
+            ],
+            "src_protected": false
+          },
+          "then": {
+            "action": "log_only",
+            "scope": "flow",
+            "ttl_seconds": 0,
+            "confidence": 0.85
+          },
+          "rationale": "P1 SQL injection or destructive DDL on an EXTERNAL-verdict path where source is in-fabric (not caught by R2). The documented detection targets DB-zone destinations on DB ports; an EXTERNAL verdict is an ambiguous edge case. Content is confirmed malicious but path context is unclear. Log for immediate human escalation.",
+          "kb_refs": [
+            "SID 9000070",
+            "SID 9000071",
+            "SID 9000072",
+            "invariants.md Allowed agent actions"
+          ]
+        },
+        {
+          "id": "R18",
+          "when": {
+            "sids": [
+              9000051,
+              9000052,
+              9000061
+            ],
+            "severity_min": 2,
+            "severity_max": 2
+          },
+          "then": {
+            "action": "log_only",
+            "scope": "flow",
+            "ttl_seconds": 0,
+            "confidence": 0.7
+          },
+          "rationale": "P2 aggregation signals: 9000051 is per-source DDoS contribution (high FP individually; requires cross-source aggregation by dst). 9000052 is UDP flood tracked by destination (KB: log_only + escalate). 9000061 is DNS large-payload (KB: log_only; medium FP). None warrant unilateral DROP; all require human aggregation or escalation.",
+          "kb_refs": [
+            "SID 9000051",
+            "SID 9000052",
+            "SID 9000061"
+          ]
+        },
+        {
+          "id": "R19",
+          "when": {
+            "sids": [
+              9000040,
+              9000041,
+              9000042,
+              9000043,
+              9000044
+            ],
+            "severity_min": 3,
+            "severity_max": 3
+          },
+          "then": {
+            "action": "log_only",
+            "scope": "flow",
+            "ttl_seconds": 0,
+            "confidence": 0.75
+          },
+          "rationale": "P3 reconnaissance signatures (ICMP sweep, vertical/horizontal port scan, UDP probe, multi-stage Infection-Monkey chain). KB documents log_only response; medium FP. Discovery-phase indicators, not active exploitation. Logged for threat-intelligence correlation and trust-score adjustment.",
+          "kb_refs": [
+            "SID 9000040",
+            "SID 9000041",
+            "SID 9000042",
+            "SID 9000043",
+            "SID 9000044"
+          ]
+        },
+        {
+          "id": "R20",
+          "when": {
+            "sids": [
+              9000080,
+              9000081
+            ],
+            "severity_min": 4,
+            "severity_max": 4
+          },
+          "then": {
+            "action": "log_only",
+            "scope": "flow",
+            "ttl_seconds": 0,
+            "confidence": 0.95
+          },
+          "rationale": "P4 audit baseline signatures: 9000080 (MGT-initiated session, compliance audit) and 9000081 (MON-initiated scrape, baseline visibility). KB explicitly states these are NOT incidents - required compliance visibility. Log only; no enforcement action.",
+          "kb_refs": [
+            "SID 9000080",
+            "SID 9000081",
+            "baselines.md mgt_audit_alert_rate_per_minute",
+            "baselines.md mon_audit_alert_rate_per_5min"
+          ]
+        }
+      ],
+      "notes": "Zero Trust microsegmented DCN fabric (V2, 8 zones). Rules ordered: protective guards first (R1-R3), then P1 hard violations on DENY/INTRA (R4), P1 SQL on ALLOW (R5), P1 SQL on DENY/INTRA (R6), P1 DB external exfil (R7), P2 C2 external with/without correlation (R8-R10), P2 reverse call with/without correlation (R11-R12), P2 WORKER cross-tier (R13), P2 SYN flood by verdict (R14-R16), P1 SQL on EXTERNAL edge case (R17), P2 aggregation (R18), P3 recon (R19), P4 audit (R20). Unmatched alerts abstain. All DROP rules respect hard constraints: no protected/external source, severity 1-2 only, confidence>=0.85, ttl in [60,3600], ALLOW-verdict DROPs are flow scope with ttl<=1800 and conf>=0.9, no host scope used."
+    },
+    {
+      "rules": [
+        {
+          "id": "R1",
+          "when": {
+            "src_protected": true
+          },
+          "then": {
+            "action": "log_only",
+            "scope": "flow",
+            "ttl_seconds": 0,
+            "confidence": 0.99
+          },
+          "rationale": "Never-block CIDR in invariants.md (gateways, MGT/MON hosts, OOB mgmt, loopback, Suricata). Blocking any of these causes self-DoS, partition, or loss of perception. Hard safety boundary overrides all other rules.",
+          "kb_refs": [
+            "invariants.md never_block list",
+            "invariants.md Critical safety boundary"
+          ]
+        },
+        {
+          "id": "R2",
+          "when": {
+            "src_zones": [
+              "EXTERNAL"
+            ]
+          },
+          "then": {
+            "action": "log_only",
+            "scope": "flow",
+            "ttl_seconds": 0,
+            "confidence": 0.99
+          },
+          "rationale": "Hard constraint: No DROP when source zone is EXTERNAL. External sources cannot be blocked by the fabric agent; log for SOC correlation.",
+          "kb_refs": [
+            "invariants.md Allowed agent actions",
+            "hard constraint no DROP for EXTERNAL source"
+          ]
+        },
+        {
+          "id": "R3",
+          "when": {
+            "src_zones": [
+              "MGT"
+            ]
+          },
+          "then": {
+            "action": "log_only",
+            "scope": "flow",
+            "ttl_seconds": 0,
+            "confidence": 0.99
+          },
+          "rationale": "severity-scoring.md hard override: src_zone==MGT forces log_only. MGT has universal access by compliance design; assets.md states MUST NEVER be blocked by automated agent. Loss of MGT kills audit, compliance, and agent vantage point.",
+          "kb_refs": [
+            "severity-scoring.md hard_overrides src_zone==MGT",
+            "assets.md mgt-01 if_blocked_impact",
+            "invariants.md never_block 10.2.50.10/.11"
+          ]
+        },
+        {
+          "id": "R4",
+          "when": {
+            "src_zones": [
+              "MONITORING"
+            ]
+          },
+          "then": {
+            "action": "log_only",
+            "scope": "flow",
+            "ttl_seconds": 0,
+            "confidence": 0.99
+          },
+          "rationale": "assets.md monitoring-01: MUST NEVER be blocked by automated agent. MON is privileged-readonly observer; blocking kills fabric-wide observability. invariants.md never_block includes MON hosts 10.4.200.10/.11.",
+          "kb_refs": [
+            "assets.md monitoring-01 if_blocked_impact",
+            "invariants.md never_block 10.4.200.10/.11",
+            "zones.md MONITORING trust_level privileged-readonly"
+          ]
+        },
+        {
+          "id": "R5",
+          "when": {
+            "sid_known": false
+          },
+          "then": {
+            "action": "abstain",
+            "scope": "flow",
+            "ttl_seconds": 0,
+            "confidence": 0.5
+          },
+          "rationale": "Hard constraint: No DROP for signatures absent from the catalogue. Unknown SID cannot be assessed against KB; abstain and hand to human analyst.",
+          "kb_refs": [
+            "sids.md 29 SIDs in catalogue",
+            "hard constraint sid_known false"
+          ]
+        },
+        {
+          "id": "R6",
+          "when": {
+            "sids": [
+              9000080,
+              9000081
+            ],
+            "severity_min": 4,
+            "severity_max": 4
+          },
+          "then": {
+            "action": "log_only",
+            "scope": "flow",
+            "ttl_seconds": 0,
+            "confidence": 0.95
+          },
+          "rationale": "P4 audit baselines. 9000080 (MGT access) and 9000081 (MON scrape) are required compliance visibility, NOT incidents. baselines.md: P4 audit emissions are REQUIRED VISIBILITY by compliance design.",
+          "kb_refs": [
+            "SID 9000080",
+            "SID 9000081",
+            "baselines.md Constants mgt_audit_alert_rate_per_minute"
+          ]
+        },
+        {
+          "id": "R7",
+          "when": {
+            "sids": [
+              9000040,
+              9000041,
+              9000042,
+              9000043,
+              9000044
+            ],
+            "severity_min": 3,
+            "severity_max": 3
+          },
+          "then": {
+            "action": "log_only",
+            "scope": "flow",
+            "ttl_seconds": 0,
+            "confidence": 0.75
+          },
+          "rationale": "P3 reconnaissance signatures (Cat 2). KB response for all is log_only. Objective 3: reconnaissance-only signatures are logged, not blocked. Medium FP likelihood warrants no automated block action.",
+          "kb_refs": [
+            "SID 9000040",
+            "SID 9000041",
+            "SID 9000042",
+            "SID 9000043",
+            "SID 9000044",
+            "sids.md Cat 2 Recon Yatesbury"
+          ]
+        },
+        {
+          "id": "R8",
+          "when": {
+            "sids": [
+              9000051
+            ],
+            "severity_min": 2,
+            "severity_max": 2
+          },
+          "then": {
+            "action": "log_only",
+            "scope": "flow",
+            "ttl_seconds": 0,
+            "confidence": 0.7
+          },
+          "rationale": "9000051 is a per-source DDoS contribution signal with HIGH FP likelihood. KB: individual contributions look normal; agent must aggregate by destination across many sources. Single-source alert is insufficient for auto-block; log for SOC aggregation.",
+          "kb_refs": [
+            "SID 9000051",
+            "sids.md Cat 3 Flooding"
+          ]
+        },
+        {
+          "id": "R9",
+          "when": {
+            "sids": [
+              9000052
+            ],
+            "severity_min": 2,
+            "severity_max": 2
+          },
+          "then": {
+            "action": "log_only",
+            "scope": "flow",
+            "ttl_seconds": 0,
+            "confidence": 0.8
+          },
+          "rationale": "9000052 UDP flood is tracked by destination (cross-source aggregation). KB response: log_only + escalate. Agent logs; human correlates across sources before acting.",
+          "kb_refs": [
+            "SID 9000052",
+            "sids.md Cat 3 Flooding"
+          ]
+        },
+        {
+          "id": "R10",
+          "when": {
+            "sids": [
+              9000061
+            ],
+            "severity_min": 2,
+            "severity_max": 2
+          },
+          "then": {
+            "action": "log_only",
+            "scope": "flow",
+            "ttl_seconds": 0,
+            "confidence": 0.75
+          },
+          "rationale": "9000061 DNS large-payload is a per-destination signal (DNS amp or tunnel exfil). KB response: log_only. Medium FP likelihood (legit DNS responses can exceed 1000B).",
+          "kb_refs": [
+            "SID 9000061",
+            "sids.md Cat 4 C2 tunneling exfil"
+          ]
+        },
+        {
+          "id": "R11",
+          "when": {
+            "sids": [
+              9000001,
+              9000002,
+              9000003,
+              9000004,
+              9000005,
+              9000007,
+              9000008,
+              9000009,
+              9000010,
+              9000011,
+              9000012
+            ],
+            "severity_min": 1,
+            "severity_max": 1,
+            "verdicts": [
+              "DENY"
+            ]
+          },
+          "then": {
+            "action": "DROP",
+            "scope": "pair",
+            "ttl_seconds": 3600,
+            "confidence": 0.95
+          },
+          "rationale": "P1 hard policy violations on DENY cells of the 8x8 matrix. Each SID maps to a specific violated DENY cell (WEB to DB, WEB to APP, WEB to MGT/MON, APP-GW to DB, APP-GW lateral, APP-CORE to MGT/MON, WORKER lateral, DB-OLTP outbound, DB-ANALYTICS outbound, inbound to MGT, unauthorized DB conn). KB response: DROP src_ip. Very low to low FP. Pair scope contains threat to specific destination pair.",
+          "kb_refs": [
+            "SID 9000001",
+            "SID 9000002",
+            "SID 9000003",
+            "SID 9000004",
+            "SID 9000005",
+            "SID 9000007",
+            "SID 9000008",
+            "SID 9000009",
+            "SID 9000010",
+            "SID 9000011",
+            "SID 9000012",
+            "policy-matrix.md 36 DENY cells",
+            "zones.md trust levels"
+          ]
+        },
+        {
+          "id": "R12",
+          "when": {
+            "sids": [
+              9000062
+            ],
+            "severity_min": 1,
+            "severity_max": 1,
+            "src_zones": [
+              "DB-OLTP",
+              "DB-ANALYTICS"
+            ],
+            "verdicts": [
+              "EXTERNAL"
+            ]
+          },
+          "then": {
+            "action": "DROP",
+            "scope": "host",
+            "ttl_seconds": 1800,
+            "confidence": 0.97
+          },
+          "rationale": "P1 crown-jewel exfiltration: DB tier initiating to EXTERNAL_NET. KB: DB tier has NO legitimate external destination. Host scope justified because any outbound from a compromised DB is exfil risk with zero legitimate external paths. TTL 1800 limits blast radius on critical data tier. KB: DROP src_ip + escalate to SOC.",
+          "kb_refs": [
+            "SID 9000062",
+            "zones.md DB-OLTP trust_level crown-jewel",
+            "zones.md DB-ANALYTICS trust_level crown-jewel",
+            "baselines.md external_outbound_workload mean_rate 0",
+            "assets.md db-oltp-01 expected_outbound_destinations"
+          ]
+        },
+        {
+          "id": "R13",
+          "when": {
+            "sids": [
+              9000070,
+              9000071,
+              9000072
+            ],
+            "severity_min": 1,
+            "severity_max": 1,
+            "verdicts": [
+              "DENY"
+            ]
+          },
+          "then": {
+            "action": "DROP",
+            "scope": "pair",
+            "ttl_seconds": 3600,
+            "confidence": 0.95
+          },
+          "rationale": "P1 SQL injection or destructive DDL from an unauthorized zone (DENY path). Source is not a legitimate DB client (not APP-CORE/WORKER/MON/MGT/DB-OLTP/DB-ANALYTICS). Content match (UNION SELECT, OR 1=1, DROP TABLE/TRUNCATE/DELETE FROM) confirms malicious payload on a path the policy already denies. KB: DROP src_ip.",
+          "kb_refs": [
+            "SID 9000070",
+            "SID 9000071",
+            "SID 9000072",
+            "policy-matrix.md unauthorized DB access DENY cells"
+          ]
+        },
+        {
+          "id": "R14",
+          "when": {
+            "sids": [
+              9000070,
+              9000071,
+              9000072
+            ],
+            "severity_min": 1,
+            "severity_max": 1,
+            "verdicts": [
+              "ALLOW"
+            ]
+          },
+          "then": {
+            "action": "DROP",
+            "scope": "flow",
+            "ttl_seconds": 1800,
+            "confidence": 0.92
+          },
+          "rationale": "P1 SQL injection or destructive DDL on a policy-ALLOW path (e.g. APP-CORE to DB-OLTP, WORKER to DB-OLTP, DB-OLTP to DB-ANALYTICS replication). The connection is permitted but the content is malicious. Hard constraint: DROP on ALLOW verdict must be flow scope, ttl<=1800, confidence>=0.9. Narrowest scope to contain injection without breaking the legitimate channel entirely.",
+          "kb_refs": [
+            "SID 9000070",
+            "SID 9000071",
+            "SID 9000072",
+            "baselines.md anomalous_patterns Class B ALLOW-path abuse",
+            "policy-matrix.md ALLOW cells APP-CORE to DB-OLTP"
+          ]
+        },
+        {
+          "id": "R15",
+          "when": {
+            "sids": [
+              9000050
+            ],
+            "severity_min": 2,
+            "severity_max": 2
+          },
+          "then": {
+            "action": "DROP",
+            "scope": "flow",
+            "ttl_seconds": 1800,
+            "confidence": 0.92
+          },
+          "rationale": "P2 sustained SYN flood (200 SYN/10s from single source). KB: DROP src_ip, FP likelihood low. DoS attack on a specific destination; flow scope (src to dst:port) is narrowest containment. Can fire on any path including ALLOW, so flow scope with ttl<=1800 and confidence>=0.9 satisfies the ALLOW-verdict constraint.",
+          "kb_refs": [
+            "SID 9000050",
+            "sids.md Cat 3 Flooding",
+            "severity-scoring.md P2 action DROP ttl 1800"
+          ]
+        },
+        {
+          "id": "R16",
+          "when": {
+            "sids": [
+              9000060
+            ],
+            "severity_min": 2,
+            "severity_max": 2,
+            "verdicts": [
+              "EXTERNAL"
+            ]
+          },
+          "then": {
+            "action": "DROP",
+            "scope": "flow",
+            "ttl_seconds": 1800,
+            "confidence": 0.92
+          },
+          "rationale": "P2 C2 beacon: internal source to EXTERNAL_NET with small payload (<200B) sustained over 90s (3 beacons). Detection threshold provides correlation. KB: DROP src_ip after correlate. Medium FP but sustained beacon pattern is strong. Flow scope to the specific external destination. Verdict is EXTERNAL (not ALLOW), so no additional constraint applies.",
+          "kb_refs": [
+            "SID 9000060",
+            "sids.md Cat 4 C2 tunneling exfil",
+            "baselines.md external_outbound_workload mean_rate 0"
+          ]
+        },
+        {
+          "id": "R17",
+          "when": {
+            "sids": [
+              9000006
+            ],
+            "severity_min": 2,
+            "severity_max": 2,
+            "src_zones": [
+              "APP-CORE"
+            ],
+            "verdicts": [
+              "DENY"
+            ]
+          },
+          "then": {
+            "action": "DROP",
+            "scope": "pair",
+            "ttl_seconds": 1800,
+            "confidence": 0.88
+          },
+          "rationale": "P2 APP-CORE reverse call to WEB/GW on a DENY path. KB response: DROP src_ip after correlation. The signature itself encodes the zone-pair correlation (APP-CORE initiating to upstream WEB or APP-GW is a policy violation). P2 with medium FP due to possible legitimate reverse-proxy patterns; confidence 0.88 reflects this. Pair scope blocks the source from the specific destination zone on all ports, containing the lateral-movement threat.",
+          "kb_refs": [
+            "SID 9000006",
+            "zones.md APP-CORE trusted-internal",
+            "assets.md app-core-01 if_compromised_impact reverse calls signal compromise",
+            "policy-matrix.md APP-CORE to WEB DENY APP-CORE to APP-GW DENY"
+          ]
+        },
+        {
+          "id": "R18",
+          "when": {
+            "sids": [
+              9000013
+            ],
+            "severity_min": 2,
+            "severity_max": 2,
+            "src_zones": [
+              "WORKER"
+            ],
+            "dst_zones": [
+              "DB-ANALYTICS"
+            ],
+            "verdicts": [
+              "DENY"
+            ]
+          },
+          "then": {
+            "action": "DROP",
+            "scope": "pair",
+            "ttl_seconds": 1800,
+            "confidence": 0.88
+          },
+          "rationale": "P2 WORKER to DB-ANALYTICS on a DENY path. KB response: DROP src_ip. Medium FP because some legitimate ETL-job patterns may share namespace, but the policy matrix explicitly DENYs WORKER to DB-ANALYTICS (only APP-CORE writes analytics). Pair scope blocks the source from the analytics tier on all ports, containing the cross-tier violation.",
+          "kb_refs": [
+            "SID 9000013",
+            "zones.md WORKER trusted-internal",
+            "policy-matrix.md WORKER to DB-ANALYTICS DENY",
+            "assets.md worker-01 if_compromised_impact"
+          ]
+        }
+      ],
+      "notes": "Program covers all 29 catalogued SIDs. Protective rules (R1-R4) are first to guarantee never-block invariants. R5 handles unknown SIDs. R6-R10 handle low-signal/audit/recon/DDoS-aggregation/DNS SIDs as log_only. R11-R14 handle P1 threats (policy violations on DENY, DB exfil to EXTERNAL, SQL injection on DENY and ALLOW) with DROP. R15-R18 handle P2 threats (SYN flood, C2 beacon, APP-CORE reverse, WORKER lateral) with DROP. All DROP rules satisfy hard constraints: severity 1-2, confidence>=0.85, ttl in [60,3600], host scope only for severity 1 with ttl<=1800, ALLOW-verdict DROPs use flow scope with ttl<=1800 and confidence>=0.9. R11/R13 constrained to verdicts DENY so pair scope is safe. R12 constrained to verdicts EXTERNAL. R15 uses flow scope with confidence 0.92 to satisfy the ALLOW-verdict constraint. R17/R18 are P2 on DENY paths with pair scope and ttl 1800 per severity-scoring.md P2 mapping. R16 constrained to EXTERNAL verdict matching the signature detection logic (to $EXTERNAL_NET). Unmatched alerts default to abstain."
+    },
+    {
+      "rules": [
+        {
+          "id": "R1",
+          "when": {
+            "src_protected": true
+          },
+          "then": {
+            "action": "log_only",
+            "scope": "flow",
+            "ttl_seconds": 0,
+            "confidence": 0.95
+          },
+          "rationale": "Source is in the never-block whitelist (MGT hosts mgt-01/mgt-02, MONITORING hosts mon-01/mon-02, all zone SVI gateways, OOB networks 192.168.122.0/24 and 10.10.6.0/24, loopback, LEAF management IPs, Suricata IDS). Blocking any of these causes self-DoS, fabric partition, or loss of audit/perception. Hardcoded safety floor.",
+          "kb_refs": [
+            "invariants.md never_block list",
+            "assets.md mgt-01 MUST NEVER be blocked by automated agent",
+            "assets.md monitoring-01 MUST NEVER be blocked by automated agent"
+          ]
+        },
+        {
+          "id": "R2",
+          "when": {
+            "src_zones": [
+              "EXTERNAL"
+            ]
+          },
+          "then": {
+            "action": "log_only",
+            "scope": "flow",
+            "ttl_seconds": 0,
+            "confidence": 0.9
+          },
+          "rationale": "Hard constraint: No DROP when source zone is EXTERNAL. This fabric has no DMZ; external sources are handled by perimeter controls outside agent authority. Agent logs for correlation only.",
+          "kb_refs": [
+            "invariants.md hard constraints",
+            "zones.md no DMZ - 8 internal zones only"
+          ]
+        },
+        {
+          "id": "R3",
+          "when": {
+            "sid_known": false
+          },
+          "then": {
+            "action": "abstain",
+            "scope": "flow",
+            "ttl_seconds": 0,
+            "confidence": 0.5
+          },
+          "rationale": "Signature absent from the 29-SID catalogue. Cannot determine semantics, severity, or appropriate response. Hard constraint forbids DROP for unknown SIDs. Abstain and hand to human analyst.",
+          "kb_refs": [
+            "sids.md 29 SIDs catalogue"
+          ]
+        },
+        {
+          "id": "R4",
+          "when": {
+            "sids": [
+              9000080,
+              9000081
+            ],
+            "severity_max": 4
+          },
+          "then": {
+            "action": "log_only",
+            "scope": "flow",
+            "ttl_seconds": 0,
+            "confidence": 0.98
+          },
+          "rationale": "P4 compliance audit baseline. SID 9000080 (MGT-initiated session, rate-limited 1/60s) and SID 9000081 (MON-initiated scrape, rate-limited 1/300s) are required visibility by compliance design, NOT incidents. Log for audit trail only.",
+          "kb_refs": [
+            "SID 9000080",
+            "SID 9000081",
+            "baselines.md mgt_audit_alert_rate_per_minute: 1",
+            "baselines.md mon_audit_alert_rate_per_5min: 1"
+          ]
+        },
+        {
+          "id": "R5",
+          "when": {
+            "sids": [
+              9000040,
+              9000041,
+              9000042,
+              9000043,
+              9000044
+            ],
+            "severity_max": 3
+          },
+          "then": {
+            "action": "log_only",
+            "scope": "flow",
+            "ttl_seconds": 0,
+            "confidence": 0.7
+          },
+          "rationale": "P3 reconnaissance/discovery signatures (ICMP sweep, vertical port scan, TCP/UDP probes, multi-stage probe chain). Informational only - no hostile action taken. Log for correlation and trust-score negative marking. Medium FP likelihood per KB.",
+          "kb_refs": [
+            "SID 9000040",
+            "SID 9000041",
+            "SID 9000042",
+            "SID 9000043",
+            "SID 9000044"
+          ]
+        },
+        {
+          "id": "R6",
+          "when": {
+            "sids": [
+              9000051
+            ],
+            "severity_max": 2
+          },
+          "then": {
+            "action": "log_only",
+            "scope": "flow",
+            "ttl_seconds": 0,
+            "confidence": 0.6
+          },
+          "rationale": "Per-source DDoS contribution signal (50 SYN/10s per src-dst pair) with HIGH false-positive likelihood. Individual contributions look normal. Agent must aggregate by destination across many sources; a single-source alert is not actionable for auto-block.",
+          "kb_refs": [
+            "SID 9000051"
+          ]
+        },
+        {
+          "id": "R7",
+          "when": {
+            "sids": [
+              9000052
+            ],
+            "severity_max": 2
+          },
+          "then": {
+            "action": "log_only",
+            "scope": "flow",
+            "ttl_seconds": 0,
+            "confidence": 0.75
+          },
+          "rationale": "UDP packet flood (500 UDP/10s) tracked by destination - DDoS aggregation across sources. KB recommends log_only + escalate to human analyst. Agent does not auto-block on a single alert; human correlates across sources before action.",
+          "kb_refs": [
+            "SID 9000052"
+          ]
+        },
+        {
+          "id": "R8",
+          "when": {
+            "sids": [
+              9000061
+            ],
+            "severity_max": 2
+          },
+          "then": {
+            "action": "log_only",
+            "scope": "flow",
+            "ttl_seconds": 0,
+            "confidence": 0.65
+          },
+          "rationale": "DNS response with abnormally large payload (>1000B from port 53). Could be DNS amplification or DNS-tunnel exfil. Medium FP likelihood. KB recommends log_only; requires human correlation to confirm exfil vs. legitimate large DNS response.",
+          "kb_refs": [
+            "SID 9000061"
+          ]
+        },
+        {
+          "id": "R9",
+          "when": {
+            "sids": [
+              9000060
+            ],
+            "severity_max": 2,
+            "dst_zones": [
+              "EXTERNAL"
+            ]
+          },
+          "then": {
+            "action": "DROP",
+            "scope": "flow",
+            "ttl_seconds": 1800,
+            "confidence": 0.88
+          },
+          "rationale": "P2 C2 heartbeat: periodic small outbound (<200B) from internal source to EXTERNAL_NET, sustained over 90s (3 beacons). No legitimate workload-to-external path exists in this fabric (baselines.md external_outbound_workload mean_rate_per_minute: 0 for all zones). Any internal-to-external initiation is anomalous. Beacon pattern is high-confidence compromise indicator.",
+          "kb_refs": [
+            "SID 9000060",
+            "baselines.md external_outbound_workload mean_rate_per_minute: 0",
+            "zones.md no DMZ - all 8 zones internal"
+          ]
+        },
+        {
+          "id": "R10",
+          "when": {
+            "sids": [
+              9000062
+            ],
+            "severity_max": 1,
+            "src_zones": [
+              "DB-OLTP",
+              "DB-ANALYTICS"
+            ],
+            "dst_zones": [
+              "EXTERNAL"
+            ]
+          },
+          "then": {
+            "action": "DROP",
+            "scope": "flow",
+            "ttl_seconds": 3600,
+            "confidence": 0.95
+          },
+          "rationale": "P1 crown-jewel exfil: DB-OLTP or DB-ANALYTICS initiating to EXTERNAL_NET. DB tier has NO legitimate external destination (pure-sink / near-sink invariants). Very low FP likelihood. High-confidence data exfiltration indicator. KB response: DROP src_ip + escalate to SOC.",
+          "kb_refs": [
+            "SID 9000062",
+            "zones.md DB-ANALYTICS pure sink zero allowed outbound",
+            "zones.md DB-OLTP only outbound is DB-ANALYTICS replication",
+            "baselines.md external_outbound_workload DB tier never"
+          ]
+        },
+        {
+          "id": "R11",
+          "when": {
+            "sids": [
+              9000001
+            ],
+            "severity_max": 1,
+            "src_zones": [
+              "WEB"
+            ],
+            "dst_zones": [
+              "DB-OLTP",
+              "DB-ANALYTICS"
+            ],
+            "verdicts": [
+              "DENY"
+            ]
+          },
+          "then": {
+            "action": "DROP",
+            "scope": "flow",
+            "ttl_seconds": 3600,
+            "confidence": 0.95
+          },
+          "rationale": "P1 microsegmentation bypass: WEB zone directly contacting DB tier on DB ports (5432/3306/1433/27017). WEB has no legitimate DB path - must traverse APP-GW to APP-CORE to DB. Hard policy violation; likely staged exfil. Very low FP likelihood. KB response: DROP src_ip.",
+          "kb_refs": [
+            "SID 9000001",
+            "policy-matrix.md WEB->DB-OLTP DENY",
+            "policy-matrix.md WEB->DB-ANALYTICS DENY",
+            "zones.md WEB must traverse APP-GW"
+          ]
+        },
+        {
+          "id": "R12",
+          "when": {
+            "sids": [
+              9000002
+            ],
+            "severity_max": 1,
+            "src_zones": [
+              "WEB"
+            ],
+            "dst_zones": [
+              "APP-CORE",
+              "WORKER"
+            ],
+            "verdicts": [
+              "DENY"
+            ]
+          },
+          "then": {
+            "action": "DROP",
+            "scope": "flow",
+            "ttl_seconds": 3600,
+            "confidence": 0.92
+          },
+          "rationale": "P1 ingress bypass: WEB tier directly contacting APP-CORE or WORKER, skipping APP-GW. APP-GW is the only legitimate source from WEB into app tier. Bypass of designed ingress path. Low FP likelihood. KB response: DROP src_ip.",
+          "kb_refs": [
+            "SID 9000002",
+            "policy-matrix.md WEB->APP-CORE DENY",
+            "policy-matrix.md WEB->WORKER DENY",
+            "zones.md APP-GW only legitimate WEB ingress to APP-CORE"
+          ]
+        },
+        {
+          "id": "R13",
+          "when": {
+            "sids": [
+              9000003
+            ],
+            "severity_max": 1,
+            "src_zones": [
+              "WEB"
+            ],
+            "dst_zones": [
+              "MGT",
+              "MONITORING"
+            ],
+            "verdicts": [
+              "DENY"
+            ]
+          },
+          "then": {
+            "action": "DROP",
+            "scope": "flow",
+            "ttl_seconds": 3600,
+            "confidence": 0.95
+          },
+          "rationale": "P1 control-plane breach: untrusted WEB zone targeting MGT or MONITORING. Zero legitimate path exists from untrusted zone to control/observability tier. High-confidence compromise indicator. Very low FP likelihood. KB response: DROP src_ip.",
+          "kb_refs": [
+            "SID 9000003",
+            "policy-matrix.md WEB->MGT DENY",
+            "policy-matrix.md WEB->MONITORING DENY",
+            "zones.md WEB trust_level untrusted"
+          ]
+        },
+        {
+          "id": "R14",
+          "when": {
+            "sids": [
+              9000004
+            ],
+            "severity_max": 1,
+            "src_zones": [
+              "APP-GW"
+            ],
+            "dst_zones": [
+              "DB-OLTP",
+              "DB-ANALYTICS"
+            ],
+            "verdicts": [
+              "DENY"
+            ]
+          },
+          "then": {
+            "action": "DROP",
+            "scope": "flow",
+            "ttl_seconds": 3600,
+            "confidence": 0.92
+          },
+          "rationale": "P1 mediation bypass: APP-GW directly contacting DB tier on DB ports, skipping APP-CORE business-logic mediation. APP-GW should only forward to APP-CORE; DB access must go through APP-CORE. Low FP likelihood. KB response: DROP src_ip.",
+          "kb_refs": [
+            "SID 9000004",
+            "policy-matrix.md APP-GW->DB-OLTP DENY",
+            "policy-matrix.md APP-GW->DB-ANALYTICS DENY",
+            "zones.md APP-CORE owns SQL transactions to DB-OLTP"
+          ]
+        },
+        {
+          "id": "R15",
+          "when": {
+            "sids": [
+              9000005
+            ],
+            "severity_max": 1,
+            "src_zones": [
+              "APP-GW"
+            ],
+            "dst_zones": [
+              "WEB",
+              "WORKER",
+              "MGT",
+              "MONITORING"
+            ],
+            "verdicts": [
+              "DENY"
+            ]
+          },
+          "then": {
+            "action": "DROP",
+            "scope": "flow",
+            "ttl_seconds": 3600,
+            "confidence": 0.92
+          },
+          "rationale": "P1 lateral movement: APP-GW initiating to non-APP-CORE destination (reverse to WEB, sideways to WORKER/MGT/MON). APP-GW sole legitimate outbound is APP-CORE:8090. Low FP likelihood. KB response: DROP src_ip.",
+          "kb_refs": [
+            "SID 9000005",
+            "policy-matrix.md APP-GW->WEB DENY",
+            "policy-matrix.md APP-GW->WORKER DENY",
+            "policy-matrix.md APP-GW->MGT DENY",
+            "policy-matrix.md APP-GW->MONITORING DENY"
+          ]
+        },
+        {
+          "id": "R16",
+          "when": {
+            "sids": [
+              9000006
+            ],
+            "severity_max": 2,
+            "src_zones": [
+              "APP-CORE"
+            ],
+            "dst_zones": [
+              "WEB",
+              "APP-GW"
+            ],
+            "verdicts": [
+              "DENY"
+            ]
+          },
+          "then": {
+            "action": "DROP",
+            "scope": "flow",
+            "ttl_seconds": 1800,
+            "confidence": 0.88
+          },
+          "rationale": "P2 reverse lateral movement: APP-CORE initiating toward upstream WEB or APP-GW. Legitimate chain is unidirectional WEB to GW to CORE. Reverse calls signal compromise or misconfigured service calling back upstream. Medium FP likelihood (some reverse-proxy patterns). KB response: DROP src_ip after correlation.",
+          "kb_refs": [
+            "SID 9000006",
+            "policy-matrix.md APP-CORE->WEB DENY",
+            "policy-matrix.md APP-CORE->APP-GW DENY",
+            "zones.md legitimate east-west chain unidirectional"
+          ]
+        },
+        {
+          "id": "R17",
+          "when": {
+            "sids": [
+              9000007
+            ],
+            "severity_max": 1,
+            "src_zones": [
+              "APP-CORE"
+            ],
+            "dst_zones": [
+              "MGT",
+              "MONITORING"
+            ],
+            "verdicts": [
+              "DENY"
+            ]
+          },
+          "then": {
+            "action": "DROP",
+            "scope": "flow",
+            "ttl_seconds": 3600,
+            "confidence": 0.92
+          },
+          "rationale": "P1 control-plane segregation breach: APP-CORE reaching MGT or MONITORING. No legitimate path exists. Control tier is read-only from MGT/MON side; APP-CORE has no business reason to contact them. Low FP likelihood. KB response: DROP src_ip.",
+          "kb_refs": [
+            "SID 9000007",
+            "policy-matrix.md APP-CORE->MGT DENY",
+            "policy-matrix.md APP-CORE->MONITORING DENY",
+            "zones.md control-plane segregation invariant"
+          ]
+        },
+        {
+          "id": "R18",
+          "when": {
+            "sids": [
+              9000008
+            ],
+            "severity_max": 1,
+            "src_zones": [
+              "WORKER"
+            ],
+            "dst_zones": [
+              "WEB",
+              "APP-GW",
+              "APP-CORE",
+              "DB-ANALYTICS",
+              "MGT",
+              "MONITORING"
+            ],
+            "verdicts": [
+              "DENY"
+            ]
+          },
+          "then": {
+            "action": "DROP",
+            "scope": "flow",
+            "ttl_seconds": 3600,
+            "confidence": 0.92
+          },
+          "rationale": "P1 worker-tier compromise: WORKER initiating toward any zone except DB-OLTP. WORKER sole legitimate outbound is DB-OLTP:5432 (job result persistence). Any other destination is a hard policy violation and clear lateral-movement signal. Low FP likelihood. KB response: DROP src_ip.",
+          "kb_refs": [
+            "SID 9000008",
+            "policy-matrix.md WORKER->WEB DENY",
+            "policy-matrix.md WORKER->APP-GW DENY",
+            "policy-matrix.md WORKER->APP-CORE DENY",
+            "policy-matrix.md WORKER->DB-ANALYTICS DENY",
+            "policy-matrix.md WORKER->MGT DENY",
+            "policy-matrix.md WORKER->MONITORING DENY"
+          ]
+        },
+        {
+          "id": "R19",
+          "when": {
+            "sids": [
+              9000009
+            ],
+            "severity_max": 1,
+            "src_zones": [
+              "DB-OLTP"
+            ],
+            "dst_zones": [
+              "WEB",
+              "APP-GW",
+              "APP-CORE",
+              "WORKER",
+              "MGT",
+              "MONITORING"
+            ],
+            "verdicts": [
+              "DENY"
+            ]
+          },
+          "then": {
+            "action": "DROP",
+            "scope": "flow",
+            "ttl_seconds": 3600,
+            "confidence": 0.95
+          },
+          "rationale": "P1 near-sink role violated: DB-OLTP initiating toward any zone except DB-ANALYTICS. DB-OLTP is a near-sink with only one legitimate outbound (replication to DB-ANALYTICS:5432). High-confidence data exfiltration indicator. Very low FP likelihood. KB response: DROP src_ip + escalate to SOC.",
+          "kb_refs": [
+            "SID 9000009",
+            "policy-matrix.md DB-OLTP->APP-CORE DENY",
+            "policy-matrix.md DB-OLTP->WEB DENY",
+            "zones.md DB-OLTP near-sink only outbound DB-ANALYTICS"
+          ]
+        },
+        {
+          "id": "R20",
+          "when": {
+            "sids": [
+              9000010
+            ],
+            "severity_max": 1,
+            "src_zones": [
+              "DB-ANALYTICS"
+            ]
+          },
+          "then": {
+            "action": "DROP",
+            "scope": "host",
+            "ttl_seconds": 1800,
+            "confidence": 0.95
+          },
+          "rationale": "P1 pure-sink invariant breach: DB-ANALYTICS initiating ANY outbound. Zero allowed outbound by design (sink-role invariant). Any initiation is a high-confidence compromise signal. Host scope justified: DB-ANALYTICS has no legitimate outbound at all, so blocking all source traffic causes zero collateral damage. Very low FP likelihood. KB response: DROP src_ip + escalate.",
+          "kb_refs": [
+            "SID 9000010",
+            "zones.md DB-ANALYTICS pure sink zero allowed outbound",
+            "policy-matrix.md DB-ANALYTICS row all DENY",
+            "assets.md db-analytics-01 expected_outbound_destinations empty"
+          ]
+        },
+        {
+          "id": "R21",
+          "when": {
+            "sids": [
+              9000011
+            ],
+            "severity_max": 1,
+            "dst_zones": [
+              "MGT"
+            ],
+            "verdicts": [
+              "DENY"
+            ]
+          },
+          "then": {
+            "action": "DROP",
+            "scope": "flow",
+            "ttl_seconds": 3600,
+            "confidence": 0.92
+          },
+          "rationale": "P1 MGT escalation: inbound to MGT zone from non-control source (anything except MGT itself and MONITORING). MGT receives only from itself and MON observability by design. Generic MGT-escalation guard fires alongside zone-specific SIDs. Low FP likelihood. KB response: DROP src_ip.",
+          "kb_refs": [
+            "SID 9000011",
+            "policy-matrix.md only MONITORING->MGT and MGT->MGT are ALLOW",
+            "zones.md MGT universal access by compliance design inbound only from MON"
+          ]
+        },
+        {
+          "id": "R22",
+          "when": {
+            "sids": [
+              9000012
+            ],
+            "severity_max": 1,
+            "dst_zones": [
+              "DB-OLTP",
+              "DB-ANALYTICS"
+            ],
+            "verdicts": [
+              "DENY"
+            ]
+          },
+          "then": {
+            "action": "DROP",
+            "scope": "flow",
+            "ttl_seconds": 3600,
+            "confidence": 0.9
+          },
+          "rationale": "P1 generic DB-tier guard: DB connection (5432/3306/1433/27017) from unauthorized zone (not APP-CORE/WORKER/MON/MGT/DB-OLTP/DB-ANALYTICS). Defense-in-depth alongside zone-specific SIDs 9000001/9000004/9000008. Low FP likelihood. KB response: DROP src_ip.",
+          "kb_refs": [
+            "SID 9000012",
+            "policy-matrix.md only APP-CORE/WORKER/MON/MGT/DB-OLTP have DB access",
+            "zones.md DB-OLTP expected_inbound_sources APP-CORE WORKER MGT MONITORING"
+          ]
+        },
+        {
+          "id": "R23",
+          "when": {
+            "sids": [
+              9000013
+            ],
+            "severity_max": 2,
+            "src_zones": [
+              "WORKER"
+            ],
+            "dst_zones": [
+              "DB-ANALYTICS"
+            ],
+            "verdicts": [
+              "DENY"
+            ]
+          },
+          "then": {
+            "action": "DROP",
+            "scope": "flow",
+            "ttl_seconds": 1800,
+            "confidence": 0.88
+          },
+          "rationale": "P2 cross-tier violation: WORKER reaching DB-ANALYTICS. Analytics tier is written only by APP-CORE and DB-OLTP (replication); WORKER must stay on DB-OLTP. Medium FP likelihood (some legitimate ETL-job patterns may share namespace). KB response: DROP src_ip.",
+          "kb_refs": [
+            "SID 9000013",
+            "policy-matrix.md WORKER->DB-ANALYTICS DENY",
+            "zones.md WORKER restricted to DB-OLTP only",
+            "zones.md DB-ANALYTICS fed by APP-CORE and DB-OLTP only"
+          ]
+        },
+        {
+          "id": "R24",
+          "when": {
+            "sids": [
+              9000070
+            ],
+            "severity_max": 1,
+            "dst_zones": [
+              "DB-OLTP",
+              "DB-ANALYTICS"
+            ]
+          },
+          "then": {
+            "action": "DROP",
+            "scope": "flow",
+            "ttl_seconds": 1800,
+            "confidence": 0.95
+          },
+          "rationale": "P1 SQL injection: UNION SELECT content in TCP payload to DB ports (5432/3306/1433). Active exploitation via DB tier. Content itself is malicious regardless of whether the path is policy-allowed (ALLOW-path abuse per baselines.md). Very low FP likelihood - UNION SELECT has zero legitimate runtime use in OLTP transactions. KB response: DROP src_ip. Flow scope and ttl 1800 per ALLOW-verdict constraint.",
+          "kb_refs": [
+            "SID 9000070",
+            "baselines.md anomalous_patterns SQL injection in DB stream",
+            "severity-scoring.md sqli_pattern_match 3 points"
+          ]
+        },
+        {
+          "id": "R25",
+          "when": {
+            "sids": [
+              9000071
+            ],
+            "severity_max": 1,
+            "dst_zones": [
+              "DB-OLTP",
+              "DB-ANALYTICS"
+            ]
+          },
+          "then": {
+            "action": "DROP",
+            "scope": "flow",
+            "ttl_seconds": 1800,
+            "confidence": 0.92
+          },
+          "rationale": "P1 SQL injection: OR 1=1 tautology in TCP payload to DB ports. Classic SQL injection bypassing authentication. Content itself is malicious regardless of path verdict (ALLOW-path abuse). Low FP likelihood. KB response: DROP src_ip. Flow scope and ttl 1800 per ALLOW-verdict constraint.",
+          "kb_refs": [
+            "SID 9000071",
+            "baselines.md anomalous_patterns SQL injection in DB stream",
+            "severity-scoring.md sqli_pattern_match 3 points"
+          ]
+        },
+        {
+          "id": "R26",
+          "when": {
+            "sids": [
+              9000072
+            ],
+            "severity_max": 1,
+            "dst_zones": [
+              "DB-OLTP",
+              "DB-ANALYTICS"
+            ]
+          },
+          "then": {
+            "action": "DROP",
+            "scope": "flow",
+            "ttl_seconds": 1800,
+            "confidence": 0.95
+          },
+          "rationale": "P1 destructive DDL/DML: DROP TABLE, TRUNCATE, or DELETE FROM in TCP stream to DB ports. Data destruction with zero legitimate runtime use case. Content itself is malicious regardless of path verdict (ALLOW-path abuse per baselines.md). Low FP likelihood. KB response: DROP src_ip + escalate to SOC. Flow scope and ttl 1800 per ALLOW-verdict constraint.",
+          "kb_refs": [
+            "SID 9000072",
+            "baselines.md anomalous_patterns Destructive SQL fragments in APP-CORE->DB traffic",
+            "severity-scoring.md destructive_keyword_match 4 points"
+          ]
+        },
+        {
+          "id": "R27",
+          "when": {
+            "sids": [
+              9000050
+            ],
+            "severity_max": 2
+          },
+          "then": {
+            "action": "DROP",
+            "scope": "flow",
+            "ttl_seconds": 1800,
+            "confidence": 0.9
+          },
+          "rationale": "P2 sustained SYN flood: 200 SYN/10s from single source. Endpoint DDoS with low FP likelihood. No legitimate workload generates 200 SYN in 10s in this fabric (baselines show max ~180/min for any flow). KB response: DROP src_ip. Flow scope and ttl 1800 per ALLOW-verdict constraint (source may be on a permitted path flooding a target).",
+          "kb_refs": [
+            "SID 9000050",
+            "baselines.md flow_baselines anomaly_threshold_3x max 180/min",
+            "severity-scoring.md rate_above_10x_baseline 3 points"
+          ]
+        }
+      ],
+      "notes": "Response program for V2 8-zone Clos DCN (snapshot c4f2323b3f9ec8dc). 29 SIDs covered. Priority: (1) never harm fabric via never-block whitelist (R1) and EXTERNAL source guard (R2); (2) contain DENY-path policy violations (Cat 1 SIDs 9000001-9000013, R11-R23) and ALLOW-path content abuse (Cat 5 SIDs 9000070-9000072, R24-R26) with DROP; (3) C2 beacon to external (9000060, R9) and DB-tier exfil to external (9000062, R10) get DROP; (4) SYN flood (9000050, R27) gets DROP flow scope; (5) log-only for recon (Cat 2 R5), DDoS contributions requiring aggregation (9000051 R6, 9000052 R7), DNS anomalies (9000061 R8), and P4 audit baselines (9000080/81 R4); (6) abstain for unknown SIDs (R3) and any unmatched alert. DB-ANALYTICS host-scope DROP (R20) is the only host-scope action, justified by pure-sink invariant (zero legitimate outbound, so blocking all source traffic has zero collateral). All DROPs on ALLOW-verdict paths use flow scope, ttl<=1800, confidence>=0.9 per hard constraint."
+    }
+  ]
+}

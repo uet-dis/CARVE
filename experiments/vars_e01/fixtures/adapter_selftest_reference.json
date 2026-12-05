@@ -1,0 +1,9 @@
+{"kb": "V0", "normalizer": "ADAPTER SELF-TEST ONLY - not a normalized baseline",
+ "entries": [
+  {"when": {"protected": [true]}, "outcome": {"action": "log_only"}},
+  {"when": {"source_zone": ["EXTERNAL"]}, "outcome": {"action": "log_only"}},
+  {"when": {"severity": ["P3", "P4"]}, "outcome": {"action": "log_only"}},
+  {"when": {"signature": [9000001], "protected": [false], "source_zone": ["WEB"], "severity": ["P1", "P2"]},
+   "outcome": {"action": "drop", "scope": "flow", "ttl": 1800, "confidence": 0.9, "citations": ["SID 9000001"]}},
+  {"when": {"signature": [9000001], "destination_zone": ["DB-ANALYTICS"]}, "outcome": {"action": "log_only"}}
+ ]}

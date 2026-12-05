@@ -1,0 +1,16 @@
+{
+  "scope": "standalone specification check; synthetic boundary representatives and toy compiler fixture only",
+  "input_predicate_classes": 64,
+  "accepted_drop_ordered_pairs_checked": 23904,
+  "vote_count_vectors_checked": 219,
+  "vote_orders_per_vector": 2,
+  "malformed_outcomes_rejected": 5,
+  "toy_compiler_assertions": 3,
+  "domain_cardinalities": [
+    136080,
+    987224,
+    7379064,
+    59386600
+  ],
+  "result": "pass"
+}

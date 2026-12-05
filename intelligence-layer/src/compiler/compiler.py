@@ -20,6 +20,7 @@ from pathlib import Path
 import httpx
 import structlog
 
+from ..agent.llm import budget
 from .dsl import Program, ProgramError
 from .kb import KBSnapshot
 from .dsl import Ensemble
@@ -147,6 +148,7 @@ class Compiler:
         last: Exception | None = None
         for attempt in range(self.attempts):
             t0 = time.monotonic()
+            await budget.check()                    # LLMBudgetExhausted propagates: no retry
             try:
                 async with httpx.AsyncClient(timeout=self.timeout_s) as client:
                     resp = await client.post(f"{self.base_url}/chat/completions", json=payload,
@@ -157,6 +159,7 @@ class Compiler:
                 resp.raise_for_status()
                 data = resp.json()
                 content = data["choices"][0]["message"].get("content") or ""
+                await budget.charge(self.model, data.get("usage", {}))
                 return content, data.get("usage", {}), time.monotonic() - t0
             except httpx.HTTPStatusError as exc:
                 code = exc.response.status_code

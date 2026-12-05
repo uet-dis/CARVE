@@ -7,6 +7,7 @@ import httpx
 import structlog
 
 from .interface import LLMClient
+from . import budget
 from ...observability.langfuse_tracer import get_global_tracer, get_active_trace
 
 log = structlog.get_logger()
@@ -76,6 +77,7 @@ class OpenAICompatibleClient(LLMClient):
 
         t0 = time.monotonic()
         try:
+            await budget.check()
             async with httpx.AsyncClient(timeout=self._timeout) as client:
                 resp = await client.post(
                     f"{self._base_url}/chat/completions",
@@ -109,6 +111,7 @@ class OpenAICompatibleClient(LLMClient):
             ]
         usage = data.get("usage", {})
         _log_usage(self._model, "chat", usage, (time.monotonic() - t0) * 1000)
+        await budget.charge(self._model, usage)
 
         # Record successful LLM generation to Langfuse (cost + tokens auto-tracked)
         self._record_generation(
@@ -245,6 +248,7 @@ class OpenAICompatibleClient(LLMClient):
                 payload["reasoning_effort"] = self._reasoning_effort
             try:
                 t0 = time.monotonic()
+                await budget.check()
                 async with httpx.AsyncClient(timeout=self._timeout) as client:
                     resp = await client.post(
                         f"{self._base_url}/chat/completions",
@@ -254,6 +258,7 @@ class OpenAICompatibleClient(LLMClient):
                     resp.raise_for_status()
                     data = resp.json()
                 _log_usage(self._model, "json_fallback", data.get("usage", {}), (time.monotonic() - t0) * 1000)
+                await budget.charge(self._model, data.get("usage", {}))
                 content = data["choices"][0]["message"].get("content") or ""
                 if content.strip():
                     return json.loads(content)

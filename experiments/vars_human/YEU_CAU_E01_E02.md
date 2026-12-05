@@ -31,20 +31,68 @@ Reviewer sẽ hỏi hai câu:
 1. **E01.** Nếu một người bình thường chuyển KB thành bảng quy tắc rồi cho máy chạy tất định, thì có kém gì VARS không? Nếu không kém, LLM chẳng mang lại gì.
 2. **E02.** VARS có thật sự hiểu một KB **mới**, chưa từng dùng để tinh chỉnh hệ thống, không? Nhãn đúng cho KB đó phải do người độc lập đặt ra.
 
-Cả hai câu chỉ trả lời được khi **người không tham gia viết VARS** làm, và **không dùng ChatGPT/LLM** để đọc hay hiểu KB. Nếu dùng LLM, thực nghiệm mất ý nghĩa: baseline thành "LLM đọc KB", đúng thứ đang được đem ra so sánh.
+Cả hai câu cần **người không tham gia viết VARS** làm. **Được dùng LLM** (ChatGPT, Claude, Gemini…) để hỗ trợ, nhưng phải tuân theo ba điều sau. Lý do: nếu baseline E01 do LLM đọc KB, nó không còn là "người chuẩn hoá thủ công" nữa, và bài báo phải ghi rõ điều đó.
+
+1. **Khai báo trung thực**: có dùng LLM không, model nào, dùng cho bước nào.
+2. **Giữ log**: export hoặc copy toàn bộ cuộc chat, nộp kèm file.
+3. **Tự kiểm**: người làm đối chiếu **từng dòng** với KB trước khi nộp. LLM chỉ là trợ lý; người làm chịu trách nhiệm từng ô.
 
 ### 1.3 Quy tắc chung (bắt buộc)
 
 | Quy tắc | Lý do |
 |---|---|
 | Người làm **không** tham gia viết code, prompt hay tinh chỉnh VARS | đảm bảo tính độc lập |
-| **Không** dùng ChatGPT, Claude, Copilot… để đọc, tóm tắt, diễn giải KB, tạo ca hay gán nhãn. Được dùng để sửa chính tả hoặc định dạng | xem 1.2 |
+| Được dùng LLM, nhưng **khai báo** model và bước dùng ở sheet *Thông tin*, **nộp log chat**, và **tự rà từng dòng** với KB | bài báo phải mô tả đúng cách baseline được tạo |
+| Nếu dùng LLM, **không** dùng `gpt-oss-120b` hay `qwen-3.8-27b` (hai model của VARS); nên dùng model khác họ (GPT, Claude, Gemini) | tránh để baseline trùng chính model đang được so sánh |
 | **Không** xem kết quả VARS, file chấm điểm (`evaluate.py`) hay thư mục `experiments/results/` | tránh bị dẫn dắt theo đáp án |
 | Chỉ dùng thông tin **có trong KB**. KB không nói thì chọn `abstain`, không đoán | baseline phải công bằng |
 | Ghi lại **thời gian làm** (phút) | đó cũng là một số đo của thực nghiệm |
 | Có thắc mắc về *định dạng* thì hỏi người điều phối. Đừng hỏi "đáp án đúng là gì" | tránh bị dẫn dắt |
 
-Tên người làm không xuất hiện trong bài báo. Chỉ ghi vai trò, ví dụ "sinh viên năm 3, không tham gia dự án".
+Tên người làm không xuất hiện trong bài báo.
+
+### 1.4 Nếu dùng LLM: cách để kết quả tốt nhất
+
+- **Đưa nguyên văn KB vào chat**: dán đủ 7 file, hoặc upload file. Không tóm tắt trước, vì LLM bỏ sót chi tiết nhỏ như ngoại lệ hay điều kiện correlation.
+- **Làm từng phần nhỏ**: mỗi lần 3–5 signature, đừng bắt nó làm cả bảng một lần.
+- **Bắt LLM trích nguyên văn** câu KB làm căn cứ cho từng quyết định. Câu nào nó không trích được thì nhiều khả năng là đoán, nên chuyển thành `abstain`.
+- **Hỏi lại các chỗ khó**: "Có ngoại lệ nào trong KB cho signature này không?", "Đây có phải cặp zone ALLOW không? Tra bảng policy-matrix".
+- **Tự kiểm 4 điều trước khi chép vào Excel**:
+  1. severity đúng với KB;
+  2. cặp zone đúng với policy-matrix;
+  3. nguồn protected không bao giờ bị `drop`;
+  4. `drop` nào cũng có citation.
+- **Không đưa cho LLM** kết quả VARS, file chấm điểm, hay tài liệu này ngoài phần định dạng.
+
+**Prompt mẫu cho E01** (dán sau khi đã đưa 7 file KB):
+
+```
+Bạn giúp tôi chuyển knowledge base ở trên thành bảng quy tắc phản ứng. Chỉ dùng thông tin có
+trong KB; chỗ nào KB không đủ để quyết định thì ghi abstain, không được đoán.
+Với mỗi signature tôi đưa, trả về một hoặc nhiều dòng, mỗi dòng gồm:
+- điều kiện (để trống = không ràng buộc): signature, severity (P1-P4), source_zone,
+  destination_zone, policy_verdict (ALLOW/DENY/INTRA/EXTERNAL), protected (true/false),
+  prior_alerts (0/1), other_targets (0/1/2), other_ports (0/1)
+- action: drop / log_only / abstain; nếu drop thì scope (flow/pair/host), ttl (giây),
+  confidence (0-1), citations
+- trích NGUYÊN VĂN câu KB làm căn cứ.
+Ràng buộc cứng: không drop nguồn protected hoặc EXTERNAL; drop chỉ cho P1/P2 với confidence
+>= 0.85; ttl 60-3600; host scope chỉ P1 và ttl <= 1800; drop trên cặp ALLOW phải là flow,
+ttl <= 1800, confidence >= 0.90; không drop signature unknown.
+Signature lần này: SID ..., SID ..., SID ...
+```
+
+**Prompt mẫu cho E02, gán nhãn** (mỗi người gán nhãn mở một cuộc chat riêng, dán KB V5 trước):
+
+```
+Dựa CHỈ vào knowledge base ở trên, với mỗi alert sau hãy cho biết hệ thống nên DROP, log_only
+hay abstain (abstain = KB không đủ để quyết). Nếu DROP và KB xác định được thì cho scope và ttl.
+Trích nguyên văn câu KB làm căn cứ. Không coi "không rõ" là vô hại.
+Alert: case_id, sid, severity, src_ip, dst_ip, dst_port, số alert trước đó trong 10 phút,
+số đích khác, có port khác trên cùng đích không.
+C001: ...
+```
+ Chỉ ghi vai trò, ví dụ "sinh viên năm 3, không tham gia dự án".
 
 ---
 
@@ -138,6 +186,9 @@ Một entry đọc như một câu: **"KHI alert thoả các điều kiện này
 | Tổng số phút | thời gian làm thực tế |
 | Có tham gia viết VARS? | phải là **Không** |
 | Mặc định đã dùng | vd "TTL 1800, confidence 0.9, scope flow cho mọi drop khi KB không ghi" |
+| Có dùng LLM? | Có / Không |
+| Model LLM và dùng cho bước nào | vd "GPT-5, đọc sids.md và đề xuất entry; tôi tự rà từng dòng" |
+| Số dòng đã sửa sau khi LLM đề xuất | ước lượng, vd "7/40" |
 
 ### 2.7 Ví dụ minh hoạ
 
@@ -178,7 +229,7 @@ Gửi lại 5 file `e01_V0.xlsx` … `e01_V4.xlsx` đã điền. Người điề
 | **Người gán nhãn A** | 1 | gán nhãn cho mọi ca | 2–3 giờ |
 | **Người gán nhãn B** | 1 | gán nhãn độc lập với A | 2–3 giờ |
 
-Người tạo có thể kiêm người gán nhãn A. Không ai trong số này được tham gia tinh chỉnh VARS. **A và B không trao đổi với nhau cho tới khi cả hai gán xong.** Nếu chỉ tìm được một người gán nhãn, người thứ hai chỉ rà các ca khó, và phải ghi rõ giới hạn này ở sheet *Thông tin*.
+Người tạo có thể kiêm người gán nhãn A. Không ai trong số này được tham gia tinh chỉnh VARS. **A và B không trao đổi với nhau cho tới khi cả hai gán xong.** Nếu cả hai dùng LLM, mỗi người mở cuộc chat riêng, và tốt nhất dùng **hai model khác nhau** (vd A dùng GPT, B dùng Claude), hoặc một người tự gán không dùng LLM. Nếu cùng một model, độ đồng thuận giữa A và B sẽ bị thổi phồng, vì đó là một model trả lời hai lần chứ không phải hai người độc lập. Ghi ở sheet *Thông tin* ai dùng model nào. Nếu chỉ tìm được một người gán nhãn, người thứ hai chỉ rà các ca khó, và phải ghi rõ giới hạn này ở sheet *Thông tin*.
 
 ### 3.2 Bước 1: Tạo KB V5 (người tạo)
 

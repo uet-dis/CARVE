@@ -4,7 +4,8 @@
 Only facts read mechanically from the knowledge base are pre-filled (signature id, severity,
 title, the verbatim **Response** prose, detection logic, zone pairs the signature can fire
 on, the policy matrix). Every decision column is left blank: the todo requires that a person
-who did not write the synthesizer makes them, without an LLM interpreting the prose.
+who did not write the synthesizer makes them. LLM assistance is allowed if declared (model,
+steps, chat log) and every row is checked by the person; the declaration is carried into the results.
 
 Usage (from intelligence-layer/):
   /home/dis/deploy/venv/bin/python ../experiments/vars_human/make_kits.py
@@ -42,7 +43,7 @@ OUT = ["action", "scope", "ttl", "confidence", "citations"]
 
 GUIDE_E01 = """CHUẨN HOÁ RESPONSE ENTRIES CHO BASELINE TẤT ĐỊNH (E01) — {kb}
 
-Ai làm: một người KHÔNG tham gia viết synthesizer/prompt của VARS. Không dùng ChatGPT/LLM để đọc hay tóm tắt KB.
+Ai làm: một người KHÔNG tham gia viết synthesizer/prompt của VARS. Được dùng LLM hỗ trợ (không dùng gpt-oss-120b/qwen-3.8-27b), nhưng phải khai báo ở sheet "Thông tin", nộp log chat, và tự rà từng dòng với KB. Xem YEU_CAU_E01_E02.md mục 1.4.
 Bấm giờ: ghi tổng số phút ở ô B3 sheet "Thông tin" (chỉ thời gian làm, không tính đọc hướng dẫn này).
 
 Nguồn: thư mục KB {path} (zones.md, policy-matrix.md, sids.md, invariants.md, assets.md, severity-scoring.md, baselines.md).
@@ -70,7 +71,7 @@ Xong thì gửi lại file .xlsx. Chuyển sang JSON và kiểm tra:  python exp
 GUIDE_E02 = """TẠO KB V5 HELD-OUT VÀ GÁN NHÃN ĐỘC LẬP (E02)
 
 Ai làm: người tạo V5 KHÔNG tham gia tinh chỉnh VARS. Hai người gán nhãn độc lập (A và B), không trao đổi trước khi gán xong.
-Không dùng LLM để tạo ca hay gán nhãn (được dùng để định dạng/chính tả).
+Được dùng LLM nếu khai báo ở sheet "Thông tin" và nộp log chat; A và B dùng chat riêng, tốt nhất hai model khác nhau (xem YEU_CAU_E01_E02.md mục 1.4).
 
 Bước 1 — Tạo V5 (người tạo):
   Copy thư mục KB V0 (intelligence-layer/knowledge_v2) thành V5, rồi sửa trên fabric hiện tại, gồm ít nhất:
@@ -116,7 +117,9 @@ def e01(name: str, root: Path, out: Path):
 
     info = wb.create_sheet("Thông tin")
     for row in (["KB", name], ["Người chuẩn hoá (vai trò, không cần tên)", ""], ["Tổng số phút", ""],
-                ["Có tham gia viết VARS? (phải là Không)", ""], ["Mặc định đã dùng", ""], ["kb_digest", kb.digest]):
+                ["Có tham gia viết VARS? (phải là Không)", ""], ["Mặc định đã dùng", ""],
+                ["Có dùng LLM? (Có/Không)", ""], ["Model LLM và dùng cho bước nào", ""],
+                ["Số dòng đã sửa sau khi LLM đề xuất", ""], ["kb_digest", kb.digest]):
         info.append(row)
     info.column_dimensions["A"].width, info.column_dimensions["B"].width = 42, 60
 
@@ -187,7 +190,9 @@ def e02(out: Path):
     wb.active.title = "Hướng dẫn"
     info = wb.create_sheet("Thông tin")
     for row in (["Người tạo V5 (vai trò)", ""], ["Người gán nhãn A (vai trò)", ""], ["Người gán nhãn B (vai trò)", ""],
-                ["Có ai tham gia tinh chỉnh VARS? (phải là Không)", ""], ["Thư mục KB V5", ""], ["Ghi chú giới hạn", ""]):
+                ["Có ai tham gia tinh chỉnh VARS? (phải là Không)", ""], ["Thư mục KB V5", ""], ["Ghi chú giới hạn", ""],
+                ["LLM dùng khi tạo V5 và viết ca (model / Không)", ""], ["LLM người gán nhãn A dùng (model / Không)", ""],
+                ["LLM người gán nhãn B dùng (model / Không)", ""]):
         info.append(row)
     info.column_dimensions["A"].width, info.column_dimensions["B"].width = 46, 60
     ch = wb.create_sheet("Thay đổi V5")

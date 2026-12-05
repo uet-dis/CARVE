@@ -65,6 +65,12 @@ def main():
               "raw_agreement": round(sum(x == y for x, y in zip(A, B)) / len(two), 4) if two else None,
               "cohen_kappa": kappa(A, B), "adjudicated_labels": dict(Counter(c.get("label_adjudicated") for c in cases)),
               "case_types": dict(Counter(c.get("case_type") for c in cases)), "errors": errs}
+    info = {str(r[0]): r[1] for r in load_workbook(a.xlsx, data_only=True)["Thông tin"].iter_rows(values_only=True) if r and r[0]}
+    report["llm_declared"] = {k: info.get(k) for k in info if k.startswith("LLM")}
+    la = str(info.get("LLM người gán nhãn A dùng (model / Không)") or "").strip().lower()
+    lb = str(info.get("LLM người gán nhãn B dùng (model / Không)") or "").strip().lower()
+    if la and la == lb and la not in ("không", "khong", "no"):
+        report["warning"] = "A and B used the same LLM; inter-annotator agreement is not between independent annotators"
     print(json.dumps(report, indent=2, ensure_ascii=False))
     kb = Path(a.kb)
     files = sorted(p for p in kb.rglob("*") if p.is_file())

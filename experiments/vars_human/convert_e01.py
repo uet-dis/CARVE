@@ -84,6 +84,9 @@ def main():
            "normalization_minutes": info.get("Tổng số phút"),
            "author_involved": info.get("Có tham gia viết VARS? (phải là Không)"),
            "defaults": info.get("Mặc định đã dùng") or "", "source_xlsx": Path(a.xlsx).name,
+           "llm_assisted": info.get("Có dùng LLM? (Có/Không)"),
+           "llm_model_and_steps": info.get("Model LLM và dùng cho bước nào"),
+           "rows_edited_after_llm": info.get("Số dòng đã sửa sau khi LLM đề xuất"),
            "entries": [{k: v for k, v in e.items() if k != "_row"} for e in entries]}
     if a.base:
         base = json.loads(Path(a.base).read_text())["entries"]
@@ -108,6 +111,10 @@ def main():
         print("  ", p)
     if problems:
         sys.exit(1)
+    if str(doc["llm_assisted"] or "").strip().lower() in ("", "none"):
+        print("WARNING: 'Có dùng LLM?' is blank; the paper must state how the baseline was produced")
+    if any(m in str(doc["llm_model_and_steps"] or "").lower() for m in ("gpt-oss", "qwen")):
+        print("WARNING: the declared LLM is one of the VARS models; the baseline is not independent of them")
     if str(doc["author_involved"] or "").strip().lower() not in ("không", "khong", "no"):
         print("WARNING: 'Có tham gia viết VARS?' must be 'Không' for this baseline to count")
     if a.run:

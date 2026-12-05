@@ -20,6 +20,8 @@ validation and enforcement boundary.
 | `experiments/vars_e01/` | E01: consensus adapter for the normalized deterministic baseline; `reference/vars_offline_checks.py` is the standalone specification check (reference only, not production code) |
 | `experiments/vars_e03/PROTOCOL.md` | E03: data-plane blocking, collateral, TTL recovery and decoy protocol |
 | `experiments/vars_e04/boundary_tests.py` | E04: boundary and contract tests against the production code |
+| `experiments/vars_e04/offline_fixture_equivalence.py` | E04: the reference checker's fixtures replayed on the production parser, verifier and ensemble |
+| `experiments/vars_human/` | E01/E02 workbooks for the human normalizer and V5 annotators (KB facts pre-filled, decisions blank), converter and freeze/agreement checker |
 
 Experiment results are not included in this repository.
 

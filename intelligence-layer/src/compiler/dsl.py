@@ -176,6 +176,12 @@ class Program:
                 if v not in VERDICTS:
                     raise ProgramError(f"rule {rid}: unknown verdict {v!r}")
             t = r.get("then") or {}
+            if not isinstance(t, dict):
+                raise ProgramError(f"rule {rid}: 'then' is not an object")
+            extra = set(t) - {"action", "scope", "ttl_seconds", "confidence"}
+            if extra:
+                # e.g. a model-chosen "target": the language has none, so it is rejected, not ignored
+                raise ProgramError(f"rule {rid}: unknown outcome field(s) {sorted(extra)}")
             action = t.get("action")
             if action not in ACTIONS:
                 raise ProgramError(f"rule {rid}: action {action!r} not in {ACTIONS}")

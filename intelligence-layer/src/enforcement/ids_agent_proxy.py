@@ -12,6 +12,19 @@ from .interface import EnforcementBackend
 log = structlog.get_logger()
 
 
+def _body_error(data) -> str:
+    """SF fans a request out to the leaves and answers HTTP 200 even when a leaf refused it;
+    the refusal is only visible as success=false or a non-empty errors[] in the body."""
+    if not isinstance(data, dict):
+        return ""
+    errs = data.get("errors")
+    if errs:
+        return f"device refused: {str(errs)[:300]}"
+    if data.get("success") is False:
+        return f"device refused: {str(data)[:300]}"
+    return ""
+
+
 class IDSAgentProxyBackend(EnforcementBackend):
     ATTEMPTS = 3
     BACKOFF_S = 1.0
@@ -63,6 +76,10 @@ class IDSAgentProxyBackend(EnforcementBackend):
                                      error=f"ids-agent unreachable after {self.ATTEMPTS} attempts: {last_exc}")
         try:
             data = resp.json() if resp.content else {}
+            body_err = _body_error(data) if resp.status_code < 400 else ""
+            if body_err:
+                return EnforcementResult(success=False, rule_id=intent.rule_id,
+                                         backend="ids_agent_proxy", error=body_err)
             if resp.status_code < 400:
                 log.info("enforced", rule_id=intent.rule_id, src_ip=src)
                 return EnforcementResult(
@@ -89,12 +106,14 @@ class IDSAgentProxyBackend(EnforcementBackend):
             async with httpx.AsyncClient(timeout=self._timeout) as client:
                 resp = await client.delete(f"{self._base}/rules/{rule_id}")
                 data = resp.json() if resp.content else {}
+                body_err = _body_error(data) if resp.status_code < 400 else ""
+                ok = resp.status_code < 400 and not body_err
                 return EnforcementResult(
-                    success=resp.status_code < 400,
+                    success=ok,
                     rule_id=rule_id,
                     backend="ids_agent_proxy",
                     response=data,
-                    error="" if resp.status_code < 400 else f"HTTP {resp.status_code}",
+                    error="" if ok else (body_err or f"HTTP {resp.status_code}"),
                 )
         except Exception as exc:
             return EnforcementResult(success=False, backend="ids_agent_proxy", error=str(exc))

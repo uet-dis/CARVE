@@ -189,8 +189,8 @@ def test_rule_cap_counts_active_rules_not_lifetime():
     import asyncio
     from src.agent.safety.rate_limiter import RateLimiter
     rl = RateLimiter(max_per_minute=100, max_total=2, max_per_ip=100)
-    assert asyncio.run(rl.check_and_consume("10.1.100.10", active_rules=0)) is None
-    assert asyncio.run(rl.check_and_consume("10.1.100.10", active_rules=1)) is None
+    assert asyncio.run(rl.check_and_consume("10.1.100.10", active_rules=0, source_verified=True)) is None
+    assert asyncio.run(rl.check_and_consume("10.1.100.10", active_rules=1, source_verified=True)) is None
     # lifetime count is now 2 but only 1 rule is still active → still admitted
-    assert asyncio.run(rl.check_and_consume("10.1.100.10", active_rules=1)) is None
-    assert "cap" in asyncio.run(rl.check_and_consume("10.1.100.10", active_rules=2))
+    assert asyncio.run(rl.check_and_consume("10.1.100.10", active_rules=1, source_verified=True)) is None
+    assert "cap" in asyncio.run(rl.check_and_consume("10.1.100.10", active_rules=2, source_verified=True))

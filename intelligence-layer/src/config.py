@@ -58,6 +58,7 @@ class Settings(BaseSettings):
 
     # Blast radius
     safety_max_rules_per_minute: int = 5
+    safety_max_unverified_rules_per_minute: int = 3
     safety_max_total_agent_rules: int = 50
     safety_max_rules_per_ip: int = 3
     safety_per_ip_window_seconds: int = 300

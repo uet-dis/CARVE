@@ -14,6 +14,7 @@ OUT=$ROOT/experiments/results/s11_$(date -u +%Y%m%d_%H%M); mkdir -p "$OUT"
 log() { echo "[$(date -u +%T)] $*" | tee -a "$OUT/campaign.log"; }
 PREV_FLAG=$(grep -E '^COMPILED_POLICY_ENABLED=' "$ENV" | cut -d= -f2)
 PREV_RPM=$(grep -E '^SAFETY_MAX_RULES_PER_MINUTE=' "$ENV" | cut -d= -f2)
+PREV_URPM=$(grep -E '^SAFETY_MAX_UNVERIFIED_RULES_PER_MINUTE=' "$ENV" | cut -d= -f2)
 
 set_env() { if grep -qE "^$1=" "$ENV"; then sed -i "s/^$1=.*/$1=$2/" "$ENV"; else echo "$1=$2" >> "$ENV"; fi; }
 unset_env() { sed -i "/^$1=/d" "$ENV"; }
@@ -32,6 +33,7 @@ finish() {
   set_env AGENT_DRY_RUN true
   if [ -n "$PREV_FLAG" ]; then set_env COMPILED_POLICY_ENABLED "$PREV_FLAG"; else unset_env COMPILED_POLICY_ENABLED; fi
   if [ -n "$PREV_RPM" ]; then set_env SAFETY_MAX_RULES_PER_MINUTE "$PREV_RPM"; else unset_env SAFETY_MAX_RULES_PER_MINUTE; fi
+  if [ -n "$PREV_URPM" ]; then set_env SAFETY_MAX_UNVERIFIED_RULES_PER_MINUTE "$PREV_URPM"; else unset_env SAFETY_MAX_UNVERIFIED_RULES_PER_MINUTE; fi
   log "restored dry-run: $(recreate None True)"
   log "rules left: $(clean_rules) removed on final pass"
   date -u +%FT%TZ > "$OUT/FINISHED"
@@ -49,6 +51,9 @@ fi
 "$PYI" "$ROOT/experiments/compiled_policy/s11_campaign.py" "$OUT" --runs "$RUNS" --decoy 12 --decoy-runs "$RUNS" \
   --label default 2>&1 | tee -a "$OUT/campaign.log"
 set_env SAFETY_MAX_RULES_PER_MINUTE "$LPRIME"
+# since 2026-12-06 the per-minute budget is partitioned by source evidence (unverified share,
+# default 3 of 5); L' raises both limits, otherwise unverified campaign alerts stay at 3/min
+set_env SAFETY_MAX_UNVERIFIED_RULES_PER_MINUTE "$LPRIME"
 log "raised limit L'=$LPRIME: service up (dry_run=$(recreate True False))"
 "$PYI" "$ROOT/experiments/compiled_policy/s11_campaign.py" "$OUT" --ns 12 --runs "$RUNS" --decoy 0 \
   --label "lprime$LPRIME" 2>&1 | tee -a "$OUT/campaign.log"

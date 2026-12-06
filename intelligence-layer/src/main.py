@@ -183,6 +183,8 @@ async def lifespan(app: FastAPI):
         max_total=settings.safety_max_total_agent_rules,
         max_per_ip=settings.safety_max_rules_per_ip,
         per_ip_window=settings.safety_per_ip_window_seconds,
+        max_unverified_per_minute=settings.safety_max_unverified_rules_per_minute,
+        redis=redis.client,  # shared across agent processes
     )
     circuit_breaker = CircuitBreaker(
         fail_threshold=settings.safety_circuit_fail_threshold,

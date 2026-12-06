@@ -78,7 +78,7 @@ def preflight(want_compiled: bool | None = None, want_dry_run: bool | None = Non
                 problems.append(f"ids_agent={h.get('ids_agent')}")
             if want_dry_run is not None and bool(h.get("dry_run")) != want_dry_run:
                 problems.append(f"dry_run={h.get('dry_run')}")
-            if want_compiled is True and not (c.get("enabled") and c.get("status") == "active"):
+            if want_compiled is True and not (c.get("enabled") and str(c.get("status") or "").startswith("active")):
                 problems.append(f"compiled={c.get('status')}")
             if want_compiled is False and c.get("enabled"):
                 problems.append("compiled policy enabled")

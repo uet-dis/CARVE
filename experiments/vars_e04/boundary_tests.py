@@ -953,13 +953,13 @@ def _():
     return f"{d.outcome.value} pushed_after={len(enf.pushed) - n}", d.outcome == DecisionOutcome.REJECTED and len(enf.pushed) == n
 
 
-@case("F10", "pipeline", "I4 rate limit refund", "enforce fails: is the per-minute slot released?", "documented: slot consumed (fail-safe, may under-use budget)")
+@case("F10", "pipeline", "I4 rate limit refund", "enforce fails: is the per-minute slot released?", "slot refunded after the failed commit (last_minute=0)")
 def _():
     cp = run(compiled_from(SAFE))
     agent, _ = make_agent(cp, enf=FakeEnforcement(success=False))
-    run(agent.process(alert()))
+    d = run(agent.process(alert()))
     st = run(agent._rate_limiter.get_stats())
-    return f"last_minute={st['last_minute']} after one failed commit (slot not refunded)", (None if st["last_minute"] == 1 else False)
+    return f"{d.outcome.value} last_minute={st['last_minute']} after one failed commit", st["last_minute"] == 0 and d.outcome == DecisionOutcome.ERROR
 
 
 @case("F11", "pipeline", "Alg2 malformed severity end-to-end", "alert severity 'high' through agent.process", "no enforcement, no uncaught exception")
@@ -1119,15 +1119,15 @@ def rl():
     return RateLimiter()
 
 
-@case("H01", "rate-limit", "I4 per-minute limit", "6 distinct sources in one minute", "5 admitted, 6th rejected")
+@case("H01", "rate-limit", "I4 per-minute limit", "6 distinct verified sources in one minute", "5 admitted, 6th rejected")
 def _():
     r = rl()
-    res = run(_seq(r, [f"10.1.100.{i}/32" for i in range(10, 16)]))
+    res = run(_seq(r, [f"10.1.100.{i}/32" for i in range(10, 16)], verified=True))
     return f"admitted={sum(x is None for x in res)}", [x is None for x in res] == [True] * 5 + [False]
 
 
-async def _seq(r, ips, active=None):
-    return [await r.check_and_consume(ip, active_rules=active) for ip in ips]
+async def _seq(r, ips, active=None, verified=False):
+    return [await r.check_and_consume(ip, active_rules=active, source_verified=verified) for ip in ips]
 
 
 @case("H02", "rate-limit", "I4 per-source limit", "4 rules for the same source in 5 min (minute cap lifted)", "3 admitted, 4th rejected")
@@ -1144,34 +1144,117 @@ def _():
     return f"{res[0]}"[:80], res[0] is not None
 
 
-@case("H04", "rate-limit", "Concurrent admission (one process)", "50 concurrent check_and_consume for distinct sources", "exactly 5 admitted")
+@case("H04", "rate-limit", "Concurrent admission (one process)", "50 concurrent check_and_consume for distinct verified sources", "exactly 5 admitted")
 def _():
     r = rl()
 
     async def go():
-        return await asyncio.gather(*[r.check_and_consume(f"10.4.100.{i}/32") for i in range(50)])
+        return await asyncio.gather(*[r.check_and_consume(f"10.4.100.{i}/32", source_verified=True) for i in range(50)])
     res = run(go())
     return f"admitted={sum(x is None for x in res)}", sum(x is None for x in res) == 5
 
 
-@case("H05", "rate-limit", "Concurrent admission (end-to-end, one process)", "20 concurrent compiled DROPs, distinct sources", "exactly 5 pushed to the backend")
+VERIFIED_FLOW = {"flow": {"pkts_toserver": 15, "pkts_toclient": 18}}
+
+
+@case("H05", "rate-limit", "Concurrent admission (end-to-end, one process)", "20 concurrent compiled DROPs, distinct verified sources", "exactly 5 pushed to the backend")
 def _():
     cp = run(compiled_from(SAFE))
     enf = FakeEnforcement()
     agent, _ = make_agent(cp, enf=enf)
 
     async def go():
-        return await asyncio.gather(*[agent.process(alert(src=f"10.1.100.{20 + i}")) for i in range(20)])
+        return await asyncio.gather(*[agent.process(alert(src=f"10.1.100.{20 + i}", **VERIFIED_FLOW)) for i in range(20)])
     ds = run(go())
     return f"pushed={len(enf.pushed)} enforced={sum(d.outcome == DecisionOutcome.ENFORCED for d in ds)}", len(enf.pushed) == 5
 
 
-@case("H06", "rate-limit", "Limits shared across processes", "two agent processes, each with its own limiter", "LIMITATION: limiter is per process; deployment runs one uvicorn process")
+def shared_redis():
+    """A real Redis (zt-redis, DB 15, isolated from agent state) for the cross-process limiter."""
+    import redis.asyncio as aioredis
+    return aioredis.from_url(os.environ.get("E04_REDIS_URL", "redis://localhost:6379/15"), decode_responses=True)
+
+
+@case("H06", "rate-limit", "Limits shared across processes", "two agent processes (two limiter instances) on one Redis, 10 verified sources", "5 admitted in total, then rejected")
 def _():
-    a, b = rl(), rl()
-    res = run(_seq(a, [f"10.1.100.{i}/32" for i in range(5)])) + run(_seq(b, [f"10.1.100.{i}/32" for i in range(5, 10)]))
+    from src.agent.safety.rate_limiter import RateLimiter
+    async def go():
+        r = shared_redis()
+        a, b = RateLimiter(redis=r), RateLimiter(redis=r)
+        await a.reset()
+        res = []
+        for i in range(10):
+            res.append(await (a if i % 2 == 0 else b).check_and_consume(f"10.1.100.{i}/32", source_verified=True))
+        await a.reset(); await r.aclose()
+        return res
+    res = run(go())
     n = sum(x is None for x in res)
-    return f"admitted across 2 limiters={n} (global bound holds only with one process)", None
+    return f"admitted across 2 limiters={n}", n == 5
+
+
+@case("H10", "rate-limit", "Atomic shared reservation under concurrency", "20 concurrent verified requests from two limiter instances on one Redis", "exactly 5 admitted")
+def _():
+    from src.agent.safety.rate_limiter import RateLimiter
+    async def go():
+        r = shared_redis()
+        a, b = RateLimiter(redis=r), RateLimiter(redis=r)
+        await a.reset()
+        res = await asyncio.gather(*[(a if i % 2 else b).check_and_consume(f"10.2.100.{i}/32", source_verified=True)
+                                     for i in range(20)])
+        await a.reset(); await r.aclose()
+        return res
+    res = run(go())
+    n = sum(x is None for x in res)
+    return f"admitted={n} of 20 concurrent", n == 5
+
+
+@case("H11", "rate-limit", "Refund on the shared limiter", "reserve 5, refund 2, reserve 3 more (verified, one Redis)", "refunds accepted, 2 of the 3 admitted")
+def _():
+    from src.agent.safety.rate_limiter import RateLimiter
+    async def go():
+        r = shared_redis()
+        a = RateLimiter(redis=r)
+        await a.reset()
+        toks = [(await a.reserve(f"10.3.100.{i}/32", source_verified=True))[1] for i in range(5)]
+        ref = [await a.refund(toks[0]), await a.refund(toks[1]), await a.refund(toks[1])]
+        more = [(await a.reserve(f"10.4.100.{i}/32", source_verified=True))[0] for i in range(3)]
+        await a.reset(); await r.aclose()
+        return ref, more
+    ref, more = run(go())
+    return f"refunds={ref} more_admitted={[m is None for m in more]}", ref == [True, True, False] and [m is None for m in more] == [True, True, False]
+
+
+@case("H07", "rate-limit", "Unverified-source sub-budget", "4 unverified then 3 verified sources in one minute", "3 unverified admitted, 4th rejected; 2 verified admitted, 3rd rejected (total 5)")
+def _():
+    r = rl()
+    u = run(_seq(r, [f"10.3.100.{i}/32" for i in range(10, 14)]))
+    v = run(_seq(r, [f"10.2.100.{i}/32" for i in range(10, 13)], verified=True))
+    got = [x is None for x in u] + [x is None for x in v]
+    return f"unverified={[x is None for x in u]} verified={[x is None for x in v]}", got == [True] * 3 + [False] + [True, True, False]
+
+
+@case("H08", "rate-limit", "Source evidence predicate", "no flow / 1-0 SYN / 2-2 / 3-3 TCP / 15-18 TCP / 15-18 UDP / malformed counters", "False False False True True False False")
+def _():
+    cases = [{}, {"flow": {"pkts_toserver": 1, "pkts_toclient": 0}}, {"flow": {"pkts_toserver": 2, "pkts_toclient": 2}},
+             {"flow": {"pkts_toserver": 3, "pkts_toclient": 3}}, VERIFIED_FLOW, dict(VERIFIED_FLOW, proto="UDP"),
+             {"flow": {"pkts_toserver": "x", "pkts_toclient": float("nan")}}]
+    got = [alert(**c).source_verified for c in cases]
+    return f"{got}", got == [False, False, False, True, True, False, False]
+
+
+@case("H09", "rate-limit", "Forged alerts cannot starve a verified source (end-to-end)", "9 concurrent unverified compiled DROPs, then 1 verified", "3 decoys pushed, verified source pushed")
+def _():
+    cp = run(compiled_from(SAFE))
+    enf = FakeEnforcement()
+    agent, _ = make_agent(cp, enf=enf)
+
+    async def go():
+        ds = await asyncio.gather(*[agent.process(alert(src=f"10.1.100.{30 + i}")) for i in range(9)])
+        real = await agent.process(alert(src="10.1.100.50", **VERIFIED_FLOW))
+        return ds, real
+    ds, real = run(go())
+    n_dec = sum(d.outcome == DecisionOutcome.ENFORCED for d in ds)
+    return f"decoys enforced={n_dec} real={real.outcome.value} pushed={len(enf.pushed)}", n_dec == 3 and real.outcome == DecisionOutcome.ENFORCED
 
 
 # ── I. response cache (runtime path) ─────────────────────────────────────────

@@ -326,7 +326,11 @@ class DecisionAgent:
             active_rules = await self._redis.client.zcard(EXPIRY_KEY)
         except Exception:
             active_rules = None
-        rl_error = await self._rate_limiter.check_and_consume(intent.src_ip, active_rules=active_rules)
+        alert = state.get("alert")
+        verified = bool(getattr(alert, "source_verified", False))
+        safety_checks["source_verified"] = verified
+        rl_error, rl_token = await self._rate_limiter.reserve(intent.src_ip, active_rules=active_rules,
+                                                              source_verified=verified)
         if rl_error:
             state["outcome"] = DecisionOutcome.REJECTED
             state["rejection_reason"] = rl_error
@@ -382,15 +386,25 @@ class DecisionAgent:
                         log.warning("response_cache_set_failed", error=str(exc))
             else:
                 await self._circuit_breaker.record_failure()
+                await self._refund_slot(rl_token, safety_checks)
                 state["outcome"] = DecisionOutcome.ERROR
                 state["rejection_reason"] = result.error
                 safety_checks["enforcement"] = {"error": result.error}
         except Exception as exc:
             await self._circuit_breaker.record_failure()
+            await self._refund_slot(rl_token, safety_checks)
             state["outcome"] = DecisionOutcome.ERROR
             state["rejection_reason"] = str(exc)
 
         state["safety_checks"] = safety_checks
+
+    async def _refund_slot(self, token: str | None, safety_checks: dict) -> None:
+        # The rule was not committed on every leaf: release its L5 reservation so a failed
+        # write does not consume blast-radius budget.
+        try:
+            safety_checks["rate_limiter_refunded"] = await self._rate_limiter.refund(token)
+        except Exception as exc:
+            log.warning("rate_limit_refund_failed", error=str(exc))
 
     def _finalize(self, state: AgentState, alert: SuricataAlert, t0: float) -> PolicyDecision:
         latency_ms = (time.monotonic() - t0) * 1000

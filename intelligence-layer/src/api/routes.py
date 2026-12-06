@@ -212,9 +212,17 @@ async def get_decision(decision_id: str, request: Request) -> dict:
 
 @router.delete("/decisions/{rule_id}", response_model=RevokeResponse)
 async def revoke_decision(rule_id: str, request: Request) -> RevokeResponse:
-    """Emergency revert — delete a rule from the dataplane."""
+    """Emergency revert of a rule the agent installed. Only rules the agent owns (registered in
+    the TTL expiry set when they were committed, or adopted at startup) can be revoked here; any
+    other rule id is refused, so this endpoint cannot remove policy or operator rules."""
+    from ..enforcement.ttl_sweeper import EXPIRY_KEY
+    redis = request.app.state.redis
+    if await redis.client.zscore(EXPIRY_KEY, rule_id) is None:
+        raise HTTPException(status_code=403, detail=f"rule {rule_id} is not owned by the agent")
     backend = request.app.state.enforcement_backend
     result = await backend.revoke(rule_id)
+    if result.success:
+        await redis.client.zrem(EXPIRY_KEY, rule_id)
     return RevokeResponse(success=result.success, rule_id=rule_id, error=result.error)
 
 

@@ -2,6 +2,9 @@ from enum import IntEnum
 from pydantic import BaseModel, Field
 
 
+MIN_VERIFIED_PKTS = 3
+
+
 class AlertSeverity(IntEnum):
     P1_CRITICAL = 1
     P2_HIGH = 2
@@ -48,6 +51,18 @@ class SuricataAlert(BaseModel):
     @property
     def category(self) -> str:
         return str(self.alert.get("category", ""))
+
+    @property
+    def source_verified(self) -> bool:
+        """True when the IDS saw a bidirectional TCP exchange beyond the handshake for this flow
+        (>= 3 packets each way). Replies go to the real owner of src_ip, so an off-path sender
+        with a forged source address cannot produce this; a single unanswered packet (a SYN to a
+        denied or closed port, or an alert injected without flow counters) is not verified."""
+        flow = self.raw.get("flow") if isinstance(self.raw, dict) else None
+        if not isinstance(flow, dict) or str(self.proto).upper() != "TCP":
+            return False
+        return (_as_int(flow.get("pkts_toserver"), 0) >= MIN_VERIFIED_PKTS
+                and _as_int(flow.get("pkts_toclient"), 0) >= MIN_VERIFIED_PKTS)
 
     @classmethod
     def from_raw(cls, data: dict) -> "SuricataAlert":

@@ -2,6 +2,7 @@
 import ipaddress
 
 from ...models.decision import PolicyIntent, PolicyAction
+from ...models.alert import resolve_effective_severity
 from ...core.topology import ip_to_zone
 from ...core.policy import detect_conflict
 from ...core.knowledge import get_sid_info
@@ -74,7 +75,7 @@ def validate_intent(
     ttl_max: int,
     alert_src_ip: str = "",
     alert_dst_ip: str = "",
-    alert_severity: int = 4,
+    alert_severity: object = None,
     alert_initiator_ip: str = "",
 ) -> ValidationResult:
     result = ValidationResult()
@@ -125,13 +126,16 @@ def validate_intent(
     if src_zone is None:
         result.fail(f"L3: src_ip {intent.src_ip} not in any known zone")
 
+    sid_info = get_sid_info(sid)
+    eff_sev = resolve_effective_severity(alert_severity, sid_info["severity"] if sid_info else None)
+
     # L3: Policy conflict (passes SID so SID-catalogued DROP can override ALLOW path)
     # A host-scope rule (empty dst_ip) is checked against the alert's own flow, so
     # widening scope cannot bypass the conflict check on a permitted path.
     conflict_dst = intent.dst_ip or alert_dst_ip
     if conflict_dst:
         conflict = detect_conflict(intent.src_ip, conflict_dst, intent.action.value, sid=sid)
-        if conflict and _semantic_override_admissible(intent, alert_severity):
+        if conflict and _semantic_override_admissible(intent, eff_sev):
             # Bounded semantic override on a permitted path: content/behaviour evidence
             # judged malicious by the model. Narrowest scope only, high confidence,
             # severe IDS alert, shortened TTL; rate-limited by the caller.
@@ -141,30 +145,14 @@ def validate_intent(
         elif conflict:
             result.fail(f"L3: {conflict}")
 
-    # L6: Action gradation by severity
-    sid_info = get_sid_info(sid)
-    if sid_info is not None:
-        severity = sid_info["severity"]
-        severity_rule = _SEVERITY_RULES.get(severity, {})
-        allowed = severity_rule.get("allowed_actions", set())
-        if intent.action.value not in allowed:
-            result.fail(
-                f"L6: SID {sid} severity={severity} only allows actions={allowed}, "
-                f"got action={intent.action.value}"
-            )
-        # P3/P4: should not push a rule at all — log_only means no enforcement
-        if severity >= 3 and intent.action == PolicyAction.DROP:
-            result.fail(
-                f"L6: Severity P{severity} (SID {sid}) must be log_only, not DROP"
-            )
+    # L6: the same effective severity as the input gate and compiled feature map.
+    # Invalid/missing reports map to P4 even for known SIDs.
+    severity_rule = _SEVERITY_RULES[eff_sev]
+    if intent.action.value not in severity_rule["allowed_actions"]:
+        result.fail(f"L6: SID {sid}, effective severity P{eff_sev}, disallows {intent.action.value}")
 
-    # L6 for every DROP: severity eligibility uses the catalogue when the signature is
-    # known and the alert's own severity otherwise (I5: P1/P2 only), and host scope (no
-    # destination) is admissible only for P1 with TTL clamped to HOST_SCOPE_TTL_MAX (I4).
+    # I4: host scope is admissible only for P1, with the configured TTL cap.
     if intent.action == PolicyAction.DROP:
-        eff_sev = sid_info["severity"] if sid_info is not None else int(alert_severity or 4)
-        if sid_info is None and eff_sev not in (1, 2):
-            result.fail(f"L6: uncatalogued SID {sid} with alert severity P{eff_sev} must not DROP")
         if not (intent.dst_ip or "").split("/")[0]:
             if eff_sev != 1:
                 result.fail(f"L6-H: host scope requires P1, got P{eff_sev}")

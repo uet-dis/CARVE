@@ -83,13 +83,17 @@ class DecisionAgent:
           verdict; P1 alerts are always reasoned.
         """
         t0 = time.monotonic()
+        if alert.effective_severity not in (1, 2):
+            return self._finalize({"alert": alert, "outcome": DecisionOutcome.BENIGN,
+                                   "rejection_reason": "effective severity outside P1/P2 — no enforcement"},
+                                  alert, t0)
         if ip_to_zone(alert.src_ip) is None:
             return self._finalize({"alert": alert, "outcome": DecisionOutcome.BENIGN,
                                    "rejection_reason": "source outside fabric zones — logged, no LLM call"},
                                   alert, t0)
         repeat_key = f"{REPEAT_KEY_PREFIX}{alert.src_ip}:{alert.sid}"
         try:
-            if alert.severity >= 2 and await self._redis.client.exists(repeat_key):
+            if alert.effective_severity >= 2 and await self._redis.client.exists(repeat_key):
                 return self._finalize({"alert": alert, "outcome": DecisionOutcome.BENIGN,
                                        "rejection_reason": "repeat of a recent benign verdict for this (src, sid) — no LLM call"},
                                       alert, t0)
@@ -100,7 +104,7 @@ class DecisionAgent:
             if decision is not None:
                 return decision
         decision = await self._process(alert)
-        if decision.outcome == DecisionOutcome.BENIGN and alert.severity >= 2:
+        if decision.outcome == DecisionOutcome.BENIGN and alert.effective_severity >= 2:
             try:
                 await self._redis.client.set(repeat_key, "1", ex=REPEAT_WINDOW_S)
             except Exception as exc:
@@ -161,13 +165,13 @@ class DecisionAgent:
         trace = self._tracer.trace(
             name="agent.process",
             session_id=alert.src_ip,
-            tags=[f"sid:{alert.sid}", f"severity:P{alert.severity}"],
+            tags=[f"sid:{alert.sid}", f"severity:P{alert.effective_severity}"],
             metadata={
                 "alert_sid": alert.sid,
                 "src_ip": alert.src_ip,
                 "dst_ip": alert.dest_ip,
                 "dst_port": alert.dest_port,
-                "severity": alert.severity,
+                "severity": alert.effective_severity,
                 "signature": alert.signature[:200],
             },
             input={"alert": alert.raw},
@@ -193,7 +197,7 @@ class DecisionAgent:
 
             # The fast classifier may only short-circuit non-critical alerts: a P1 alert
             # always receives full contextual reasoning.
-            if state.get("classification") == "benign" and alert.severity <= 1:
+            if state.get("classification") == "benign" and alert.effective_severity <= 1:
                 log.info("classifier_benign_ignored_for_p1", sid=alert.sid, src_ip=alert.src_ip)
                 state["classification"] = "suspicious"
             if state.get("classification") == "benign":

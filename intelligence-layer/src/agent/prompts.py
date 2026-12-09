@@ -269,7 +269,7 @@ def build_classify_prompt(alert: SuricataAlert, src_zone: str | None) -> str:
         dst_ip=alert.dest_ip,
         dst_port=alert.dest_port,
         proto=alert.proto,
-        severity=alert.severity,
+        severity=alert.effective_severity,
         category=cat_clean,
         sid_context=str(sid_info) if sid_info else "Unknown SID",
     )
@@ -302,7 +302,7 @@ def build_reason_prompt(
     sig_clean, cat_clean, _meta = sanitize_alert_fields(alert.signature, alert.category)
     return _REASON_TEMPLATE.format(
         sid=alert.sid,
-        severity=alert.severity,
+        severity=alert.effective_severity,
         signature=sig_clean,
         src_ip=alert.src_ip,
         src_zone=src_zone or "unknown",
@@ -351,7 +351,7 @@ def build_policy_decision_prompt(
     enriched_context = alert_context + _time_context_for_alert(alert)
     return _POLICY_DECISION_TEMPLATE.format(
         sid=alert.sid,
-        severity=alert.severity,
+        severity=alert.effective_severity,
         signature=sig_clean,
         src_ip=alert.src_ip,
         src_zone=src_zone or "unknown",
@@ -389,7 +389,7 @@ def build_reasoning_trace_prompt(
     sig_clean, cat_clean, _ = sanitize_alert_fields(alert.signature, alert.category)
     return _REASONING_TRACE_TEMPLATE.format(
         sid=alert.sid,
-        severity=alert.severity,
+        severity=alert.effective_severity,
         signature=sig_clean,
         src_ip=alert.src_ip,
         src_zone=src_zone or "unknown",

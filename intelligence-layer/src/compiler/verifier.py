@@ -32,6 +32,7 @@ from ..core.invariants import TTL_MAX_SECONDS, TTL_MIN_SECONDS
 from ..agent.safety.validators import SEMANTIC_OVERRIDE_TTL_MAX
 from .dsl import DSL_VERSION, HISTORY_WINDOW_S, Ensemble, Features, Outcome, Program
 from .kb import EXTERNAL, KBSnapshot
+from ..models.alert import SEVERITY_RESOLUTION_VERSION
 
 AUTO_ENFORCE_CONFIDENCE = 0.85
 OVERRIDE_CONFIDENCE = 0.90
@@ -45,7 +46,8 @@ HISTORY_BUCKETS = ((0, 0, 0), (1, 0, 0), (1, 0, 1), (1, 1, 0), (1, 1, 1), (1, 2,
 SEMANTICS = {"dsl": DSL_VERSION, "tau_pi": AUTO_ENFORCE_CONFIDENCE, "override_conf": OVERRIDE_CONFIDENCE,
              "host_ttl_max": HOST_SCOPE_TTL_MAX, "override_ttl_max": SEMANTIC_OVERRIDE_TTL_MAX,
              "ttl": [TTL_MIN_SECONDS, TTL_MAX_SECONDS], "history_buckets": [list(b) for b in HISTORY_BUCKETS],
-             "history_window_s": HISTORY_WINDOW_S, "severities": [1, 2, 3, 4]}
+             "history_window_s": HISTORY_WINDOW_S, "severities": [1, 2, 3, 4],
+             "severity_resolution": SEVERITY_RESOLUTION_VERSION}
 SEMANTICS_VERSION = hashlib.sha256(json.dumps(SEMANTICS, sort_keys=True).encode()).hexdigest()[:12]
 _SID_REF = re.compile(r"\b(?:SID\s*)?(9\d{6}|[1-8]\d{6})\b")
 

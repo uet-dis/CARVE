@@ -22,6 +22,7 @@ import structlog
 
 from ..agent.safety.guardrails import is_protected_ip
 from ..models.decision import PolicyAction, PolicyIntent
+from ..models.alert import resolve_effective_severity
 from .dsl import HISTORY_WINDOW_S, Ensemble, Features, Outcome, Program
 from .kb import KBSnapshot, boot_digest
 from .verifier import SEMANTICS_VERSION, verify
@@ -52,8 +53,9 @@ def extract_features(kb: KBSnapshot, alert, history: list[dict]) -> Features:
     ports.discard(int(alert.dest_port or 0))
     return Features(
         sid=alert.sid if alert.sid in kb.sids else 0,
-        # P1..P4 only; anything else maps to P4, the least severe, which never enforces.
-        severity=int(alert.severity) if 1 <= int(alert.severity or 0) <= 4 else 4,
+        # Resolve against this artifact's verified KB snapshot, not a global catalogue.
+        severity=resolve_effective_severity(alert.alert.get("severity"),
+                                            kb.sids[alert.sid].severity if alert.sid in kb.sids else None),
         src_zone=sz, dst_zone=dz, verdict=kb.verdict(sz, dz),
         src_protected=kb.is_protected(src) or is_protected_ip(src),
         prior_alerts=1 if recent else 0,

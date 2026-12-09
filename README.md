@@ -1,43 +1,53 @@
-# VARS: Counterexample-Guided LLM Response Synthesis for Safe East-West Containment
+# CARVE: Counterexample-Guided LLM Synthesis of Verified Response Programs for Bounded East–West Containment in Zero Trust Microsegmentation
 
-VARS compiles a Zero Trust knowledge base into a response program ahead of time. An LLM
-writes candidate programs. An exhaustive verifier checks every candidate on all 136,080 points
-of the finite alert domain D(K), and typed counterexamples drive repair. Verified candidates are
-merged by strict majority, and the ensemble is bound to the knowledge-base digest. Alerts the
-program does not decide go to a guarded runtime agent. Both paths share one deterministic
-validation and enforcement boundary.
+CARVE (Compiled, Architecture-derived Responses with Verification before Enforcement) separates offline response synthesis and exhaustive static verification from online graph-grounded reasoning for deferred alerts. Both paths share deterministic validation, bounded admission, and least-privilege DROP-only enforcement. Verified programs are activated only against compatible knowledge-base snapshots.
 
-## Layout
+## Main experimental results
+
+The manuscript reports the following results for the primary deployed configuration on the eight-zone SONiC fabric. These are reported manuscript results, not a new live-network experiment.
+
+| Metric | Result |
+|---|---:|
+| Exhaustively verified abstract inputs | 136,080 |
+| Graded inputs | 14,970 |
+| Agreement among decided graded inputs | 100% |
+| Coverage of graded inputs | 100% |
+| Typed vs generic repair success | 39/39 vs 19/39 |
+| Repair token reduction | 56% |
+| Median decision latency, CARVE vs guarded runtime-only | 0.59 s vs 3.12 s (81.1% reduction) |
+| Median effective blocking latency on the evaluated permitted path | 0.34 s vs 2.56 s (86.7% reduction) |
+
+Four KB-change experiments evaluate resynthesis; each reportedly produces a statically verified program in under four minutes. Fidelity figures above apply only to the primary deployed ensemble and are not pooled across different artifacts or snapshots. Static verification does not establish semantic correctness, source authenticity, or physical enforcement.
+
+## Repository layout
 
 | Path | Contents |
 |---|---|
-| `intelligence-layer/src/compiler/` | response language (`dsl.py`), knowledge-base snapshot and digest (`kb.py`), exhaustive verifier (`verifier.py`), LLM synthesis loop (`compiler.py`), runtime fast path (`fast_path.py`) |
-| `intelligence-layer/src/agent/` | runtime agent pipeline (`graph.py`, `nodes.py`), shared validators, rate limiter, circuit breaker, response cache |
-| `intelligence-layer/knowledge_v2/` | knowledge base K of the eight-zone fabric |
-| `intelligence-layer/compiled/` | deployed artefacts: gpt-oss-120b and Qwen ensembles |
-| `experiments/compiled_policy/` | synthesis pool, grader (`evaluate.py`), KB variants V1–V4, latency and scale runs, S11 campaign |
-| `experiments/scenarios/`, `harness/`, `paper_scenarios/` | live testbed scenarios S1–S10 |
-| `experiments/vars_e01/` | E01: consensus adapter for the normalized deterministic baseline; `reference/vars_offline_checks.py` is the standalone specification check (reference only, not production code) |
-| `experiments/vars_e03/PROTOCOL.md` | E03: data-plane blocking, collateral, TTL recovery and decoy protocol |
-| `experiments/vars_e04/boundary_tests.py` | E04: boundary and contract tests against the production code |
-| `experiments/vars_e04/offline_fixture_equivalence.py` | E04: the reference checker's fixtures replayed on the production parser, verifier and ensemble |
-| `experiments/vars_human/` | E01/E02 workbooks for the human normalizer and V5 annotators (KB facts pre-filled, decisions blank), converter and freeze/agreement checker |
+| `intelligence-layer/src/compiler/` | Response DSL, KB snapshot/digest, exhaustive verifier, synthesis, compiled path |
+| `intelligence-layer/src/agent/` | Runtime reasoning, validators, rate limiter, circuit breaker, cache |
+| `intelligence-layer/knowledge_v2/` | Eight-zone KB |
+| `intelligence-layer/compiled/` | Stored primary and cross-model artifacts |
+| `experiments/compiled_policy/` | Grader, KB variants, synthesis and throughput experiments |
+| `experiments/scenarios/`, `harness/`, `paper_scenarios/` | SONiC testbed experiments |
+| `experiments/carve_e01/` | Feedback ablation, deterministic baseline adapter, standalone reference checker |
+| `experiments/carve_e03/` | Data-plane and decoy experiments |
+| `experiments/carve_e04/` | Boundary, fixture-equivalence and device tests |
+| `experiments/carve_human/` | Human-normalization and independent-KB study preparation; not completed experimental results |
 
-Experiment results are not included in this repository.
+## Offline reproduction
 
-## Running the offline checks
+Use Python 3.12+ and uv. From the repository root:
 
 ```bash
 cd intelligence-layer
-uv sync                                   # Python >= 3.12
-.venv/bin/python -m pytest tests/unit -q
-.venv/bin/python ../experiments/vars_e04/boundary_tests.py --out /tmp/vars_e04
-.venv/bin/python ../experiments/compiled_policy/evaluate.py knowledge_v2 compiled/policy.json
-python ../experiments/vars_e01/reference/vars_offline_checks.py
+uv sync --locked
+uv run --locked pytest tests/unit -q
+uv run --locked python ../experiments/compiled_policy/reproduce_deployed.py knowledge_v2 compiled/policy.json
+uv run --locked python ../experiments/carve_e01/reference/carve_offline_checks.py
 ```
 
-None of these commands call a model. Synthesis (`experiments/compiled_policy/synth_pool.py`,
-`compile_kb.py`) needs an OpenAI-compatible endpoint configured in `intelligence-layer/.env`;
-copy `.env.example` and fill in the keys and passwords.
+The deployed-artifact script checks the KB digest and exhaustively verifies the stored artifact before reporting exact counts and agreement/coverage. No model API or live switches are required. The full grader is `experiments/compiled_policy/evaluate.py`.
 
-Known stale tests: four tests in `tests/unit/test_safety.py` predate knowledge base V2 and fail.
+To evaluate a historical KB-change artifact, use its exact original KB and artifact file. The combined-change KB is available under `experiments/compiled_policy/kb_variants/v4_all/`; its deployed artifact is not included. Do not substitute a newly synthesized program or an artifact from another snapshot. Raw live-experiment results are not included in the current repository.
+
+Synthesis requires an OpenAI-compatible endpoint configured using `intelligence-layer/.env.example`. Never commit credentials. Live device tests require the authorized isolated testbed and are not part of the offline CI workflow.

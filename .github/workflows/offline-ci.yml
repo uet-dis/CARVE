@@ -1,0 +1,27 @@
+name: CARVE offline verification
+on:
+  pull_request:
+  push:
+    branches: [main, carve-submission]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: intelligence-layer
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: '3.12'
+      - run: uv sync --locked
+      - name: Re-evaluate deployed artifact
+        run: uv run --locked python ../experiments/compiled_policy/reproduce_deployed.py knowledge_v2 compiled/policy.json
+      - name: Unit tests
+        run: uv run --locked pytest tests/unit -q
+      - name: Standalone specification checks
+        run: uv run --locked python ../experiments/carve_e01/reference/carve_offline_checks.py

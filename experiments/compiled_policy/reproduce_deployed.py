@@ -1,0 +1,64 @@
+#!/usr/bin/env python3
+"""Re-evaluate a stored, snapshot-matched artifact without calling an LLM.
+
+Usage: python reproduce_deployed.py KB_DIR ARTIFACT.json
+"""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+
+from evaluate import score
+from src.compiler.dsl import Ensemble, Program
+from src.compiler.kb import KBSnapshot
+from src.compiler.verifier import SEMANTICS_VERSION, verify
+
+
+def evaluate_artifact(kb_dir: str, artifact: str) -> dict:
+    kb = KBSnapshot.load(kb_dir)
+    raw = Path(artifact).read_bytes()
+    art = json.loads(raw)
+    if art.get("verified") is not True:
+        raise ValueError("Artifact was not marked verified")
+    if art.get("kb_digest") != kb.digest:
+        raise ValueError("Artifact and KB snapshot digest do not match")
+    if art.get("semantics_version") not in (None, SEMANTICS_VERSION):
+        raise ValueError("Artifact semantics fingerprint differs from current verifier")
+    if art.get("ensemble"):
+        prog = Ensemble([Program.from_json(p, kb.zone_names()) for p in art["ensemble"]])
+    elif art.get("program"):
+        prog = Program.from_json(art["program"], kb.zone_names())
+    else:
+        raise ValueError("Artifact contains no response program")
+    report = verify(kb, prog)
+    if not report.ok:
+        raise ValueError("Artifact failed exhaustive re-verification")
+    result = score(kb, lambda f: prog.evaluate(f).action)
+    n = result["known_points"]
+    d = n - result["abstain"]
+    b = result["TP"] + result["TN"]
+    if d != sum(result[k] for k in ("TP", "TN", "FP", "FN")):
+        raise ValueError("Inconsistent grader counts")
+    return {
+        "artifact": str(artifact),
+        "artifact_sha256": hashlib.sha256(raw).hexdigest(),
+        "kb_digest": kb.digest,
+        "semantics_version": SEMANTICS_VERSION,
+        "verified": True,
+        "abstract_inputs": report.n_points,
+        "graded": n,
+        "decided": d,
+        "correct": b,
+        "agreement": b / d if d else None,
+        "coverage": d / n if n else None,
+        "correct_decision_fraction": b / n if n else None,
+        "grader": result,
+    }
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("kb_dir")
+    parser.add_argument("artifact")
+    args = parser.parse_args()
+    print(json.dumps(evaluate_artifact(args.kb_dir, args.artifact), indent=2))

@@ -180,6 +180,10 @@ def main():
         w.writeheader()
         w.writerows(mism)
     print(json.dumps(summary, indent=2, default=str))
+    if (summary["total_mismatches"] != 0
+            or not summary["F4_empty_ensemble"]["equivalent"]
+            or summary["F5_rejected"] != 5):
+        raise SystemExit("Implementation-equivalence checks failed")
 
 
 if __name__ == "__main__":

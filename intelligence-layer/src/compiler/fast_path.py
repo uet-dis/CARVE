@@ -143,8 +143,24 @@ class CompiledPolicy:
                 return r.rationale, r.kb_refs
         return "", []
 
+    def supporting_evidence(self, f: Features, action: str) -> tuple[str, list[str]]:
+        """Audit the actual first-match rules voting for an outcome.
+
+        Member-local rule IDs can collide. Resolve by member and feature vector,
+        not by an unqualified ID. This changes audit metadata only, not decisions.
+        """
+        members = self._decider.programs if isinstance(self._decider, Ensemble) else [self._decider]
+        rationale, refs = [], []
+        for member_index, program in enumerate(members, start=1):
+            rule = next((r for r in program.rules if r.matches(f)), None)
+            if rule is None or rule.then.action != action:
+                continue
+            rationale.append(f"member {member_index}, rule {rule.id}: {rule.rationale}")
+            refs.extend(rule.kb_refs)
+        return "; ".join(rationale), list(dict.fromkeys(refs))
+
     def intent_for(self, alert, out: Outcome, f: Features) -> PolicyIntent:
-        rationale, refs = self.rule_rationale(out.rule_id)
+        rationale, refs = self.supporting_evidence(f, out.action)
         src = f"{alert.src_ip.split('/')[0]}/32"
         if out.action == "DROP" and out.scope == "flow":
             dst, port = f"{alert.dest_ip.split('/')[0]}/32", int(alert.dest_port or 0)

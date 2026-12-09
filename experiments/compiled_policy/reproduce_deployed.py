@@ -39,7 +39,36 @@ def evaluate_artifact(kb_dir: str, artifact: str) -> dict:
     b = result["TP"] + result["TN"]
     if d != sum(result[k] for k in ("TP", "TN", "FP", "FN")):
         raise ValueError("Inconsistent grader counts")
+    # Keep the graded denominator separate from the nominal evaluation domain.
+    ambiguous = result["ambiguous_actions"]
+    nominal = report.n_realizable
+    unknown = result["unknown_points"]
+    unresolved = result["ambiguous_points"]
+    if nominal != n + unresolved + unknown:
+        raise ValueError("Inconsistent nominal-domain strata")
+    summary = report.summary()
+    nominal_decided = summary["realizable_decided"]
+    nominal_drop = summary["realizable_drop"]
+    unknown_drop = result["unknown_auto_drop"]
+    unknown_abstain = nominal - nominal_decided - result["abstain"] - ambiguous["abstain"]
+    unknown_log = unknown - unknown_drop - unknown_abstain
+    strata = {
+        "graded": {"total": n, "DROP": result["TP"] + result["FP"],
+                   "log_only": result["TN"] + result["FN"], "abstain": result["abstain"]},
+        "unresolved": {"total": unresolved, **ambiguous},
+        "unknown_signature": {"total": unknown, "DROP": unknown_drop,
+                              "log_only": unknown_log, "abstain": unknown_abstain},
+    }
+    for counts in strata.values():
+        if min(counts.values()) < 0 or counts["total"] != sum(counts[k] for k in ("DROP", "log_only", "abstain")):
+            raise ValueError("Inconsistent outcome stratum")
+    if nominal_drop != sum(x["DROP"] for x in strata.values()):
+        raise ValueError("Inconsistent nominal DROP count")
     return {
+        "nominal_inputs": nominal,
+        "nominal_decided": nominal_decided,
+        "nominal_coverage": nominal_decided / nominal if nominal else None,
+        "nominal_outcomes": strata,
         "artifact": str(artifact),
         "artifact_sha256": hashlib.sha256(raw).hexdigest(),
         "kb_digest": kb.digest,

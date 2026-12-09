@@ -155,3 +155,23 @@ def test_feature_map_matches_effective_severity(sid, reported, expected):
     a = _alert(sid, reported, WEB, DB_OLTP, 5432)
     assert extract_features(KB, a, []).severity == expected
     assert a.effective_severity == expected
+
+
+def test_ensemble_audit_resolves_member_local_rule_ids():
+    # All three members use the same ID; the first does not vote DROP.
+    dissent = json.loads(json.dumps(SAFE))
+    dissent["rules"][4]["then"] = {"action": "log_only"}
+    dissent["rules"][4]["rationale"] = "dissenting evidence"
+    dissent["rules"][4]["kb_refs"] = ["not supporting"]
+    supporter = json.loads(json.dumps(SAFE))
+    supporter["rules"][4]["rationale"] = "second supporting rationale"
+    supporter["rules"][4]["kb_refs"] = ["policy-matrix"]
+    policy = CompiledPolicy()
+    policy._decider = Ensemble([_prog(dissent), _prog(), _prog(supporter)])
+    f = Features(9000001, 1, "WEB", "DB-OLTP", "DENY", False, 0)
+    outcome = policy._decider.evaluate(f)
+    assert outcome.action == "DROP"
+    rationale, refs = policy.supporting_evidence(f, outcome.action)
+    assert "member 2, rule D" in rationale and "member 3, rule D" in rationale
+    assert "dissenting" not in rationale and "not supporting" not in refs
+    assert set(refs) == {"SID 9000001", "policy-matrix"}

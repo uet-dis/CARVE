@@ -61,8 +61,10 @@ def domain(kb: KBSnapshot):
 
 
 def realizable(kb: KBSnapshot, f: Features) -> bool:
-    """Inputs the deployed IDS can actually emit: a catalogued signature carries its
-    catalogued severity and fires only on the zone pairs its detection logic covers."""
+    """Nominal grading subset, not all malformed/adversarial inputs.
+    A cataloged signature has its catalog severity and eligible zone pairs;
+    intra-zone internal and external-to-external pairs are excluded.
+    Exhaustive verification still covers the entire abstract domain."""
     if f.src_zone == f.dst_zone and f.src_zone != EXTERNAL:
         return False
     if f.src_zone == EXTERNAL and f.dst_zone == EXTERNAL:

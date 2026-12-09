@@ -211,7 +211,7 @@ class Compiler:
     async def compile_one(self, kb: KBSnapshot, max_rounds: int = MAX_REPAIR_ROUNDS,
                           review: bool = True, rounds: list | None = None,
                           usage_total: dict | None = None):
-        """Draft -> verify/repair -> (optional) semantic self-review -> verify/repair."""
+        """Draft and optional review each allow max_rounds repairs; failed review retains the verified draft."""
         rounds = rounds if rounds is not None else []
         usage_total = usage_total if usage_total is not None else {"prompt_tokens": 0, "completion_tokens": 0}
         base = [{"role": "system", "content": SYSTEM + "\n" + LANGUAGE},
@@ -228,7 +228,9 @@ class Compiler:
     async def compile(self, kb: KBSnapshot, max_rounds: int = MAX_REPAIR_ROUNDS,
                       samples: int = 1, review: bool = True) -> dict:
         """One program (samples=1) or a majority ensemble of independently compiled,
-        individually verified programs; the ensemble is verified again as a whole."""
+        individually verified programs (at least three retained for samples > 1); final verification follows.
+        At most samples * (2 * max_rounds + 2) logical calls and one additional
+        final verification attempt; parsing failures need not enumerate the domain."""
         rounds, usage_total = [], {"prompt_tokens": 0, "completion_tokens": 0}
         t_start = time.monotonic()
         members = []

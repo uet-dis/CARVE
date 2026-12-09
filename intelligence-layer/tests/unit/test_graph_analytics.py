@@ -52,7 +52,7 @@ def test_host_scope_on_permitted_path_is_rejected():
     intent = PolicyIntent(action=PolicyAction.DROP, src_ip=f"{APP_GW}/32", dst_ip="",
                           dst_port=0, confidence=0.95, ttl_seconds=1800)
     res = validate_intent(intent, sid=9000041, ttl_min=60, ttl_max=3600,
-                          alert_src_ip=APP_GW, alert_dst_ip=APP_CORE)
+                          alert_src_ip=APP_GW, alert_dst_ip=APP_CORE, alert_severity=3)
     assert not res.ok and any("L3" in e for e in res.errors)
 
 
@@ -60,8 +60,9 @@ def test_host_scope_on_denied_path_is_allowed():
     intent = PolicyIntent(action=PolicyAction.DROP, src_ip=f"{WEB}/32", dst_ip="",
                           dst_port=0, confidence=0.95, ttl_seconds=3600)
     res = validate_intent(intent, sid=9000001, ttl_min=60, ttl_max=3600,
-                          alert_src_ip=WEB, alert_dst_ip=DB_OLTP)
+                          alert_src_ip=WEB, alert_dst_ip=DB_OLTP, alert_severity=1)
     assert res.ok, res.errors
+    assert intent.ttl_seconds == 1800
 
 
 def _flow_intent(src, dst, port, conf, ttl=3600):

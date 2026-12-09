@@ -4,7 +4,7 @@ CARVE (Compiled, Architecture-derived Responses with Verification before Enforce
 
 ## Main experimental results
 
-The manuscript reports the following results for the primary deployed configuration on the eight-zone SONiC fabric. These are reported manuscript results, not a new live-network experiment.
+The manuscript reports the following results for the primary deployed configuration on the eight-zone SONiC fabric. The offline verification and fidelity counts have been reproduced from the stored artifact. Repair and live-network latency results are reported from the manuscript, not newly measured.
 
 | Metric | Result |
 |---|---:|
@@ -46,7 +46,7 @@ uv run --locked python ../experiments/compiled_policy/reproduce_deployed.py know
 uv run --locked python ../experiments/carve_e01/reference/carve_offline_checks.py
 ```
 
-The deployed-artifact script checks the KB digest and exhaustively verifies the stored artifact before reporting exact counts and agreement/coverage. No model API or live switches are required. The full grader is `experiments/compiled_policy/evaluate.py`.
+The reproduced offline result is recorded in [`results/deployed.json`](results/deployed.json). The deployed-artifact script checks the KB digest and exhaustively verifies the stored artifact before reporting exact counts and agreement/coverage. No model API or live switches are required. The full grader is `experiments/compiled_policy/evaluate.py`.
 
 To evaluate a historical KB-change artifact, use its exact original KB and artifact file. The combined-change KB is available under `experiments/compiled_policy/kb_variants/v4_all/`; its deployed artifact is not included. Do not substitute a newly synthesized program or an artifact from another snapshot. Raw live-experiment results are not included in the current repository.
 

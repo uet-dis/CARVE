@@ -1,10 +1,11 @@
 .env
-.env.*
+.env.* 
 !.env.example
 .venv/
 __pycache__/
 *.pyc
 .pytest_cache/
+tmp
 experiments/results/
 *.bak
 *.bak.*

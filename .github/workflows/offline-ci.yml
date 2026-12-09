@@ -27,5 +27,7 @@ jobs:
           python -m compileall -q src tests ../experiments
       - name: Unit tests
         run: uv run --locked pytest tests/unit -q
+      - name: E02 synthetic regression tests
+        run: uv run --locked --with openpyxl==3.1.5 pytest ../experiments/carve_e02/test_e02.py -q
       - name: Standalone specification checks
         run: uv run --locked python ../experiments/carve_e01/reference/carve_offline_checks.py

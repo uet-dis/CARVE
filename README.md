@@ -30,9 +30,10 @@ Four KB-change experiments evaluate resynthesis; each reportedly produces a stat
 | `experiments/compiled_policy/` | Grader, KB variants, synthesis and throughput experiments |
 | `experiments/scenarios/`, `harness/`, `paper_scenarios/` | SONiC testbed experiments |
 | `experiments/carve_e01/` | Feedback ablation, deterministic baseline adapter, standalone reference checker |
+| `experiments/carve_e02/` | Held-out KB and independent annotation protocol, frozen-case evaluator (no completed E02 results) |
 | `experiments/carve_e03/` | Data-plane and decoy experiments |
 | `experiments/carve_e04/` | Boundary, fixture-equivalence and device tests |
-| `experiments/carve_human/` | Human-normalization and independent-KB study preparation; not completed experimental results |
+| `experiments/carve_human/` | Human-normalization workbooks and shared human-study protocol; not completed experimental results |
 
 ## Offline reproduction
 

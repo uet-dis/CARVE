@@ -329,7 +329,7 @@ Ví dụ (ca bịa):
 
 Người điều phối chạy:
 ```
-python experiments/carve_human/check_e02.py e02_V5_cases.xlsx --kb <thư mục kb_v5> --freeze
+python experiments/carve_e02/check_e02.py e02_V5_cases.xlsx --kb <thư mục kb_v5> --freeze
 ```
 Script kiểm tra định dạng, tính độ đồng thuận giữa A và B (Cohen's kappa), và ghi mã hash của KB V5 và của nhãn.
 

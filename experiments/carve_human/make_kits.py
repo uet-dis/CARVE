@@ -90,7 +90,7 @@ Bước 3 — Gán nhãn (A và B, độc lập): mỗi người điền cột c
 
 Bước 4 — Hoà giải: hai người xem các dòng khác nhau, thống nhất cột adjudicated_* và ghi lý do. Nếu chỉ có một người gán, người thứ hai rà các ca khó và ghi rõ ở "Thông tin".
 
-Bước 5 — Đóng băng: chạy  python experiments/carve_human/check_e02.py e02_V5_cases.xlsx --kb <thư mục V5> --freeze
+Bước 5 — Đóng băng: chạy  python experiments/carve_e02/check_e02.py e02_V5_cases.xlsx --kb <thư mục V5> --freeze
   Script kiểm tra định dạng, tính độ đồng thuận (Cohen kappa), và ghi hash của KB + nhãn. Sau bước này KHÔNG sửa nhãn nữa.
 """
 
@@ -229,5 +229,5 @@ if __name__ == "__main__":
     for name, root in KBS.items():
         n = e01(name, root, HERE / f"e01_{name}.xlsx")
         print(f"e01_{name}.xlsx  ({n} signatures)")
-    e02(HERE / "e02_V5_cases.xlsx")
+    e02(HERE.parent / "carve_e02" / "e02_V5_cases.xlsx")
     print("e02_V5_cases.xlsx")

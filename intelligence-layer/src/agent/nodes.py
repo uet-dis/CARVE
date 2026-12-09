@@ -295,7 +295,7 @@ async def node_reason_and_decide(
     ]
 
     # L2: Self-consistency for P1/P2
-    if alert.severity <= 2:
+    if alert.effective_severity <= 2:
         result, sc_error = await self_consistency_vote(
             client=primary_llm,
             messages=messages,
@@ -807,7 +807,7 @@ async def node_validate_decision(
         ttl_max=settings.safety_ttl_max_seconds,
         alert_src_ip=alert.src_ip,
         alert_dst_ip=alert.dest_ip,
-        alert_severity=alert.severity,
+        alert_severity=alert.alert.get("severity"),
         alert_initiator_ip=str((alert.raw.get("flow") or {}).get("src_ip") or ""),
     )
     safety_checks["validators"] = {

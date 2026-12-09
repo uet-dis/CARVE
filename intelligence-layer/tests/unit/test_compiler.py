@@ -143,3 +143,15 @@ def test_out_of_range_severity_maps_to_the_least_severe_level(tmp_path):
     for sev in (0, 5, 9):
         f = cp.features(_alert(9000001, sev, WEB, DB_OLTP, 5432), [])
         assert f.severity == 4 and cp.decide(_alert(9000001, sev, WEB, DB_OLTP, 5432), [])[0].action != "DROP"
+
+
+@pytest.mark.parametrize("sid,reported,expected", [
+    (9000040, 1, 3), (9000001, 3, 1), (9000006, 2, 2),
+    (9000001, "high", 4), (9000001, None, 4), (9000001, True, 4),
+    (9000999, 2, 2), (9000999, 9, 4),
+])
+def test_feature_map_matches_effective_severity(sid, reported, expected):
+    from src.compiler.fast_path import extract_features
+    a = _alert(sid, reported, WEB, DB_OLTP, 5432)
+    assert extract_features(KB, a, []).severity == expected
+    assert a.effective_severity == expected

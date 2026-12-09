@@ -1,0 +1,34 @@
+{
+  "artifact": "compiled/policy.json",
+  "artifact_sha256": "1efecdfe29f43b4b0d4fbddcd504806aff108903c17137bdec3b4e4ded483637",
+  "kb_digest": "c4f2323b3f9ec8dc",
+  "semantics_version": "4e3ac87f7148",
+  "verified": true,
+  "abstract_inputs": 136080,
+  "graded": 14970,
+  "decided": 14970,
+  "correct": 14970,
+  "agreement": 1,
+  "coverage": 1,
+  "correct_decision_fraction": 1,
+  "grader": {
+    "known_points": 14970,
+    "coverage": 1,
+    "accuracy_decided": 1,
+    "accuracy_all_known_abstain_as_wrong": 1,
+    "TP": 2510,
+    "FN": 0,
+    "FP": 0,
+    "TN": 12460,
+    "abstain": 0,
+    "unknown_points": 4032,
+    "unknown_auto_drop": 0,
+    "ambiguous_points": 822,
+    "ambiguous_actions": {
+      "DROP": 66,
+      "log_only": 756,
+      "abstain": 0
+    },
+    "errors_by_sid": {}
+  }
+}

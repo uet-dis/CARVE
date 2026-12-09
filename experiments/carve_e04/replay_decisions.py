@@ -3,7 +3,7 @@ current production validator (src.agent.safety.validators.validate_intent) and r
 decisions it would no longer admit. No LLM, no network writes.
 
 Usage (from intelligence-layer/):
-  .venv/bin/python ../experiments/vars_e04/replay_decisions.py 2026-10-18 2026-12-04 ../experiments/results/vars_e04/replay_validator
+  .venv/bin/python ../experiments/carve_e04/replay_decisions.py 2026-10-18 2026-12-04 ../experiments/results/carve_e04/replay_validator
 """
 import csv, json, subprocess, sys, collections
 from pathlib import Path

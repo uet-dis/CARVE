@@ -5,7 +5,7 @@
 # dataplane asks for a later start.
 set -u
 OFF=${OFF:-0}
-B=../experiments/vars_e03/batch.sh; PY=.venv/bin/python; C=../experiments/vars_e03/e03_control.py
+B=../experiments/carve_e03/batch.sh; PY=.venv/bin/python; C=../experiments/carve_e03/e03_control.py
 t() { date -u -d "@$(( $(date -u -d "$1" +%s) + OFF ))" +%FT%TZ; }
 $B rt-s2 E03-RT-S2 S2 runtime 10.2.100.10              "$(t 2026-12-06T08:30:00Z)" 10
 $B rt-s3 E03-RT-S3 S3 runtime 10.1.200.10              "$(t 2026-12-06T09:00:00Z)" 10

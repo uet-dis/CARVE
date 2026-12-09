@@ -12,9 +12,10 @@ class FilterResult:
 
 
 async def severity_filter(alert: SuricataAlert, min_severity: int) -> FilterResult:
-    """Pass only alerts with severity <= min_severity (lower = more severe)."""
-    if alert.severity > min_severity:
-        return FilterResult(False, f"severity {alert.severity} > min {min_severity}")
+    """Gate on effective severity (lower P-level = more severe)."""
+    level = alert.effective_severity
+    if level > min_severity:
+        return FilterResult(False, f"effective severity {level} > min {min_severity}")
     return FilterResult(True)
 
 

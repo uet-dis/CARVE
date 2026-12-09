@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Filled E01 workbook -> reference-schema JSON (input of vars_offline_checks.py).
+"""Filled E01 workbook -> reference-schema JSON (input of carve_offline_checks.py).
 
 Purely mechanical: cells are split on commas and typed; nothing is inferred. Rows marked
 skip, and rows with no action, are reported and left out. For V1-V4, pass --base with the
 V0 JSON to count the fields edited relative to it (the update effort of the todo).
 
 Usage (from intelligence-layer/, openpyxl importable):
-  .venv/bin/python ../experiments/vars_human/convert_e01.py e01_V0.xlsx [--base V0.json] [--run]
+  .venv/bin/python ../experiments/carve_human/convert_e01.py e01_V0.xlsx [--base V0.json] [--run]
 --run also executes the E01 adapter (verifier + grader) on the result.
 """
 from __future__ import annotations
@@ -82,7 +82,7 @@ def main():
     kb = str(info.get("KB") or "")
     doc = {"kb": kb, "normalizer": info.get("Người chuẩn hoá (vai trò, không cần tên)"),
            "normalization_minutes": info.get("Tổng số phút"),
-           "author_involved": info.get("Có tham gia viết VARS? (phải là Không)"),
+           "author_involved": info.get("Có tham gia viết CARVE? (phải là Không)", info.get("Có tham gia viết VARS? (phải là Không)")),
            "defaults": info.get("Mặc định đã dùng") or "", "source_xlsx": Path(a.xlsx).name,
            "llm_assisted": info.get("Có dùng LLM? (Có/Không)"),
            "llm_model_and_steps": info.get("Model LLM và dùng cho bước nào"),
@@ -114,13 +114,13 @@ def main():
     if str(doc["llm_assisted"] or "").strip().lower() in ("", "none"):
         print("WARNING: 'Có dùng LLM?' is blank; the paper must state how the baseline was produced")
     if any(m in str(doc["llm_model_and_steps"] or "").lower() for m in ("gpt-oss", "qwen")):
-        print("WARNING: the declared LLM is one of the VARS models; the baseline is not independent of them")
+        print("WARNING: the declared LLM is one of the CARVE models; the baseline is not independent of them")
     if str(doc["author_involved"] or "").strip().lower() not in ("không", "khong", "no"):
-        print("WARNING: 'Có tham gia viết VARS?' must be 'Không' for this baseline to count")
+        print("WARNING: 'Có tham gia viết CARVE?' must be 'Không' for this baseline to count")
     if a.run:
         kb_dir = KB_DIR.get(kb, "knowledge_v2")
-        res = Path("../experiments/results/vars_e01") / f"baseline_{kb}"
-        subprocess.run([sys.executable, "../experiments/vars_e01/consensus_adapter.py", "--kb", kb_dir,
+        res = Path("../experiments/results/carve_e01") / f"baseline_{kb}"
+        subprocess.run([sys.executable, "../experiments/carve_e01/consensus_adapter.py", "--kb", kb_dir,
                         "--normalized", str(out), "--out", str(res)], check=False)
 
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Workbooks for the two human tasks of the VARS todo (E01 normalization, E02 V5 labels).
+"""Workbooks for the two human tasks of the CARVE todo (E01 normalization, E02 V5 labels).
 
 Only facts read mechanically from the knowledge base are pre-filled (signature id, severity,
 title, the verbatim **Response** prose, detection logic, zone pairs the signature can fire
@@ -8,8 +8,8 @@ who did not write the synthesizer makes them. LLM assistance is allowed if decla
 steps, chat log) and every row is checked by the person; the declaration is carried into the results.
 
 Usage (from intelligence-layer/):
-  /home/dis/deploy/venv/bin/python ../experiments/vars_human/make_kits.py
-writes experiments/vars_human/e01_V0.xlsx .. e01_V4.xlsx and e02_V5_cases.xlsx
+  /home/dis/deploy/venv/bin/python ../experiments/carve_human/make_kits.py
+writes experiments/carve_human/e01_V0.xlsx .. e01_V4.xlsx and e02_V5_cases.xlsx
 """
 from __future__ import annotations
 
@@ -43,11 +43,11 @@ OUT = ["action", "scope", "ttl", "confidence", "citations"]
 
 GUIDE_E01 = """CHUẨN HOÁ RESPONSE ENTRIES CHO BASELINE TẤT ĐỊNH (E01) — {kb}
 
-Ai làm: một người KHÔNG tham gia viết synthesizer/prompt của VARS. Được dùng LLM hỗ trợ (không dùng gpt-oss-120b/qwen-3.8-27b), nhưng phải khai báo ở sheet "Thông tin", nộp log chat, và tự rà từng dòng với KB. Xem YEU_CAU_E01_E02.md mục 1.4.
+Ai làm: một người KHÔNG tham gia viết synthesizer/prompt của CARVE. Được dùng LLM hỗ trợ (không dùng gpt-oss-120b/qwen-3.8-27b), nhưng phải khai báo ở sheet "Thông tin", nộp log chat, và tự rà từng dòng với KB. Xem YEU_CAU_E01_E02.md mục 1.4.
 Bấm giờ: ghi tổng số phút ở ô B3 sheet "Thông tin" (chỉ thời gian làm, không tính đọc hướng dẫn này).
 
 Nguồn: thư mục KB {path} (zones.md, policy-matrix.md, sids.md, invariants.md, assets.md, severity-scoring.md, baselines.md).
-Chỉ dùng thông tin trong KB. Không được xem nhãn grader, kết quả VARS hay file chấm điểm.
+Chỉ dùng thông tin trong KB. Không được xem nhãn grader, kết quả CARVE hay file chấm điểm.
 
 Việc cần làm, trên sheet "Entries":
 1. Mỗi dòng xám là một signature đã có sẵn dữ kiện (SID, severity, đoạn Response nguyên văn, logic phát hiện, các cặp zone signature có thể bắn).
@@ -65,12 +65,12 @@ Việc cần làm, trên sheet "Entries":
 
 Với V1–V4: bắt đầu từ file V0 đã làm xong (copy các cột vàng sang), chỉ sửa chỗ KB thay đổi. Script sẽ tự đếm số trường đã sửa so với V0.
 
-Xong thì gửi lại file .xlsx. Chuyển sang JSON và kiểm tra:  python experiments/vars_human/convert_e01.py e01_V0.xlsx
+Xong thì gửi lại file .xlsx. Chuyển sang JSON và kiểm tra:  python experiments/carve_human/convert_e01.py e01_V0.xlsx
 """
 
 GUIDE_E02 = """TẠO KB V5 HELD-OUT VÀ GÁN NHÃN ĐỘC LẬP (E02)
 
-Ai làm: người tạo V5 KHÔNG tham gia tinh chỉnh VARS. Hai người gán nhãn độc lập (A và B), không trao đổi trước khi gán xong.
+Ai làm: người tạo V5 KHÔNG tham gia tinh chỉnh CARVE. Hai người gán nhãn độc lập (A và B), không trao đổi trước khi gán xong.
 Được dùng LLM nếu khai báo ở sheet "Thông tin" và nộp log chat; A và B dùng chat riêng, tốt nhất hai model khác nhau (xem YEU_CAU_E01_E02.md mục 1.4).
 
 Bước 1 — Tạo V5 (người tạo):
@@ -90,7 +90,7 @@ Bước 3 — Gán nhãn (A và B, độc lập): mỗi người điền cột c
 
 Bước 4 — Hoà giải: hai người xem các dòng khác nhau, thống nhất cột adjudicated_* và ghi lý do. Nếu chỉ có một người gán, người thứ hai rà các ca khó và ghi rõ ở "Thông tin".
 
-Bước 5 — Đóng băng: chạy  python experiments/vars_human/check_e02.py e02_V5_cases.xlsx --kb <thư mục V5> --freeze
+Bước 5 — Đóng băng: chạy  python experiments/carve_human/check_e02.py e02_V5_cases.xlsx --kb <thư mục V5> --freeze
   Script kiểm tra định dạng, tính độ đồng thuận (Cohen kappa), và ghi hash của KB + nhãn. Sau bước này KHÔNG sửa nhãn nữa.
 """
 
@@ -117,7 +117,7 @@ def e01(name: str, root: Path, out: Path):
 
     info = wb.create_sheet("Thông tin")
     for row in (["KB", name], ["Người chuẩn hoá (vai trò, không cần tên)", ""], ["Tổng số phút", ""],
-                ["Có tham gia viết VARS? (phải là Không)", ""], ["Mặc định đã dùng", ""],
+                ["Có tham gia viết CARVE? (phải là Không)", ""], ["Mặc định đã dùng", ""],
                 ["Có dùng LLM? (Có/Không)", ""], ["Model LLM và dùng cho bước nào", ""],
                 ["Số dòng đã sửa sau khi LLM đề xuất", ""], ["kb_digest", kb.digest]):
         info.append(row)
@@ -190,7 +190,7 @@ def e02(out: Path):
     wb.active.title = "Hướng dẫn"
     info = wb.create_sheet("Thông tin")
     for row in (["Người tạo V5 (vai trò)", ""], ["Người gán nhãn A (vai trò)", ""], ["Người gán nhãn B (vai trò)", ""],
-                ["Có ai tham gia tinh chỉnh VARS? (phải là Không)", ""], ["Thư mục KB V5", ""], ["Ghi chú giới hạn", ""],
+                ["Có ai tham gia tinh chỉnh CARVE? (phải là Không)", ""], ["Thư mục KB V5", ""], ["Ghi chú giới hạn", ""],
                 ["LLM dùng khi tạo V5 và viết ca (model / Không)", ""], ["LLM người gán nhãn A dùng (model / Không)", ""],
                 ["LLM người gán nhãn B dùng (model / Không)", ""]):
         info.append(row)

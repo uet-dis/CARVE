@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""E04 item 1: the boundary fixtures of vars_offline_checks.py replayed on PRODUCTION code.
+"""E04 item 1: the boundary fixtures of carve_offline_checks.py replayed on PRODUCTION code.
 
 The reference script checks a standalone specification. Here every representative it uses
 is mapped onto the production types and decided by the production verifier check, parser
@@ -15,7 +15,7 @@ the manuscript specification.
      Ensemble action vs reference majority
   F4 empty ensemble, F5 malformed outcomes (5) -> production parser/verifier rejects
 
-Usage (from intelligence-layer/): .venv/bin/python ../experiments/vars_e04/offline_fixture_equivalence.py --out DIR
+Usage (from intelligence-layer/): .venv/bin/python ../experiments/carve_e04/offline_fixture_equivalence.py --out DIR
 """
 from __future__ import annotations
 
@@ -33,8 +33,8 @@ from src.compiler.dsl import Ensemble, Features, Outcome, Program, ProgramError,
 from src.compiler.kb import KBSnapshot  # noqa: E402
 from src.compiler.verifier import _check, _provenance, verify  # noqa: E402
 
-REF_PATH = ROOT.parent / "experiments" / "vars_e01" / "reference" / "vars_offline_checks.py"
-spec = importlib.util.spec_from_file_location("vars_offline_checks", REF_PATH)
+REF_PATH = ROOT.parent / "experiments" / "carve_e01" / "reference" / "carve_offline_checks.py"
+spec = importlib.util.spec_from_file_location("carve_offline_checks", REF_PATH)
 ref = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(ref)
 

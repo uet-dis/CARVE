@@ -18,8 +18,29 @@ def _as_int(value, default: int) -> int:
     if isinstance(value, int):
         return value
     if isinstance(value, str) and value.strip().lstrip("-").isdigit():
-        return int(value.strip())
+        try:
+            return int(value.strip())
+        except ValueError:
+            return default
     return default
+
+
+# The severity resolution policy is part of the verified feature-map semantics.
+SEVERITY_RESOLUTION_VERSION = "catalogue-if-valid-report-v1"
+
+
+def resolve_effective_severity(reported: object, catalogued: int | None = None) -> int:
+    """Resolve a P-level; malformed/missing reports fail closed before KB lookup.
+
+    Valid reports use the trusted catalogue for known signatures; unknown
+    signatures retain their reported P-level. A P-level alone never authorizes DROP.
+    """
+    level = _as_int(reported, 0)
+    if level not in (1, 2, 3, 4):
+        return 4
+    if catalogued is None:
+        return level
+    return catalogued if catalogued in (1, 2, 3, 4) else 4
 
 
 class SuricataAlert(BaseModel):
@@ -41,8 +62,14 @@ class SuricataAlert(BaseModel):
 
     @property
     def severity(self) -> int:
-        sev = _as_int(self.alert.get("severity", 4), 4)
-        return sev if 1 <= sev <= 4 else 4
+        return resolve_effective_severity(self.alert.get("severity"))
+
+    @property
+    def effective_severity(self) -> int:
+        """P-level for the runtime decision path; retain the raw report for audit."""
+        from ..core.knowledge import get_sid_info
+        info = get_sid_info(self.sid)
+        return resolve_effective_severity(self.alert.get("severity"), info["severity"] if info else None)
 
     @property
     def signature(self) -> str:

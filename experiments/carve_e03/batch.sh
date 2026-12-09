@@ -4,7 +4,7 @@
 # watch the fabric from T_i-5 s for 95 s. Run from intelligence-layer/.
 set -u
 PFX=$1 CASE=$2 SCN=$3 CFG=$4 SRC=$5 T0=$(date -u -d "$6" +%s) N=$7 SP=${8:-180}
-PY=.venv/bin/python; C=../experiments/vars_e03/e03_control.py
+PY=.venv/bin/python; C=../experiments/carve_e03/e03_control.py
 for i in $(seq 1 "$N"); do
   Ti=$((T0 + (i-1)*SP)); id=$(printf "%s-%02d" "$PFX" "$i")
   w=$((Ti-40-$(date -u +%s))); [ $w -gt 0 ] && sleep $w

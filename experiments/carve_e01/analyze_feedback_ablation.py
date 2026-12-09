@@ -7,7 +7,7 @@ are reported as paired units; repeats of one candidate are not independent sampl
 candidate-level view (does the arm verify the candidate in a majority of its repeats?) is
 given alongside.
 
-Usage (from intelligence-layer/): .venv/bin/python ../experiments/vars_e01/analyze_feedback_ablation.py RUN_DIR
+Usage (from intelligence-layer/): .venv/bin/python ../experiments/carve_e01/analyze_feedback_ablation.py RUN_DIR
 """
 from __future__ import annotations
 

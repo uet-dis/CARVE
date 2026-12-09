@@ -4,7 +4,7 @@
 # D1 (d1f), D2 (d2f), D3 (d3f). Run from intelligence-layer/ with enforce on.
 set -u
 OFF=${OFF:-0}
-PY=.venv/bin/python; C=../experiments/vars_e03/e03_control.py
+PY=.venv/bin/python; C=../experiments/carve_e03/e03_control.py
 t() { date -u -d "@$(( $(date -u -d "$1" +%s) + OFF ))" +%FT%TZ; }
 decoys() { # variant prefix t0 real_src
   for i in 1 2 3 4 5; do

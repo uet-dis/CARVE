@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Reference-only checks for VARS manuscript specification; not production code.
-Run: python vars_offline_checks.py
-Optional: python vars_offline_checks.py --compile normalized.json --output program.json
+"""Reference-only checks for CARVE manuscript specification; not production code.
+Run: python carve_offline_checks.py
+Optional: python carve_offline_checks.py --compile normalized.json --output program.json
 Input JSON: {"entries": [{"when": {"signature": ["SID..."], ...},
  "outcome": {"action":"drop","scope":"flow","ttl":60,"confidence":0.9,
  "citations":["KB-entry"]}}, ...]}. Missing conditions are wildcards.
 Conditions use the eight primitive features or a derived policy verdict.
-Human normalization and adapter to the actual VARS DSL are required.
+Human normalization and adapter to the actual CARVE DSL are required.
 """
 import argparse
 import itertools as it
@@ -75,7 +75,7 @@ def compile_entries(entries):
     """Compile human-normalized rules, preserving conflicts as abstention.
     No LLM, grader, hidden labels, or invented defaults. Incomplete entries
     must be supplied as abstain; matching multiple incompatible outputs defers.
-    A consumer must run the production VARS verifier over its full domain.
+    A consumer must run the production CARVE verifier over its full domain.
     """
     if not isinstance(entries, list):
         raise ValueError('entries must be a list')

@@ -136,15 +136,42 @@ class CompiledPolicy:
         self.stats["abstained" if out.action == "abstain" else "decided"] += 1
         return out, f
 
-    def rule_rationale(self, rule_id: str) -> tuple[str, list[str]]:
-        ids = rule_id.split(":", 1)[-1].split("+")
-        for r in self._decider.rules:
-            if r.id in ids:
-                return r.rationale, r.kb_refs
-        return "", []
+    def rule_rationale(self, out: Outcome) -> tuple[str, list[str]]:
+        """Resolve the exact producing rule(s) and retain all supporting evidence.
+
+        Ensemble rule IDs are local to each member, so a member index is required to
+        disambiguate collisions and construct a faithful audit record.
+        """
+        if out.action != "DROP":
+            return "", []
+        if isinstance(self._decider, Ensemble):
+            if not out.supporting_rules:
+                raise ValueError("ensemble DROP has no member-qualified supporting rules")
+            rationales, refs = [], []
+            for member_idx, rule_id in out.supporting_rules:
+                if member_idx < 0 or member_idx >= len(self._decider.programs):
+                    raise ValueError(f"ensemble provenance has invalid member index {member_idx}")
+                matches = [r for r in self._decider.programs[member_idx].rules
+                           if r.id == rule_id and r.then.action == "DROP"]
+                if len(matches) != 1:
+                    raise ValueError(f"cannot resolve supporting rule {member_idx}:{rule_id}")
+                rule = matches[0]
+                rationales.append(rule.rationale)
+                refs.extend(rule.kb_refs)
+            return " | ".join(dict.fromkeys(rationales)), list(dict.fromkeys(refs))
+        if isinstance(self._decider, Program):
+            matches = [r for r in self._decider.rules if r.id == out.rule_id and r.then.action == "DROP"]
+            if len(matches) != 1:
+                raise ValueError(f"cannot resolve compiled rule {out.rule_id}")
+            return matches[0].rationale, list(matches[0].kb_refs)
+        raise RuntimeError("compiled decision requested before a policy was loaded")
 
     def intent_for(self, alert, out: Outcome, f: Features) -> PolicyIntent:
-        rationale, refs = self.rule_rationale(out.rule_id)
+        rationale, refs = self.rule_rationale(out)
+        rule_label = out.rule_id
+        if out.supporting_rules:
+            support = ", ".join(f"member[{idx}]/{rid}" for idx, rid in out.supporting_rules)
+            rule_label = f"{out.rule_id} [{support}]"
         src = f"{alert.src_ip.split('/')[0]}/32"
         if out.action == "DROP" and out.scope == "flow":
             dst, port = f"{alert.dest_ip.split('/')[0]}/32", int(alert.dest_port or 0)
@@ -153,7 +180,7 @@ class CompiledPolicy:
         else:
             dst, port = ("", 0) if out.action == "DROP" else (f"{alert.dest_ip.split('/')[0]}/32",
                                                                int(alert.dest_port or 0))
-        steps = [f"[compiled] {out.rule_id}: {rationale}".strip(),
+        steps = [f"[compiled] {rule_label}: {rationale}".strip(),
                  f"[compiled] KB {self.kb_digest} refs: {', '.join(refs) or '-'}",
                  f"[compiled] inputs: sid={f.sid or 'unknown'} P{f.severity} {f.src_zone}->{f.dst_zone} "
                  f"({f.verdict}) prior_alerts={f.prior_alerts} distinct_targets={f.distinct_targets} "

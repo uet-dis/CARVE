@@ -411,6 +411,9 @@ class DecisionAgent:
             log.warning("rate_limit_refund_failed", error=str(exc))
 
     def _finalize(self, state: AgentState, alert: SuricataAlert, t0: float) -> PolicyDecision:
+        # This is selected-path completion latency: finalization occurs after any validation,
+        # enforcement, and reasoning/audit work that the path completed before returning.
+        # It is not a pure model-inference or accepted-intent timestamp.
         latency_ms = (time.monotonic() - t0) * 1000
         decision = PolicyDecision(
             alert_sid=alert.sid,

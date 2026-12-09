@@ -13,7 +13,9 @@ enforce, so a verified program is never rejected downstream for these reasons):
   I4  DROP TTL within bounds; host scope only for P1 with shortened TTL; a DROP on a
       permitted (ALLOW) path is flow scope with shortened TTL and confidence >= 0.90
   I5  a DROP requires severity P1/P2 and confidence >= the auto-enforce threshold
-  I6  a DROP rule carries a rationale and cites the knowledge base; cited signatures exist
+  I6  rule-level provenance: every DROP rule, including unreachable rules, has a rationale
+      and non-empty KB references; explicit SID mentions in references and conditions exist
+      in the catalogue. Semantic relevance of cited material is not checked.
   G1  a DROP is grounded in the catalogue: unknown signatures never auto-enforce
 I1 (DROP-only action set) and I2 (target = alert source) hold by construction of the
 language.

@@ -22,7 +22,8 @@ def main():
     ap.add_argument("kb_dir")
     ap.add_argument("out")
     ap.add_argument("--effort", default="medium")
-    ap.add_argument("--rounds", type=int, default=3)
+    ap.add_argument("--rounds", type=int, default=3, help="draft repair rounds (also the review default)")
+    ap.add_argument("--review-rounds", type=int, default=None, help="override semantic-review repair rounds")
     ap.add_argument("--temperature", type=float, default=0.0)
     ap.add_argument("--samples", type=int, default=1)
     ap.add_argument("--no-review", action="store_true")
@@ -33,7 +34,8 @@ def main():
                                    temperature=a.temperature)
     if a.model:
         comp.model = a.model
-    art = asyncio.run(comp.compile(kb, max_rounds=a.rounds, samples=a.samples, review=not a.no_review))
+    art = asyncio.run(comp.compile(kb, max_rounds=a.rounds, samples=a.samples, review=not a.no_review,
+                                   review_rounds=a.review_rounds))
     save(art, a.out)
     print(json.dumps({k: art[k] for k in ("kb_digest", "model", "verified", "usage", "compile_seconds")}))
     for r in art["rounds"]:

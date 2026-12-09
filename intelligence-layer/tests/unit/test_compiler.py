@@ -1,9 +1,11 @@
 """Compiled response programs: language, exhaustive verifier, ensemble, runtime fast path."""
 import asyncio
 import json
+from types import SimpleNamespace
 
 import pytest
 
+from src.compiler.compiler import Compiler
 from src.compiler.dsl import Ensemble, Features, Program, ProgramError
 from src.compiler.fast_path import CompiledPolicy
 from src.compiler.kb import KBSnapshot
@@ -155,3 +157,80 @@ def test_feature_map_matches_effective_severity(sid, reported, expected):
     a = _alert(sid, reported, WEB, DB_OLTP, 5432)
     assert extract_features(KB, a, []).severity == expected
     assert a.effective_severity == expected
+
+
+def test_verifier_checks_rule_level_provenance_for_drop_rules():
+    bad = json.loads(json.dumps(SAFE))
+    bad["rules"][4]["rationale"] = ""
+    bad["rules"][4]["kb_refs"] = []
+    rep = verify(KB, _prog(bad))
+    assert not rep.ok
+    assert any(rid == "D" and "without rationale or knowledge-base citation" in msg
+               for rid, msg in rep.provenance)
+
+
+def test_verifier_rejects_uncatalogued_signature_in_rule_references():
+    bad = json.loads(json.dumps(SAFE))
+    bad["rules"][4]["kb_refs"] = ["SID 9999999"]
+    rep = verify(KB, _prog(bad))
+    assert not rep.ok
+    assert any("9999999" in msg and "absent from the catalogue" in msg
+               for _, msg in rep.provenance)
+
+
+def test_ensemble_preserves_member_qualified_evidence_when_rule_ids_collide():
+    first = json.loads(json.dumps(SAFE))
+    first["rules"][4]["rationale"] = "first supporting member"
+    first["rules"][4]["kb_refs"] = ["SID 9000001", "policy-matrix WEB->DB-OLTP"]
+    second = json.loads(json.dumps(SAFE))
+    second["rules"][4]["rationale"] = "second supporting member"
+    second["rules"][4]["kb_refs"] = ["SID 9000001", "zones.md WEB"]
+    silent = json.loads(json.dumps(SAFE))
+    silent["rules"] = silent["rules"][:4]
+    ensemble = Ensemble([_prog(first), _prog(second), _prog(silent)])
+    f = Features(9000001, 1, "WEB", "DB-OLTP", "DENY", False, 0)
+    out = ensemble.evaluate(f)
+    assert out.action == "DROP"
+    assert out.supporting_rules == ((0, "D"), (1, "D"))
+    cp = CompiledPolicy()
+    cp._decider = ensemble
+    rationale, refs = cp.rule_rationale(out)
+    assert rationale == "first supporting member | second supporting member"
+    assert refs == ["SID 9000001", "policy-matrix WEB->DB-OLTP", "zones.md WEB"]
+    assert verify(KB, ensemble).ok
+
+
+@pytest.mark.asyncio
+async def test_compile_one_uses_independent_draft_and_review_repair_budgets(monkeypatch):
+    compiler = Compiler(api_key="unused", base_url="http://unused", model="test")
+    calls = []
+
+    async def fake_converge(kb, messages, max_rounds, rounds, usage_total, stage):
+        calls.append((stage, max_rounds))
+        return _prog(), SimpleNamespace(ok=True), "{}"
+
+    monkeypatch.setattr(compiler, "_converge", fake_converge)
+    monkeypatch.setattr("src.compiler.compiler.behaviour_summary", lambda kb, prog: "")
+    program, report = await compiler.compile_one(
+        KB, max_rounds=2, review=True, rounds=[], usage_total={}, review_rounds=1
+    )
+    assert program is not None and report.ok
+    assert calls == [("draft", 2), ("review", 1)]
+
+
+@pytest.mark.asyncio
+async def test_multi_sample_compile_requires_three_verified_members(monkeypatch):
+    compiler = Compiler(api_key="unused", base_url="http://unused", model="test")
+
+    async def fake_compile_one(kb, max_rounds, review, rounds, usage_total, review_rounds):
+        return _prog(), SimpleNamespace(ok=True)
+
+    monkeypatch.setattr(compiler, "compile_one", fake_compile_one)
+    monkeypatch.setattr(
+        "src.compiler.compiler.verify",
+        lambda kb, prog: SimpleNamespace(ok=True, summary=lambda: {"ok": True}),
+    )
+    two = await compiler.compile(KB, samples=2)
+    assert not two["verified"] and two["ensemble"] is None
+    three = await compiler.compile(KB, samples=3)
+    assert three["verified"] and len(three["ensemble"]) == 3

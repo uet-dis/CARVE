@@ -2,7 +2,7 @@ name: CARVE offline verification
 on:
   pull_request:
   push:
-    branches: [main, carve-submission]
+    branches: [main, carve-submission, carve-paper-alignment]
   workflow_dispatch:
 permissions:
   contents: read

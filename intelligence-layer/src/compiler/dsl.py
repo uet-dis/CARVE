@@ -45,6 +45,9 @@ class Outcome:
     ttl_seconds: int = 0
     confidence: float = 0.0
     rule_id: str = "default"
+    # Exact member-qualified provenance for a majority DROP; avoids collisions when
+    # independently synthesized programs reuse the same local rule identifiers.
+    supporting_rules: tuple[tuple[int, str], ...] = ()
 
 
 ABSTAIN = Outcome("abstain")
@@ -262,8 +265,10 @@ class Ensemble:
             return Outcome("abstain", rule_id="ensemble:no-majority" if action != "abstain" else "default")
         if action != "DROP":
             return Outcome(action, rule_id="ensemble")
+        supporting = tuple((idx, o.rule_id) for idx, o in enumerate(outs) if o.action == "DROP")
         return Outcome("DROP",
                        scope=min((o.scope for o in agree), key=SCOPE_ORDER.__getitem__),
                        ttl_seconds=min(o.ttl_seconds for o in agree),
                        confidence=min(o.confidence for o in agree),
-                       rule_id="ensemble:" + "+".join(sorted({o.rule_id for o in agree})))
+                       rule_id="ensemble:" + "+".join(sorted({o.rule_id for o in agree})),
+                       supporting_rules=supporting)

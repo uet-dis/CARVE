@@ -31,7 +31,6 @@ from ..core.invariants import TTL_MAX_SECONDS, TTL_MIN_SECONDS
 log = structlog.get_logger()
 
 MAX_DRAFT_REPAIR_ROUNDS = 3
-MAX_REVIEW_REPAIR_ROUNDS = 3
 MIN_ENSEMBLE_MEMBERS = 3
 # Backward-compatible alias for callers that historically supplied one repair budget.
 MAX_REPAIR_ROUNDS = MAX_DRAFT_REPAIR_ROUNDS
@@ -215,11 +214,12 @@ class Compiler:
     async def compile_one(self, kb: KBSnapshot, max_rounds: int = MAX_DRAFT_REPAIR_ROUNDS,
                           review: bool = True, rounds: list | None = None,
                           usage_total: dict | None = None,
-                          review_rounds: int = MAX_REVIEW_REPAIR_ROUNDS):
+                          review_rounds: int | None = None):
         """Draft and review use separate bounded repair budgets.
 
         A failed review revision never replaces the already verified draft.
         """
+        review_budget = max_rounds if review_rounds is None else review_rounds
         rounds = rounds if rounds is not None else []
         usage_total = usage_total if usage_total is not None else {"prompt_tokens": 0, "completion_tokens": 0}
         base = [{"role": "system", "content": SYSTEM + "\n" + LANGUAGE},
@@ -228,24 +228,25 @@ class Compiler:
         if review and program is not None and report is not None and report.ok:
             msgs = base + [{"role": "assistant", "content": json.dumps(program.to_json())},
                            {"role": "user", "content": REVIEW.format(summary=behaviour_summary(kb, program))}]
-            revised, rrep, _ = await self._converge(kb, msgs, review_rounds, rounds, usage_total, "review")
+            revised, rrep, _ = await self._converge(kb, msgs, review_budget, rounds, usage_total, "review")
             if revised is not None and rrep is not None and rrep.ok:
                 program, report = revised, rrep
         return program, report
 
     async def compile(self, kb: KBSnapshot, max_rounds: int = MAX_DRAFT_REPAIR_ROUNDS,
                       samples: int = 1, review: bool = True,
-                      review_rounds: int = MAX_REVIEW_REPAIR_ROUNDS) -> dict:
+                      review_rounds: int | None = None) -> dict:
         """Compile one program or a verified strict-majority ensemble.
 
         Multi-member mode requires at least MIN_ENSEMBLE_MEMBERS verified members;
         the final selected program or ensemble is verified again as a whole.
         """
+        review_budget = max_rounds if review_rounds is None else review_rounds
         rounds, usage_total = [], {"prompt_tokens": 0, "completion_tokens": 0}
         t_start = time.monotonic()
         members = []
         for i in range(samples):
-            prog, rep = await self.compile_one(kb, max_rounds, review, rounds, usage_total, review_rounds)
+            prog, rep = await self.compile_one(kb, max_rounds, review, rounds, usage_total, review_budget)
             if rounds:
                 rounds[-1]["sample"] = i
             if prog is not None and rep is not None and rep.ok:
@@ -263,7 +264,7 @@ class Compiler:
             "model": self.model, "reasoning_effort": self.reasoning_effort,
             "temperature": self.temperature, "samples": samples, "review": review,
             "max_draft_repair_rounds": max_rounds,
-            "max_review_repair_rounds": review_rounds if review else 0,
+            "max_review_repair_rounds": review_budget if review else 0,
             "min_ensemble_members": MIN_ENSEMBLE_MEMBERS if samples > 1 else 1,
             "verified": bool(report and report.ok),
             "rounds": rounds, "usage": usage_total,

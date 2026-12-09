@@ -234,3 +234,18 @@ async def test_multi_sample_compile_requires_three_verified_members(monkeypatch)
     assert not two["verified"] and two["ensemble"] is None
     three = await compiler.compile(KB, samples=3)
     assert three["verified"] and len(three["ensemble"]) == 3
+
+
+@pytest.mark.asyncio
+async def test_compile_one_defaults_review_budget_to_draft_budget(monkeypatch):
+    compiler = Compiler(api_key="unused", base_url="http://unused", model="test")
+    calls = []
+
+    async def fake_converge(kb, messages, max_rounds, rounds, usage_total, stage):
+        calls.append((stage, max_rounds))
+        return _prog(), SimpleNamespace(ok=True), "{}"
+
+    monkeypatch.setattr(compiler, "_converge", fake_converge)
+    monkeypatch.setattr("src.compiler.compiler.behaviour_summary", lambda kb, prog: "")
+    await compiler.compile_one(KB, max_rounds=1, review=True, rounds=[], usage_total={})
+    assert calls == [("draft", 1), ("review", 1)]

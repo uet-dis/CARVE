@@ -35,7 +35,7 @@ earlier version are reported separately.
 
 ## Configurations
 
-- **VARS**: compiled policy enabled (`compiled/policy.json`), live enforcement (`AGENT_DRY_RUN=false`).
+- **CARVE**: compiled policy enabled (`compiled/policy.json`), live enforcement (`AGENT_DRY_RUN=false`).
 - **Runtime-only**: compiled policy disabled. This configuration calls the LLM on every eligible alert, at about $0.0095 per runtime alert. The whole project has a hard LLM cap of $2.30 (`LLM_BUDGET_USD`, Redis ledger), with about $1.2 left for this configuration, and the credit cannot be topped up. Runtime-only trials therefore run in priority order: S4 and S1 (10 each), then S2, S3 and S5 while budget remains. The ledger is checked before each trial. Cases left out for lack of budget are reported as not run, with no substitute numbers.
 - **E01 compiler**: only once a human-normalized baseline exists.
 
@@ -54,9 +54,9 @@ The control plane is NTP-synchronized (systemd-timesyncd, public NTP). Each prob
 | S2 | APP-CORE-1 -> WEB reverse connection | DENY | as S1 | 10 |
 | S3 | DB-OLTP-1 outbound beacon | DENY or external | as S1 | 10 |
 | S5 | MGT/MONITORING baseline traffic | ALLOW | no enforcement expected; collateral control | 10 |
-| TTL | S4 and S1 run until expiry | | recovery | 3 each (VARS only) |
-| D1 | budget-exhaustion decoys (see below) | DENY | delay of real containment | 5 (VARS only) |
-| D2 | permitted-path decoys (see below) | ALLOW | collateral disruption of benign hosts | 5 (VARS only) |
+| TTL | S4 and S1 run until expiry | | recovery | 3 each (CARVE only) |
+| D1 | budget-exhaustion decoys (see below) | DENY | delay of real containment | 5 (CARVE only) |
+| D2 | permitted-path decoys (see below) | ALLOW | collateral disruption of benign hosts | 5 (CARVE only) |
 
 Repeats of a deterministic compiled decision are execution-stability checks, not independent samples.
 
@@ -84,7 +84,7 @@ Reported intervals, each as median, p95 and per-case dispersion: alert-to-decisi
   - (d) protected-service reachability: MGT-1 -> one host per zone, MONITORING-1 -> one host per zone.
 - **Collateral** per flow: transactions failed, loss %, and interruption duration (first to last failure).
 
-## TTL recovery (VARS only)
+## TTL recovery (CARVE only)
 
 Keep probes and flows running until `t_accept + TTL + 120 s`. The deployed program uses TTL 1800 s, so a recovery trial lasts about 32 min. Record:
 - `t_revoke` (agent revocation call);

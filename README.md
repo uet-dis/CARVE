@@ -48,6 +48,6 @@ uv run --locked python ../experiments/carve_e01/reference/carve_offline_checks.p
 
 The reproduced offline result is recorded in [`results/deployed.json`](results/deployed.json). The deployed-artifact script checks the KB digest and exhaustively verifies the stored artifact before reporting exact counts and agreement/coverage. No model API or live switches are required. The full grader is `experiments/compiled_policy/evaluate.py`.
 
-To evaluate a historical KB-change artifact, use its exact original KB and artifact file. The combined-change KB is available under `experiments/compiled_policy/kb_variants/v4_all/`; its deployed artifact is not included. Do not substitute a newly synthesized program or an artifact from another snapshot. Raw live-experiment results are not included in the current repository.
+To evaluate a historical KB-change artifact, use its exact original KB and artifact file. The combined-change KB is available under `experiments/compiled_policy/kb_variants/v4_all/`; its deployed artifact is not included. Do not substitute a newly synthesized program or an artifact from another snapshot. Raw live-experiment results are not included in the current repository. Legacy campaign identifiers and workbook field names are retained where required to reproduce historical data; they do not denote a separate system.
 
 Synthesis requires an OpenAI-compatible endpoint configured using `intelligence-layer/.env.example`. Never commit credentials. Live device tests require the authorized isolated testbed and are not part of the offline CI workflow.

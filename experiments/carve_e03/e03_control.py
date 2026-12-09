@@ -17,7 +17,7 @@ Subcommands
                           watch the decoys and the real source WEB-1 as in `watch`
   clean                   remove every agent rule on the fabric and reset counters
 
-Writes experiments/results/vars_e03/<run-id>/cp.json. Times are epoch ms UTC (control plane
+Writes experiments/results/carve_e03/<run-id>/cp.json. Times are epoch ms UTC (control plane
 is NTP-synced). t_decision is the decision record time, which follows the SF 2xx (t_accept)
 by the time to persist the record; t_visible is the first poll that sees the rule.
 Run from intelligence-layer/ with its venv.
@@ -39,7 +39,7 @@ sys.path.insert(0, str(EXP))
 from common import reliable  # noqa: E402
 
 ROOT = EXP.parent
-OUT = EXP / "results" / "vars_e03"
+OUT = EXP / "results" / "carve_e03"
 ENV = ROOT / "intelligence-layer" / ".env"
 KB_SIDS = ROOT / "intelligence-layer" / "knowledge_v2" / "infra" / "sids.md"
 RUNTIME_ALERT_USD = 0.0095

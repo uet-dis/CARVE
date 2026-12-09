@@ -1,4 +1,4 @@
-"""E04: boundary and contract tests run against the production VARS code.
+"""E04: boundary and contract tests run against the production CARVE code.
 
 Every case imports and exercises the code the service runs (src.compiler.*,
 src.agent.safety.*, src.agent.graph, src.agent.response_cache); nothing here
@@ -7,7 +7,7 @@ in-memory fakes, so these tests establish decision-plane behaviour only; device
 state (ACK, rollback, expiry on the fabric) is covered by the testbed protocol.
 
 Usage (from intelligence-layer/):
-    .venv/bin/python ../experiments/vars_e04/boundary_tests.py --out ../experiments/results/vars_e04/<run>
+    .venv/bin/python ../experiments/carve_e04/boundary_tests.py --out ../experiments/results/carve_e04/<run>
 
 Writes boundary_tests.csv (one row per case) and boundary_tests.json (same rows plus
 environment). Exit code 1 if any case fails. A case fails when the observed behaviour
@@ -227,7 +227,7 @@ def make_agent(compiled, redis=None, cache=None, enf=None, dry_run=False):
 
 
 async def compiled_from(prog: dict | list, kb_dir=KB_DIR, tmp: Path | None = None, **art_over) -> CompiledPolicy:
-    tmp = tmp or Path(tempfile.mkdtemp(prefix="vars_e04_"))
+    tmp = tmp or Path(tempfile.mkdtemp(prefix="carve_e04_"))
     kb = KBSnapshot.load(kb_dir)
     art = {"verified": True, "kb_digest": kb.digest, "model": "fixture"}
     if isinstance(prog, list):

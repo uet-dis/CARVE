@@ -21,6 +21,10 @@ jobs:
       - run: uv sync --locked
       - name: Re-evaluate deployed artifact
         run: uv run --locked python ../experiments/compiled_policy/reproduce_deployed.py knowledge_v2 compiled/policy.json
+      - name: Check renamed source paths
+        run: |
+          git ls-files | grep -E '(^|/)vars_(e01|e03|e04|human|offline_checks)' && exit 1 || true
+          python -m compileall -q src tests ../experiments
       - name: Unit tests
         run: uv run --locked pytest tests/unit -q
       - name: Standalone specification checks

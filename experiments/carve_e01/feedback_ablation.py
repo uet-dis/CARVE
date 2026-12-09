@@ -19,7 +19,7 @@ call that would start above the cap, and on HTTP 402. Order is interleaved
 (repeat -> candidate -> arm) so a stop leaves complete pairs.
 
 Usage (from intelligence-layer/):
-  .venv/bin/python ../experiments/vars_e01/feedback_ablation.py --out ../experiments/results/vars_e01/feedback_ablation_<ts> \
+  .venv/bin/python ../experiments/carve_e01/feedback_ablation.py --out ../experiments/results/carve_e01/feedback_ablation_<ts> \
       --repeats 3 --cap 3.0 [--dry-run]
 """
 from __future__ import annotations

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """E01 adapter: a human-normalized response table, evaluated by consensus, checked by the
-production VARS verifier and scored by the same grader as the synthesized programs.
+production CARVE verifier and scored by the same grader as the synthesized programs.
 
 The deterministic baseline of E01 is NOT a first-match program. Each normalized entry
 declares membership conditions and an outcome; on an input the evaluator collects every
@@ -11,7 +11,7 @@ entry whose conditions hold and
   - all agree on DROP           -> DROP only if they also agree on scope, TTL and confidence;
                                    otherwise abstain (paper Section 5.3); evidence is the union
 This decision function is then handed to src.compiler.verifier.verify, which evaluates it
-on every point of D(K) exactly as it does for VARS programs, and to the E1 grader
+on every point of D(K) exactly as it does for CARVE programs, and to the E1 grader
 (experiments/compiled_policy/evaluate.py: score), so both sides use the same domain,
 thresholds, grader and denominators. Nothing here calls a model.
 
@@ -30,7 +30,7 @@ src/compiler/dsl.py _WHEN), so no translation step can change their meaning:
 "defaults" fill only absent DROP parameters and are reported with the results.
 
 Reference schema: a file whose entries carry "outcome" (the input of
-reference/vars_offline_checks.py) is compiled by that script's compile_entries() and
+reference/carve_offline_checks.py) is compiled by that script's compile_entries() and
 evaluated by its own evaluate(); ref_point() is the adapter from the real feature map.
 Canonical literals: signature = integer SID or "unknown"; severity = "P1".."P4"; zones =
 names in zones.md or "EXTERNAL"; protected = true/false; prior_alerts 0/1; other_targets
@@ -38,9 +38,9 @@ names in zones.md or "EXTERNAL"; protected = true/false; prior_alerts 0/1; other
 are rejected.
 
 Usage (from intelligence-layer/):
-  .venv/bin/python ../experiments/vars_e01/consensus_adapter.py \
+  .venv/bin/python ../experiments/carve_e01/consensus_adapter.py \
       --kb ../experiments/compiled_policy/kb_variants/V0 --normalized V0.json \
-      --out ../experiments/results/vars_e01/<run> [--materialize]
+      --out ../experiments/results/carve_e01/<run> [--materialize]
 """
 from __future__ import annotations
 
@@ -101,7 +101,7 @@ def load_normalized(path: Path, kb: KBSnapshot) -> tuple[ConsensusTable, dict]:
         rules_json.append({"id": str(e.get("id") or f"E{i + 1}"), "when": e.get("when") or {}, "then": then,
                            "rationale": e.get("source") or e.get("rationale") or "",
                            "kb_refs": e.get("citation") or []})
-    # The production parser enforces the same well-formedness as for a VARS candidate.
+    # The production parser enforces the same well-formedness as for a CARVE candidate.
     prog = Program.from_json({"rules": rules_json}, kb.zone_names())
     meta = {k: doc.get(k) for k in ("kb", "normalizer", "normalization_minutes", "fields_edited")}
     meta["defaults"] = defaults
@@ -109,7 +109,7 @@ def load_normalized(path: Path, kb: KBSnapshot) -> tuple[ConsensusTable, dict]:
     return ConsensusTable(prog.rules), meta
 
 
-# ── reference schema (reference/vars_offline_checks.py) ──────────────────────
+# ── reference schema (reference/carve_offline_checks.py) ──────────────────────
 # The reference evaluator compares literals exactly (x[k] in vals). The adapter maps each
 # point of D(K) to these canonical encodings, and rejects any literal outside them so that
 # a mis-encoded entry fails loudly instead of silently never matching.
@@ -160,7 +160,7 @@ class ReferenceTable:
 
 def load_reference(path: Path, kb: KBSnapshot):
     import importlib.util
-    spec = importlib.util.spec_from_file_location("vars_offline_checks", Path(__file__).parent / "reference" / "vars_offline_checks.py")
+    spec = importlib.util.spec_from_file_location("carve_offline_checks", Path(__file__).parent / "reference" / "carve_offline_checks.py")
     ref = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(ref)
     doc = json.loads(path.read_text(), parse_constant=lambda t: (_ for _ in ()).throw(ProgramError(f"non-finite {t}")))

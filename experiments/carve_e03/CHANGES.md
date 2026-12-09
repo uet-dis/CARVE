@@ -58,7 +58,7 @@ leaf carries a temporary FORWARD ACCEPT udp/123 rule at position 1 tagged `e03-n
 SID 9000050 (SYN flood, DROP src) fired from the attacker because the 5 SYN/s attack probe,
 mirrored x6 on the routed path (~30 SYN/s seen, plus the attacker's own flows), exceeds
 200 SYN/10 s within ~5.5 s of the probe start at T-10 s. vars-s4-01 escaped by chance. All
-batch-1 runs are moved to `results/vars_e03/invalid_probe_flood/` and reported only as this
+batch-1 runs are moved to `results/carve_e03/invalid_probe_flood/` and reported only as this
 finding, not as containment measurements.
 
 **Change.** The agent rule sits above `RELATED,ESTABLISHED ACCEPT` in FORWARD, so it also cuts
@@ -114,7 +114,7 @@ measurements.
   bidirectional TCP exchange (EVE flow counters >= 3 packets each way) may use at most 3 slots;
   2 stay reserved for verified sources. Evidence from the campaign: S1/S2/S3 alerts carry 1/0
   packets (indistinguishable from a forged source), S4 carries 15/18. E04 decision-plane suite
-  re-run: 112/114 pass, 2 known limitations (results/vars_e04/run3_after_hardening); H01/H04/H05
+  re-run: 112/114 pass, 2 known limitations (results/carve_e04/run3_after_hardening); H01/H04/H05
   now use verified sources, new H07-H09 test the sub-budget; fixture equivalence 0 mismatches.
 - Dataplane: nos-acl-bridge delete checks the stored source against the caller's role; SF
   rejects sources outside every zone instead of routing them to leaf-1. Device L06/L09 re-run.
@@ -138,9 +138,9 @@ the ids-agent log). Alerts emitted inside a window are lost (the IDS API does no
   every successful connect and applies only to real failures (connect error, stall, upstream
   close). Image rebuilt by overlaying a static binary on ids-agent:latest (Docker Hub
   unreachable; previous image kept as ids-agent:pre-ssefix); docker-compose.yml unchanged.
-  Pre-fix source: scratchpad copy, diff in results/vars_e03/ids_agent_ssefix.diff.
+  Pre-fix source: scratchpad copy, diff in results/carve_e03/ids_agent_ssefix.diff.
 - Impact on measured trials (windows mapped onto every cp.json, t_inject-2 s .. +120 s):
-  S1-S5 VARS/Runtime-only and TTL trials: windows fall at +34..+67 s, after the trigger alert
+  S1-S5 CARVE/Runtime-only and TTL trials: windows fall at +34..+67 s, after the trigger alert
   was handled and the rule installed; every trial has its decision and rule, so containment
   timings are unaffected (re-alerts in the window are dropped by the 30 s dedup anyway).
   Decoys: d1-04 and d1r-04 (real source re-alert at +60 s fell in +31..+62 s, contained at
@@ -150,7 +150,7 @@ the ids-agent log). Alerts emitted inside a window are lost (the IDS API does no
 
 ## C12 (2026-12-06 evening): shared L5 limiter with refund; replay of stored decisions
 
-- **L5 changes.** L5 is now shared across agent processes (Redis, atomic Lua reservation), and a failed write releases its slot. E04 decision plane: 116/116 pass (results/vars_e04/run4_shared_limiter).
+- **L5 changes.** L5 is now shared across agent processes (Redis, atomic Lua reservation), and a failed write releases its slot. E04 decision plane: 116/116 pass (results/carve_e04/run4_shared_limiter).
 - **Effect on E03.** The E03 trials and decoys are unaffected: the semantics in one process are unchanged, and no trial had a failed write.
 - **S11 re-run.** S11 was re-run on 2026-12-06 13:31-14:35Z, before this change. That run is also unaffected: a single process with no failed writes.
-- **Replay.** Every stored DROP went through the current validator. The only reported cell it changes is Qwen runtime-only live S2, which held host-scope P2 decisions. That cell is re-run (see results/vars_e04/README.md).
+- **Replay.** Every stored DROP went through the current validator. The only reported cell it changes is Qwen runtime-only live S2, which held host-scope P2 decisions. That cell is re-run (see results/carve_e04/README.md).

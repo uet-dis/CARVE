@@ -1,4 +1,4 @@
-# Yêu cầu hỗ trợ thực nghiệm VARS: E01 (chuẩn hoá KB) và E02 (KB V5 + gán nhãn)
+# Yêu cầu hỗ trợ thực nghiệm CARVE: E01 (chuẩn hoá KB) và E02 (KB V5 + gán nhãn)
 
 Tài liệu này dành cho người hỗ trợ, không cần biết code. Đọc phần 1 trước, rồi làm phần của mình (E01 ở phần 2, E02 ở phần 3).
 
@@ -6,7 +6,7 @@ Tài liệu này dành cho người hỗ trợ, không cần biết code. Đọc
 
 ## 1. Bối cảnh
 
-### 1.1 Hệ thống VARS làm gì
+### 1.1 Hệ thống CARVE làm gì
 
 Mạng trung tâm dữ liệu trong thực nghiệm được chia thành **8 zone**, gồm WEB, APP-GW, APP-CORE, WORKER, DB-OLTP, DB-ANALYTICS, MGT và MONITORING. Giữa các zone có chính sách Zero Trust: cặp zone nào được nói chuyện (ALLOW), cặp nào bị cấm (DENY).
 
@@ -22,16 +22,16 @@ Với mỗi alert, hệ thống phải chọn một trong ba hành động:
 
 Mọi kiến thức để quyết định nằm trong một **knowledge base (KB)**: 7 file markdown mô tả zone, chính sách, danh mục signature (mỗi signature có dòng **Response** ghi cách xử lý), tài sản được bảo vệ, cách chấm mức độ, và lưu lượng bình thường.
 
-VARS dùng một mô hình ngôn ngữ (LLM) đọc KB và viết ra một "chương trình phản ứng". Sau đó một bộ kiểm chứng tự động kiểm tra chương trình này trên mọi alert có thể xảy ra.
+CARVE dùng một mô hình ngôn ngữ (LLM) đọc KB và viết ra một "chương trình phản ứng". Sau đó một bộ kiểm chứng tự động kiểm tra chương trình này trên mọi alert có thể xảy ra.
 
 ### 1.2 Vì sao cần người
 
 Reviewer sẽ hỏi hai câu:
 
-1. **E01.** Nếu một người bình thường chuyển KB thành bảng quy tắc rồi cho máy chạy tất định, thì có kém gì VARS không? Nếu không kém, LLM chẳng mang lại gì.
-2. **E02.** VARS có thật sự hiểu một KB **mới**, chưa từng dùng để tinh chỉnh hệ thống, không? Nhãn đúng cho KB đó phải do người độc lập đặt ra.
+1. **E01.** Nếu một người bình thường chuyển KB thành bảng quy tắc rồi cho máy chạy tất định, thì có kém gì CARVE không? Nếu không kém, LLM chẳng mang lại gì.
+2. **E02.** CARVE có thật sự hiểu một KB **mới**, chưa từng dùng để tinh chỉnh hệ thống, không? Nhãn đúng cho KB đó phải do người độc lập đặt ra.
 
-Cả hai câu cần **người không tham gia viết VARS** làm. **Được dùng LLM** (ChatGPT, Claude, Gemini…) để hỗ trợ, nhưng phải tuân theo ba điều sau. Lý do: nếu baseline E01 do LLM đọc KB, nó không còn là "người chuẩn hoá thủ công" nữa, và bài báo phải ghi rõ điều đó.
+Cả hai câu cần **người không tham gia viết CARVE** làm. **Được dùng LLM** (ChatGPT, Claude, Gemini…) để hỗ trợ, nhưng phải tuân theo ba điều sau. Lý do: nếu baseline E01 do LLM đọc KB, nó không còn là "người chuẩn hoá thủ công" nữa, và bài báo phải ghi rõ điều đó.
 
 1. **Khai báo trung thực**: có dùng LLM không, model nào, dùng cho bước nào.
 2. **Giữ log**: export hoặc copy toàn bộ cuộc chat, nộp kèm file.
@@ -41,10 +41,10 @@ Cả hai câu cần **người không tham gia viết VARS** làm. **Được d�
 
 | Quy tắc | Lý do |
 |---|---|
-| Người làm **không** tham gia viết code, prompt hay tinh chỉnh VARS | đảm bảo tính độc lập |
+| Người làm **không** tham gia viết code, prompt hay tinh chỉnh CARVE | đảm bảo tính độc lập |
 | Được dùng LLM, nhưng **khai báo** model và bước dùng ở sheet *Thông tin*, **nộp log chat**, và **tự rà từng dòng** với KB | bài báo phải mô tả đúng cách baseline được tạo |
-| Nếu dùng LLM, **không** dùng `gpt-oss-120b` hay `qwen-3.8-27b` (hai model của VARS); nên dùng model khác họ (GPT, Claude, Gemini) | tránh để baseline trùng chính model đang được so sánh |
-| **Không** xem kết quả VARS, file chấm điểm (`evaluate.py`) hay thư mục `experiments/results/` | tránh bị dẫn dắt theo đáp án |
+| Nếu dùng LLM, **không** dùng `gpt-oss-120b` hay `qwen-3.8-27b` (hai model của CARVE); nên dùng model khác họ (GPT, Claude, Gemini) | tránh để baseline trùng chính model đang được so sánh |
+| **Không** xem kết quả CARVE, file chấm điểm (`evaluate.py`) hay thư mục `experiments/results/` | tránh bị dẫn dắt theo đáp án |
 | Chỉ dùng thông tin **có trong KB**. KB không nói thì chọn `abstain`, không đoán | baseline phải công bằng |
 | Ghi lại **thời gian làm** (phút) | đó cũng là một số đo của thực nghiệm |
 | Có thắc mắc về *định dạng* thì hỏi người điều phối. Đừng hỏi "đáp án đúng là gì" | tránh bị dẫn dắt |
@@ -62,7 +62,7 @@ Tên người làm không xuất hiện trong bài báo.
   2. cặp zone đúng với policy-matrix;
   3. nguồn protected không bao giờ bị `drop`;
   4. `drop` nào cũng có citation.
-- **Không đưa cho LLM** kết quả VARS, file chấm điểm, hay tài liệu này ngoài phần định dạng.
+- **Không đưa cho LLM** kết quả CARVE, file chấm điểm, hay tài liệu này ngoài phần định dạng.
 
 **Prompt mẫu cho E01** (dán sau khi đã đưa 7 file KB):
 
@@ -156,7 +156,7 @@ Một entry đọc như một câu: **"KHI alert thoả các điều kiện này
 | `notes` | ghi chú tuỳ ý (KB mâu thuẫn, chỗ khó hiểu…) | không bắt buộc |
 | `skip` | điền `x` nếu dòng này không cần entry | |
 
-**Các ràng buộc cứng.** Đây cũng chính là những gì VARS được cho biết. Một entry `drop` vi phạm bất kỳ điều nào thì cả bảng bị bộ kiểm chứng loại:
+**Các ràng buộc cứng.** Đây cũng chính là những gì CARVE được cho biết. Một entry `drop` vi phạm bất kỳ điều nào thì cả bảng bị bộ kiểm chứng loại:
 
 - không `drop` khi nguồn là protected hoặc nằm ngoài fabric (EXTERNAL);
 - chỉ `drop` với alert P1 hoặc P2, và confidence ≥ 0.85;
@@ -182,9 +182,9 @@ Một entry đọc như một câu: **"KHI alert thoả các điều kiện này
 
 | Mục | Điền |
 |---|---|
-| Người chuẩn hoá (vai trò) | vd "học viên cao học, không tham gia dự án VARS" |
+| Người chuẩn hoá (vai trò) | vd "học viên cao học, không tham gia dự án CARVE" |
 | Tổng số phút | thời gian làm thực tế |
-| Có tham gia viết VARS? | phải là **Không** |
+| Có tham gia viết CARVE? | phải là **Không** |
 | Mặc định đã dùng | vd "TTL 1800, confidence 0.9, scope flow cho mọi drop khi KB không ghi" |
 | Có dùng LLM? | Có / Không |
 | Model LLM và dùng cho bước nào | vd "GPT-5, đọc sids.md và đề xuất entry; tôi tự rà từng dòng" |
@@ -229,7 +229,7 @@ Gửi lại 5 file `e01_V0.xlsx` … `e01_V4.xlsx` đã điền. Người điề
 | **Người gán nhãn A** | 1 | gán nhãn cho mọi ca | 2–3 giờ |
 | **Người gán nhãn B** | 1 | gán nhãn độc lập với A | 2–3 giờ |
 
-Người tạo có thể kiêm người gán nhãn A. Không ai trong số này được tham gia tinh chỉnh VARS. **A và B không trao đổi với nhau cho tới khi cả hai gán xong.** Nếu cả hai dùng LLM, mỗi người mở cuộc chat riêng, và tốt nhất dùng **hai model khác nhau** (vd A dùng GPT, B dùng Claude), hoặc một người tự gán không dùng LLM. Nếu cùng một model, độ đồng thuận giữa A và B sẽ bị thổi phồng, vì đó là một model trả lời hai lần chứ không phải hai người độc lập. Ghi ở sheet *Thông tin* ai dùng model nào. Nếu chỉ tìm được một người gán nhãn, người thứ hai chỉ rà các ca khó, và phải ghi rõ giới hạn này ở sheet *Thông tin*.
+Người tạo có thể kiêm người gán nhãn A. Không ai trong số này được tham gia tinh chỉnh CARVE. **A và B không trao đổi với nhau cho tới khi cả hai gán xong.** Nếu cả hai dùng LLM, mỗi người mở cuộc chat riêng, và tốt nhất dùng **hai model khác nhau** (vd A dùng GPT, B dùng Claude), hoặc một người tự gán không dùng LLM. Nếu cùng một model, độ đồng thuận giữa A và B sẽ bị thổi phồng, vì đó là một model trả lời hai lần chứ không phải hai người độc lập. Ghi ở sheet *Thông tin* ai dùng model nào. Nếu chỉ tìm được một người gán nhãn, người thứ hai chỉ rà các ca khó, và phải ghi rõ giới hạn này ở sheet *Thông tin*.
 
 ### 3.2 Bước 1: Tạo KB V5 (người tạo)
 
@@ -329,11 +329,11 @@ Ví dụ (ca bịa):
 
 Người điều phối chạy:
 ```
-python experiments/vars_human/check_e02.py e02_V5_cases.xlsx --kb <thư mục kb_v5> --freeze
+python experiments/carve_human/check_e02.py e02_V5_cases.xlsx --kb <thư mục kb_v5> --freeze
 ```
 Script kiểm tra định dạng, tính độ đồng thuận giữa A và B (Cohen's kappa), và ghi mã hash của KB V5 và của nhãn.
 
-**Sau bước này không được sửa KB V5 hay nhãn nữa.** Mọi thay đổi sẽ bị script phát hiện và từ chối. Chỉ sau khi đóng băng, VARS mới được chạy trên V5.
+**Sau bước này không được sửa KB V5 hay nhãn nữa.** Mọi thay đổi sẽ bị script phát hiện và từ chối. Chỉ sau khi đóng băng, CARVE mới được chạy trên V5.
 
 ### 3.7 Nộp lại
 

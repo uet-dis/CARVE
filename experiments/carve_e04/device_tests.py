@@ -15,7 +15,7 @@ Safety
 - The run refuses to start unless all four leaves answer gNMI Get without error.
 
 Usage (from intelligence-layer/):
-  PYTHONPATH=. .venv/bin/python ../experiments/vars_e04/device_tests.py --out ../experiments/results/vars_e04/device_run1
+  PYTHONPATH=. .venv/bin/python ../experiments/carve_e04/device_tests.py --out ../experiments/results/carve_e04/device_run1
   add --precheck to only test reachability.
 """
 from __future__ import annotations
@@ -377,7 +377,7 @@ async def main_async(args):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default="../experiments/results/vars_e04/device_run")
+    ap.add_argument("--out", default="../experiments/results/carve_e04/device_run")
     ap.add_argument("--precheck", action="store_true")
     ap.add_argument("--skip-expiry", action="store_true")
     ap.add_argument("--only", default="")

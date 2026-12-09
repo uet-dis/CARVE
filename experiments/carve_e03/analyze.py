@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Build the E03 deliverables from the control-plane records (results/vars_e03/<run>/cp.json)
-and the dataplane bundles (fetched from :8799 into results/vars_e03/raw/).
+"""Build the E03 deliverables from the control-plane records (results/carve_e03/<run>/cp.json)
+and the dataplane bundles (fetched from :8799 into results/carve_e03/raw/).
 
   python analyze.py fetch            download every bundle listed on :8799 (SHA256 checked)
   python analyze.py build [--runs PREFIX ...]
-      -> results/vars_e03/dataplane_trials.csv, collateral.csv, ttl_recovery.csv, decoy_impact.csv,
+      -> results/carve_e03/dataplane_trials.csv, collateral.csv, ttl_recovery.csv, decoy_impact.csv,
          summary.json
 
 Definitions (PROTOCOL.md + CHANGES.md C6-C8):
@@ -32,7 +32,7 @@ import tarfile
 import urllib.request
 from pathlib import Path
 
-RES = Path(__file__).resolve().parents[1] / "results" / "vars_e03"
+RES = Path(__file__).resolve().parents[1] / "results" / "carve_e03"
 RAW = RES / "raw"
 SRV = "http://10.10.6.238:8799/"
 NOISE_SIDS = {9000050, 9000051, 9000080, 9000081}

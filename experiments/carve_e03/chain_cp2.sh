@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Control-plane side of B1r, B8 (TTL), B9 (D1), B10 (D2). Run from intelligence-layer/ AFTER chain_cp.sh.
-PY=.venv/bin/python; C=../experiments/vars_e03/e03_control.py
+PY=.venv/bin/python; C=../experiments/carve_e03/e03_control.py
 at() { local w=$(( $(date -u -d "$1" +%s) - $(date -u +%s) )); [ $w -gt 0 ] && sleep $w; }
 slot() { # id case scn src T secs keep
   local T=$5; at "$(date -u -d "$T -40 sec" +%FT%TZ)"; $PY $C prep --config vars --alerts 10
